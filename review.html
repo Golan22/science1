@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חזרה במדעים ד׳2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging, clear for a 9-year-old
+   IDEA: a nature field notebook with sticker-like answer cards
+   PICTURE: a small sunny pond scene on the start screen; the quiz card is the main picture
+   COLOUR and TYPE: deep leaf green field, sun yellow support, coral for mistakes; Rubik
+   LAYOUT: fixed header with home button + progress, one calm centered column */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1d17);--ink:light-dark(#15241d,#eaf4ee);--soft:light-dark(#55665d,#a9bdb2);
+--leaf:light-dark(#17694a,#2f9a6c);--leaf2:light-dark(#e6f4ec,#173327);--sun:#ffc93c;--sun2:light-dark(#fff4d1,#3a3115);
+--coral:light-dark(#d9463a,#ff7b6e);--coral2:light-dark(#fde8e5,#3d1f1c);--card:light-dark(#ffffff,#152a21);--line:light-dark(#dfe7e2,#284237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--leaf);color:#fff;padding:10px max(4vw,14px) 12px}
+.hrow{display:flex;align-items:center;gap:12px;justify-content:space-between;max-width:820px;margin:0 auto}
+.brand{font-weight:700;font-size:17px;line-height:1.2}
+.home{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--sun);color:#3a2a00;font-weight:700}
+.home svg{width:20px;height:20px}
+.prog{max-width:820px;margin:8px auto 0;display:none}
+.prog.on{display:block}
+.ptxt{display:flex;justify-content:space-between;font-size:14px;opacity:.95}
+.bar{height:12px;border-radius:99px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .4s}
+main{max-width:820px;margin:0 auto;padding:22px max(4vw,14px) 60px}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:4px 0 8px;text-wrap:balance;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px}
+.sub{color:var(--soft);margin:0 0 18px}
+.scene{width:100%;height:auto;display:block;border-radius:22px;margin:6px 0 22px}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:18px}
+.sec{text-align:start;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px;padding:14px 16px;min-height:44px}
+.sec b{display:block;font-size:18px}.sec span{font-size:14px;color:var(--soft)}
+.sec[aria-pressed=true]{border-color:var(--leaf);background:var(--leaf2);box-shadow:0 0 0 2px var(--leaf) inset}
+.go{display:block;width:100%;min-height:56px;border:0;border-radius:16px;background:var(--leaf);color:#fff;font-size:20px;font-weight:700}
+.go.alt{background:var(--sun);color:#3a2a00}.go.ghost{background:transparent;color:var(--leaf);border:2px solid var(--leaf)}
+.pg{display:inline-block;background:var(--sun2);color:light-dark(#6b4c00,#ffd76b);font-size:14px;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px}
+.passage{background:var(--leaf2);border-radius:18px;padding:16px 18px;margin-bottom:16px;border-inline-start:6px solid var(--leaf)}
+.passage h3{margin:0 0 6px;font-size:18px;color:var(--leaf)}
+.passage p{margin:0}
+.q{font-size:21px;font-weight:700;line-height:1.4;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:start;min-height:56px;padding:10px 14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px}
+.opt .k{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--leaf2);color:var(--leaf);font-weight:700}
+.opt:hover:not(:disabled){border-color:var(--leaf)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:#1f9d5c;background:light-dark(#e3f7ec,#16382a)}.opt.ok .k{background:#1f9d5c;color:#fff}
+.opt.bad{border-color:var(--coral);background:var(--coral2)}.opt.bad .k{background:var(--coral);color:#fff}
+.opt.dim{opacity:.55}
+.fb{margin-top:16px;border-radius:18px;padding:14px 16px}
+.fb.ok{background:light-dark(#e3f7ec,#16382a)}.fb.bad{background:var(--coral2)}
+.fb strong{display:block;font-size:22px;margin-bottom:2px}
+.fb.ok strong{color:light-dark(#137a46,#5fd69a)}.fb.bad strong{color:var(--coral)}
+.fb p{margin:0}
+.pop{animation:pop .45s ease}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pop{animation:none}.bar i{transition:none}}
+.next{margin-top:14px}
+.score{display:flex;gap:18px;align-items:center;background:var(--leaf);color:#fff;border-radius:22px;padding:20px;margin-bottom:18px}
+.ring{flex:none;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;background:conic-gradient(var(--sun) var(--p),rgba(255,255,255,.2) 0)}
+.ring span{width:84px;height:84px;border-radius:50%;background:var(--leaf);display:grid;place-items:center}
+.score h2{margin:0 0 4px;font-size:26px}.score p{margin:0}
+.stars{display:flex;gap:4px;margin-top:6px}.stars svg{width:28px;height:28px}
+.box{border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:14px;background:var(--card)}
+.box h3{margin:0 0 8px;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{background:var(--sun2);border-radius:99px;padding:4px 12px;font-size:15px}
+.mis{border-inline-start:6px solid var(--coral)}
+.mis .qq{font-weight:700;margin:4px 0 8px}
+.row{display:flex;gap:8px;align-items:baseline;margin:2px 0}
+.row b{flex:none;font-size:14px;padding:1px 10px;border-radius:99px}
+.row .y{background:var(--coral2);color:var(--coral)}.row .c{background:light-dark(#e3f7ec,#16382a);color:light-dark(#137a46,#5fd69a)}
+.why{margin:8px 0 0;color:var(--soft);font-size:16px}
+.btns{display:grid;gap:10px;margin-top:18px}
+.perfect{background:var(--sun2);border-radius:18px;padding:16px;font-weight:500}
+@media(max-width:600px){.brand{font-size:15px}.q{font-size:19px}.opt{font-size:17px}.score{flex-direction:column;text-align:center}.stars{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div class="brand">מדעים ד׳2 · בעלי חיים</div>
+    <button class="home" id="homeBtn" aria-label="חזרה להתחלה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>להתחלה</button>
+  </div>
+  <div class="prog" id="prog">
+    <div class="ptxt"><span id="ptxt"></span><span id="pscore"></span></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+</header>
+<main id="app"></main>
+<script>
+{
+const SECTIONS=[
+ {id:"all",name:"כל החומר",pages:"עמודים 14–29"},
+ {id:"A",name:"צורכי קיום ומאפייני חיים",pages:"עמודים 14–23"},
+ {id:"B",name:"סביבות חיים והתאמה לסביבה",pages:"עמודים 24–27"},
+ {id:"C",name:"ביות – בעלי חיים והאדם",pages:"עמודים 28–29"}];
+
+const PASS={
+ rex:{t:"קטע קריאה: רקסי הכלב",p:"לנועם יש כלב בשם רקסי. בבוקר רקסי אוכל מהקערה שלו ושותה מים. אחר כך הוא רץ בחצר ורודף אחרי כדור. כשנועם חוזר מבית הספר, רקסי נובח בשמחה ומכשכש בזנב. לפני שנה רקסי היה גור קטן, והיום הוא כמעט בגודל של כלב בוגר. השכנים סיפרו שהכלבה שלהם המליטה חמישה גורים."},
+ pond:{t:"קטע קריאה: מה קרה בבריכה?",p:"באביב מצאה מאיה בבריכה שבגינה חוטים שקופים ובתוכם נקודות שחורות – ביצים של קרפדה. אחרי כמה ימים בקעו מהן ראשנים: יצורים קטנים עם ראש עגול וזנב, ששוחים כל הזמן במים. מאיה המשיכה לצפות בהם. לראשנים צמחו רגליים, הזנב שלהם התקצר, ובסוף הם יצאו מהמים כקרפדות קטנות."},
+ mole:{t:"קטע קריאה: החולד",p:"מתחת לדשא ולשדות חי החולד. הוא חופר מחילות ארוכות בעזרת שיניים קדמיות גדולות וחזקות, ובשדה אפשר לראות את תלוליות העפר שהוא דוחף החוצה. גופו גלילי וארוך ומתאים לרוחב המחילה, והפרווה הקצרה שלו לא מפריעה לו לנוע. במחילות הוא מוגן מאויבים. החולד ניזון משורשים, מבצלים ומפקעות של צמחים, והוא אוגר מזון ב״מחסנים״ שבמחילה – לימים שבהם האדמה יבשה ואי אפשר לחפור."},
+ shore:{t:"קטע קריאה: בחוף הים",p:"השחף מבלה את רוב הזמן בחוף הים. הוא ניזון ממה שהגלים פולטים לחוף, כמו דגים וסרטנים מתים. הוא הולך על החוף, מתעופף ויכול גם לנוח על פני המים. בין אצבעות רגליו יש קרומי שחייה שעוזרים לו לשחות, ובעזרת המקור שלו הוא יכול לאכול כמעט כל מזון. על אותו חוף חי סרטן החולות (חולון). הוא נושם בעזרת זימים שחייבים להיות רטובים כל הזמן. כדי להשיג מים הוא חופר ברגליו מחילות עמוקות שמתמלאות במים. ביום הוא מסתתר במחילות, ובלילה הוא יוצא אל החוף ומלקט מזון בעזרת הצבתות."},
+ cham:{t:"קטע קריאה: הזיקית",p:"הזיקית היא זוחל שמבלה את רוב ימיו על שיחים ועצים. הגוף הצר שלה והאצבעות שלה מותאמים ללפיתת ענפים, והזנב עוזר לה לאחוז בענפים חזק. הזיקית ירקרקה כמו הצמחים שעליהם היא חיה, וצבע גופה יכול להשתנות בהתאם לסביבה. בזכות שינוי הצבעים והתנועה האיטית קשה לאויבים לגלות אותה. כשהיא מזהה זבובון, היא לא זזה ממקומה – היא שולחת לשון ארוכה ודביקה מאוד ולוכדת אותו."},
+ farm:{t:"קטע קריאה: בחווה של סבא",p:"בחופשה ביקרה תמר בחווה של סבא. בלול היו תרנגולות שהטילו ביצים, וברפת סבא חלב את הפרות. ליד הרפת עמדו שוקת מלאה מים ואבוס מלא מזון. בקצה השדה עמדו כוורות, וסבא הסביר שהדבורים מכינות דבש וגם מאביקות את הפרחים במטע. ״יש לנו גם אורחים לא רצויים,״ צחק סבא, ״עטלפי הפירות באים בלילה ואוכלים את הפירות במטע.״"}
+};
+
+/* correct answer is always o[0]; options are shuffled unless k:1 (then a = correct index) */
+const Q=[
+{s:"A",p:"14",q:"מה מבין אלה אינו צורך קיום של בעלי חיים?",o:["צעצועים","חמצן לנשימה","מים ומזון","טמפרטורה מתאימה"],e:"צורכי הקיום של בעלי חיים הם: חמצן, מים ומזון, מרחב מחיה, הגנה וטמפרטורה מתאימה."},
+{s:"A",p:"14",q:"מהו ״מרחב מחיה״?",o:["הסביבה שבה בעל החיים חי ומשיג את צורכי הקיום שלו","המקום שבו בעל החיים ישן רק בלילה","כלוב בגן החיות","הדרך שבה בעל החיים זז"],e:"מרחב מחיה הוא הסביבה שבה בעל החיים חי, ובה הוא מוצא מזון ומחסה."},
+{s:"A",p:"14",q:"למה בעלי חיים זקוקים להגנה?",o:["כדי להישמר מפני אויבים ובשעת סכנה","כדי לגדול מהר יותר","כדי לשנות את הצבע שלהם","כדי לשתות יותר מים"],e:"בעלי חיים זקוקים להגנה מפני אויבים ובשעת סכנה."},
+{s:"A",p:"14",q:"מה יקרה אם בעל חיים לא ישיג את צורכי הקיום שלו?",o:["הוא לא יוכל לבצע את פעולות החיים שלו","הוא יגדל מהר יותר","שום דבר לא ישתנה","הוא יהפוך לצמח"],e:"בלי צורכי הקיום בעל החיים לא יכול לבצע את פעולות החיים שלו – לנשום, לאכול, לנוע ועוד."},
+{s:"A",p:"16",q:"מתי אפשר לומר שמשהו הוא ״יצור חי״?",o:["רק כשיש לו את כל מאפייני החיים","כשהוא זז ממקום למקום","כשיש לו צבע יפה","כשהוא גדול"],e:"רק מי שיש לו את כל מאפייני החיים הוא יצור חי. גם כדור זז – אבל הוא לא נושם, לא ניזון ולא מתרבה."},
+{s:"A",p:"16",q:"איזה מאלה אינו מאפיין חיים?",o:["צבע ירוק","נשימה","תקשורת","גדילה והתפתחות"],e:"מאפייני החיים: נשימה, הזנה והפרשה, תנועה, רבייה, גדילה והתפתחות, תקשורת – וכולם מתים בסופו של דבר."},
+{s:"A",p:"17",q:"למה בעלי חיים זקוקים לחמצן?",o:["בתהליך הנשימה מופקת האנרגיה שהגוף צריך כדי לפעול","כדי שיהיה להם מה לשתות","כדי לראות בחושך","כדי שהפרווה תהיה רכה"],e:"כל בעלי החיים והצמחים זקוקים לחמצן לנשימה. בנשימה מופקת האנרגיה הדרושה לפעילות הגוף."},
+{s:"A",p:"17",q:"מאיפה הדג קולט חמצן?",o:["מהחמצן המומס במים","מהאוויר שמעל המים","מהאוכל שלו","דגים לא צריכים חמצן"],e:"דגים, מדוזות וכוכבי ים קולטים את החמצן המומס במים."},
+{s:"A",p:"17",q:"הלווייתן חי בים. מאיפה הוא קולט חמצן?",o:["מהאוויר","מהחמצן המומס במים"],k:1,a:0,e:"זו שאלה מכשילה! הלווייתן חי בים, אבל הוא קולט חמצן מהאוויר – כמו כלבים ודרורים. לכן הוא עולה לפני המים."},
+{s:"A",p:"17",q:"נכון או לא נכון: בעלי חיים נושמים רק ביום.",o:["נכון","לא נכון"],k:1,a:1,e:"לא נכון. כל בעלי החיים נושמים במשך כל ימי חייהם – גם ביום וגם בלילה."},
+{s:"A",p:"18",q:"למה בעלי חיים זקוקים למזון ולמים?",o:["לתפקוד הגוף, לגדילה ולהתפתחות","רק כדי ליהנות","כדי לישון טוב","כדי לשנות צבע"],e:"המזון והמים דרושים לתפקוד הגוף, לגדילה ולהתפתחות שלו."},
+{s:"A",p:"18",q:"לאיזו קבוצה שייכת הפרה?",o:["צמחוניים","אוכלי בשר","אוכלי כל"],k:1,a:0,e:"הפרה, הארנבת וזחלי הפרפרים הם צמחוניים – ניזונים מאיברי צמחים: שורשים, גבעולים, עלים, פירות וזרעים."},
+{s:"A",p:"18",q:"באיזו קבוצה כולם אוכלי בשר?",o:["אריה, זאב, נשר","פרה, ארנבת, זחל פרפר","חזיר בר, עורב, עכבר","ארנבת, אריה, עורב"],e:"אריה, זאב, נשר, חסידה, נחליאלי ושלדג ניזונים מבשר של בעלי חיים אחרים."},
+{s:"A",p:"18",q:"בני האדם הם…",o:["אוכלי כל","צמחוניים","אוכלי בשר"],k:1,a:0,e:"בני האדם, כמו חזיר הבר, העורב והעכבר, הם אוכלי כל – ניזונים גם מצמחים וגם מבשר."},
+{s:"A",p:"19",q:"למה התנועה חשובה לבעלי חיים?",o:["כדי להשיג צורכי קיום, להתגונן ולחפש בן או בת זוג","רק כדי לשחק","כדי לנשום מהר","תנועה לא חשובה להם"],e:"התנועה מאפשרת להשיג את צורכי הקיום, להתגונן, לחפש בן או בת זוג ועוד."},
+{s:"A",p:"19",q:"איך נעים דגים, דולפינים ולווייתנים?",o:["שוחים בעזרת תנועות הזנב והסנפירים","עפים בעזרת כנפיים","זוחלים על הקרקע","קופצים על הרגליים"],e:"במים בעלי החיים שוחים בעזרת תנועות הזנב והסנפירים."},
+{s:"A",p:"19",q:"מי מאלה עף בעזרת כנפיים?",o:["עטלף","נחש","נמלה","דולפין"],e:"חרקים, עופות ועטלפים עפים בעזרת הכנפיים. העטלף הוא יונק – אבל הוא עף!"},
+{s:"A",p:"19",q:"אילו חומרים מפרישים בעלי החיים מהגוף לסביבה?",o:["שתן וזיעה","חמצן ומזון","מים ועלים","דם ועצמות"],e:"כל בעלי החיים מפרישים חומרים מהגוף לסביבה – למשל שתן וזיעה. הפרשה היא מאפיין חיים."},
+{s:"A",p:"20",q:"למה ההתרבות חשובה לבעלי החיים?",o:["כדי שבעלי החיים ימשיכו להתקיים בסביבה מדור לדור","כדי שיהיה להם חם","כדי למצוא מזון","כדי לנשום"],e:"היכולת להתרבות מאפשרת ליצורים החיים להמשיך להתקיים בסביבה מדור לדור."},
+{s:"A",p:"20",q:"איך מתרבים הפילים, החתולים והכבשים?",o:["המלטה","הטלת ביצים","השרצה"],k:1,a:0,e:"פילים, חתולים וכבשים ממליטים. בהמלטה העובר גדל ומתפתח ברחם הנקבה, ובתום ההיריון יוצא לאוויר העולם."},
+{s:"A",p:"20",q:"מי מאלה מטיל ביצים?",o:["צב","פיל","חתול","כבשה"],e:"עופות, פרפרים וצבים מטילים ביצים. הצאצאים מתפתחים בתוך הביצים מחוץ לגוף האם."},
+{s:"A",p:"20",q:"מהי ״השרצה״?",o:["הביצים בוקעות בגוף הנקבה והצאצאים יוצאים מיד החוצה","הנקבה מטילה ביצים בקן","העובר גדל ברחם במשך חודשים","הנקבה מכינה מחילה"],e:"בהשרצה הביצים בוקעות בגוף הנקבה והצאצאים נפלטים מיד החוצה – כמו אצל דגי גמבוזיה וגופי."},
+{s:"A",p:"20",q:"מה היה קורה אילו בעלי חיים לא היו מתרבים?",o:["לא היו נולדים צאצאים, ובעלי החיים היו נעלמים מהעולם","הם היו גדלים יותר","היה להם יותר מזון ושום דבר לא היה משתנה","הם היו חיים לנצח"],e:"כל בעלי החיים מתים בסופו של דבר. בלי רבייה לא היו נולדים צאצאים, והמינים היו נעלמים."},
+{s:"A",p:"21",q:"הטווס הזכר פורש נוצות צבעוניות. באיזו דרך הוא יוצר תקשורת?",o:["צבעים","קולות","ריחות","מגע"],e:"הנוצות הצבעוניות של הטווס הזכר הן דוגמה לתקשורת בעזרת צבעים."},
+{s:"A",p:"21",q:"כלבה מלקקת את הגורים שלה. איזו דרך תקשורת זו?",o:["מגע","צבעים","קולות","ריחות"],e:"מגע – כמו ליקוק גורי הכלבים על ידי האם וסירוק הפרווה אצל קופים."},
+{s:"A",p:"21",q:"הצרצרים מצרצרים בלילה. באיזו דרך הם יוצרים תקשורת?",o:["קולות","ריחות","צבעים","מגע"],e:"קולות – כמו נביחות של כלבים, ציוץ של ציפורים וצרצור של צרצרים."},
+{s:"A",p:"21",q:"למה חשובה התקשורת בין בעלי החיים?",o:["היא עוזרת להם להתגונן, למצוא בן או בת זוג ולהשיג צורכי קיום","היא עוזרת להם לנשום","היא עוזרת להם לגדול","היא לא חשובה"],e:"היכולת לתקשר – להעביר מידע זה לזה – מאפשרת להשיג את צורכי הקיום: להתגונן, למצוא בן או בת זוג ועוד."},
+{s:"A",p:"16–21",r:"rex",q:"״רקסי רץ בחצר ורודף אחרי כדור.״ איזה מאפיין חיים מתואר כאן?",o:["תנועה","נשימה","רבייה","הפרשה"],e:"ריצה היא דרך תנועה ביבשה. תנועה היא מאפיין חיים."},
+{s:"A",p:"16–21",r:"rex",q:"״רקסי נובח בשמחה ומכשכש בזנב.״ איזה מאפיין חיים מתואר כאן?",o:["תקשורת","הזנה","גדילה","רבייה"],e:"נביחה (קול) וכשכוש בזנב (תנועה של איבר גוף) הן דרכים של תקשורת."},
+{s:"A",p:"16–22",r:"rex",q:"״לפני שנה רקסי היה גור קטן, והיום הוא כמעט בגודל של כלב בוגר.״ איזה מאפיין חיים זה?",o:["גדילה והתפתחות","תקשורת","הזנה","נשימה"],e:"הגור גדל והתפתח והפך לכלב כמעט בוגר – גדילה והתפתחות."},
+{s:"A",p:"20",r:"rex",q:"״הכלבה של השכנים המליטה חמישה גורים.״ איזה מאפיין חיים זה?",o:["רבייה","תנועה","הפרשה","נשימה"],e:"המלטה היא אחת מדרכי הרבייה של בעלי חיים."},
+{s:"A",p:"20, 22",r:"pond",q:"לפי הקטע, איך מתרבה הקרפדה?",o:["בהטלת ביצים","בהמלטה","בהשרצה","בלידה"],e:"מאיה מצאה ביצים של קרפדה במים – הקרפדה מטילה ביצים."},
+{s:"A",p:"22",r:"pond",q:"הראשן שונה מאוד מהקרפדה הבוגרת. איך קוראים לתהליך כזה?",o:["גלגול","השרצה","הפרשה","ביות"],e:"כשהצעיר שונה מאוד מהבוגר, בעל החיים עובר גלגול – כמו זחל של פרפר וראשן של קרפדה."},
+{s:"A",p:"22",r:"pond",q:"מה השתנה בראשנים בזמן שגדלו והתפתחו?",o:["מבנה הגוף: צמחו להם רגליים והזנב התקצר","רק הצבע שלהם","שום דבר – רק הגודל","הם הפסיקו לנשום"],e:"בגדילה והתפתחות משתנים מבנה הגוף וההתנהגות: לראשן צמחו רגליים, הזנב התקצר והוא יצא מהמים."},
+{s:"A",p:"22",q:"דג האבנון נראה כמו אבן. איך אפשר להוכיח שהוא בעל חיים?",o:["הוא נושם, ניזון, נע, מתרבה וגדל – יש לו את כל מאפייני החיים","הוא קשה כמו אבן","הוא נמצא בשמורת האלמוגים","יש לו צבע סגול"],e:"כדי להוכיח שמשהו חי בודקים אם יש לו את כל מאפייני החיים: נשימה, הזנה, תנועה, רבייה, גדילה ותקשורת."},
+{s:"A",p:"23",q:"יש ילדים שחושבים שעננים שנעים בשמיים הם יצורים חיים. מה נכון?",o:["העננים אינם חיים – הם זזים, אבל אין להם את כל מאפייני החיים","העננים חיים כי הם זזים","העננים חיים כי הם גדלים","העננים חיים כי יורד מהם גשם"],e:"תנועה לבדה לא מספיקה. העננים לא נושמים, לא ניזונים ולא מתרבים – ולכן הם אינם יצורים חיים."},
+{s:"A",p:"23",q:"השלימו: ״הכלב קולט חמצן מה______, ואילו הדגים קולטים חמצן המומס ב______.״",o:["אוויר … מים","מים … אוויר","מזון … מים","אוויר … אוכל"],e:"הכלב קולט חמצן מהאוויר, והדגים קולטים את החמצן המומס במים. מאפיין החיים: נשימה."},
+{s:"A",p:"23",q:"השלימו: ״הפרה אוכלת ______, ואילו האריה אוכל ______.״",o:["צמחים … בשר","בשר … צמחים","זרעים … פירות","הכול … צמחים"],e:"הפרה צמחונית והאריה אוכל בשר. מאפיין החיים: הזנה."},
+
+{s:"B",p:"24",q:"מהי ״סביבת חיים״?",o:["המקום שבו מתקיימים יצורים חיים ובו הם משיגים את צורכי הקיום שלהם","רק המקום שבו בעל החיים ישן","מקום שבו אין צמחים","מקום שבו בני אדם גרים"],e:"סביבת חיים היא המקום שבו מתקיימים יצורים חיים ובו הם משיגים את צורכי הקיום שלהם."},
+{s:"B",p:"24",q:"איזו מאלה היא סביבת חיים של מים?",o:["אגם","אזור חולות","יער","מתחת לאבן"],e:"סביבות חיים של מים: נחלים, אגמים וימים. חולות, יערות ומתחת לאבן הם סביבות חיים ביבשה."},
+{s:"B",p:"24",q:"מה מבין אלה הוא התאמה במבנה הגוף?",o:["צבע הגוף","שעות הפעילות","מציאת מסתור","שמירה על הצאצאים"],e:"התאמות במבנה הגוף: גודל איברי הגוף, הצורה והצבע. השאר הן התאמות בהתנהגות."},
+{s:"B",p:"24",q:"מה מבין אלה הוא התאמה בהתנהגות?",o:["תגובת התגוננות","צורת הגוף","גודל איברי הגוף","צבע הגוף"],e:"התאמות בהתנהגות: מציאת מסתור, שעות פעילות, תגובת התגוננות ושמירה על צאצאים."},
+{s:"B",p:"25",q:"״לדגים יש סנפירים שמאפשרים להם לנוע במים.״ איזו התאמה זו?",o:["התאמה במבנה הגוף","התאמה בהתנהגות"],k:1,a:0,e:"הסנפירים הם איברי גוף – זו התאמה במבנה הגוף."},
+{s:"B",p:"25",q:"״בעלי חיים במדבר מסתתרים במחילות במשך היום.״ איזו התאמה זו?",o:["התאמה במבנה הגוף","התאמה בהתנהגות"],k:1,a:1,e:"הסתתרות היא משהו שבעל החיים עושה – התאמה בהתנהגות (מציאת מסתור ושעות פעילות)."},
+{s:"B",p:"25",q:"״ללבנית הקטנה יש מקור ארוך שמאפשר לה לצוד דגים במים.״ איזו התאמה זו?",o:["התאמה במבנה הגוף","התאמה בהתנהגות"],k:1,a:0,e:"המקור הוא איבר גוף, והאורך שלו הוא חלק ממבנה הגוף."},
+{s:"B",p:"25",q:"״הקונכייה של השבלולים מסייעת להם לא להתייבש.״ איזו התאמה זו?",o:["התאמה במבנה הגוף","התאמה בהתנהגות"],k:1,a:0,e:"הקונכייה היא חלק מהגוף של השבלול – התאמה במבנה הגוף."},
+{s:"B",p:"25",q:"״דג האבנון ממתין לטרפו ללא נוע.״ איזו התאמה זו?",o:["התאמה במבנה הגוף","התאמה בהתנהגות"],k:1,a:1,e:"ההמתנה בלי לזוז היא התנהגות. (העובדה שהוא נראה כמו אבן – זו כבר התאמה במבנה הגוף.)"},
+{s:"B",p:"24–25",q:"למה חשובה ההתאמה של בעלי חיים לסביבה שבה הם חיים?",o:["היא עוזרת להם להשיג את צורכי הקיום ולהתקיים בסביבה","היא עוזרת להם להיראות יפים","היא לא חשובה","היא עוזרת רק לבני האדם"],e:"תכונות של מבנה גוף ושל התנהגות מסייעות לבעלי החיים להשיג את צורכי הקיום שלהם מהסביבה."},
+{s:"B",p:"26",r:"mole",q:"מהי סביבת החיים של החולד?",o:["מתחת לפני הקרקע, במחילות","על העצים","בים","בשמיים"],e:"החולד חי מתחת לדשא ולשדות, במחילות שהוא חופר."},
+{s:"B",p:"26",r:"mole",q:"השיניים הקדמיות, הגדולות והחזקות, עוזרות לחולד לחפור. איזו התאמה זו?",o:["התאמה במבנה הגוף","התאמה בהתנהגות"],k:1,a:0,e:"השיניים הן איבר גוף – התאמה במבנה הגוף. גם הגוף הגלילי והפרווה הקצרה הם התאמות במבנה הגוף."},
+{s:"B",p:"26",r:"mole",q:"החולד אוגר מזון ב״מחסנים״ לימים שבהם האדמה יבשה. איזו התאמה זו?",o:["התאמה בהתנהגות","התאמה במבנה הגוף"],k:1,a:0,e:"אגירת מזון היא משהו שהחולד עושה – התאמה בהתנהגות."},
+{s:"B",p:"18, 26",r:"mole",q:"לפי מה שהחולד אוכל, לאיזו קבוצה הוא שייך?",o:["צמחוני","אוכל בשר","אוכל כל"],k:1,a:0,e:"החולד ניזון משורשים, מבצלים ומפקעות – כולם איברי צמחים. לכן הוא צמחוני."},
+{s:"B",p:"27",r:"shore",q:"במה עוזרים לשחף קרומי השחייה שבין אצבעות רגליו?",o:["לשחות היטב","לעוף גבוה","לחפור בחול","לאכול כל מזון"],e:"קרומי השחייה עוזרים לשחף לשחות היטב. המקור הוא שעוזר לו לאכול כמעט כל מזון."},
+{s:"B",p:"27",r:"shore",q:"איך נושם סרטן החולות?",o:["בעזרת זימים שחייבים להיות רטובים כל הזמן","בעזרת ריאות, כמו כלב","הוא לא צריך לנשום","דרך הצבתות"],e:"הסרטן זקוק לחמצן שמומס במים, ולכן הזימים שלו חייבים להיות רטובים."},
+{s:"B",p:"27",r:"shore",q:"סרטן החולות מסתתר ביום ויוצא בלילה. איזו התאמה זו?",o:["התאמה בהתנהגות – שעות פעילות ומציאת מסתור","התאמה במבנה הגוף – צבע"],k:1,a:0,e:"שעות פעילות ומציאת מסתור הן התאמות בהתנהגות."},
+{s:"B",p:"27",r:"shore",q:"איך משיג סרטן החולות מים?",o:["הוא חופר ברגליו מחילות עמוקות שמתמלאות במים","הוא שותה מי גשם בלבד","השחף מביא לו","הוא לא צריך מים"],e:"בעזרת רגליו הוא חופר מחילות עמוקות שמתמלאות במים."},
+{s:"B",p:"27",r:"cham",q:"במה עוזר לזיקית שינוי הצבע שלה?",o:["להסתתר כך שלאויבים קשה לגלות אותה","לעוף","לשחות","לחפור מחילות"],e:"בזכות שינוי הצבעים והתנועה האיטית הזיקית מסתתרת היטב, ולאויבים קשה לגלות אותה."},
+{s:"B",p:"27",r:"cham",q:"איך הזיקית לוכדת זבובון?",o:["שולחת לשון ארוכה ודביקה בלי לזוז ממקומה","רודפת אחריו מהר","תופסת אותו בצבתות","קופצת עליו מהענף"],e:"הזיקית לא זזה – היא שולחת לשון ארוכה ודביקה ולוכדת את הזבובון."},
+{s:"B",p:"27",r:"cham",q:"הגוף הצר, האצבעות והזנב של הזיקית עוזרים לה…",o:["לאחוז חזק בענפים","לשחות במים","לחפור באדמה","לנשום"],e:"הגוף הצר והאצבעות מותאמים ללפיתת ענפים, והזנב עוזר לאחוז בהם בחוזקה – התאמה במבנה הגוף."},
+
+{s:"C",p:"28",q:"מהו ״ביות״?",o:["תהליך ארוך שבו האדם לקח חיות בר, גידל אותן בשבי ויצר גזעים המתאימים לצרכיו","קנייה של חיית מחמד בחנות","שחרור בעלי חיים לטבע","בניית קן לציפורים"],e:"ביות הוא תהליך ארוך שהתחיל לפני שנים רבות: האדם לקח חיות בר, גידל אותן בשבי, השביח אותן ויצר גזעים המתאימים לצרכיו."},
+{s:"C",p:"28",q:"למה צריך האדם להמשיך לדאוג לבעלי החיים המבויתים?",o:["רובם לא יצליחו לחיות בלי עזרת האדם","כי הם מסוכנים","כי הם חיות בר","הוא לא צריך לדאוג להם"],e:"רוב בעלי החיים המבויתים לא יצליחו בדרך כלל לחיות ללא עזרת האדם."},
+{s:"C",p:"28",q:"סוסים שמושכים עגלה – לאיזו מטרה מגדל אותם האדם?",o:["הובלה","מזון","הנאה","שמירה"],e:"בספר: תנועה – הובלה. סוסים משמשים להובלה."},
+{s:"C",p:"28",q:"כלב ששומר על הבית – לאיזו מטרה מגדלים אותו?",o:["הגנה ושמירה","מזון","הובלה","בגדים"],e:"הכלב משמש להגנה – שמירה על הבית ועל הרכוש."},
+{s:"C",p:"28",q:"דגים באקווריום – לאיזו מטרה מגדלים אותם?",o:["הנאה","מזון","הובלה","שמירה"],e:"דגי נוי באקווריום מגדלים להנאה."},
+{s:"C",p:"28",q:"איזה מאלה אינו בית גידול מלאכותי?",o:["יער","לול","רפת","אקווריום"],e:"לול, רפת ואקווריום הם בתי גידול מלאכותיים שהאדם בנה. היער הוא סביבת חיים טבעית."},
+{s:"C",p:"28",r:"farm",q:"השוקת והאבוס ברפת של סבא הם דוגמה ל…",o:["פתרונות טכנולוגיים שעוזרים לספק לבעלי החיים את צורכי הקיום","חיות בר","בתי גידול טבעיים","מאפייני חיים"],e:"שוקת להשקיה, אבוס להזנה ותרופות הם פתרונות טכנולוגיים שעוזרים לאדם לספק לבעלי החיים את צורכי הקיום."},
+{s:"C",p:"28",r:"farm",q:"מה מפיק האדם מהפרות ומהדבורים בחווה?",o:["חלב ודבש – מזון","הובלה ושמירה","בגדים בלבד","שום דבר"],e:"מהפרות חלב ומהדבורים דבש – שניהם מזון."},
+{s:"C",p:"29",r:"farm",q:"עטלפי הפירות שאוכלים פירות במטע הם דוגמה ל…",o:["חיית בר שמזיקה לאדם","בעל חיים מבוית","חיית בר שמביאה תועלת לאדם","בית גידול מלאכותי"],e:"עטלפי פירות הם חיות בר שגורמות נזק – הם אוכלים את הפירות במטע."},
+{s:"C",p:"29",r:"farm",q:"איזו תועלת מביאות הדבורים למטע?",o:["הן מאביקות את הפרחים","הן שומרות על המטע מגנבים","הן מגרשות את העטלפים","הן משקות את העצים"],e:"חרקים שמאביקים פרחים הם דוגמה לבעלי חיים שמביאים תועלת לאדם."}
+];
+
+const GOOD=["כל הכבוד!","מעולה!","בדיוק!","תשובה נכונה!","יופי של חשיבה!","צדקת!","נהדר!","מצוין!"];
+const LETTERS=["א","ב","ג","ד"];
+const app=document.getElementById("app"),prog=document.getElementById("prog");
+let sel="all",list=[],i=0,ans=[],streak=0,mode="normal";
+
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+const countOf=id=>id==="all"?Q.length:Q.filter(q=>q.s===id).length;
+const star=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?"#ffc93c":"rgba(255,255,255,.25)"}"/></svg>`;
+
+function home(){
+  prog.classList.remove("on");mode="normal";
+  app.innerHTML=`
+  <h1>חזרה למבחן במדעים</h1>
+  <p class="sub">כיתה ד׳2 · בעלי חיים · עמודים 14–29 · ${Q.length} שאלות וקטעי קריאה</p>
+  <svg class="scene" viewBox="0 0 800 230" role="img" aria-label="איור: שמש, גבעה, בריכה עם דג וציפור">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe6ff"/><stop offset="1" stop-color="#e9f7ff"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fa96f"/><stop offset="1" stop-color="#17694a"/></linearGradient></defs>
+    <rect width="800" height="230" fill="url(#sky)"/>
+    <circle cx="690" cy="62" r="40" fill="#ffc93c"/><circle cx="690" cy="62" r="54" fill="#ffc93c" opacity=".25"/>
+    <path d="M0 170 Q180 95 380 160 T800 140 V230 H0Z" fill="url(#hill)"/>
+    <path d="M0 200 Q200 165 420 195 T800 190 V230 H0Z" fill="#17694a"/>
+    <ellipse cx="250" cy="200" rx="120" ry="20" fill="#4fb3e8"/><ellipse cx="250" cy="196" rx="104" ry="11" fill="#8fd3f5" opacity=".6"/>
+    <g transform="translate(240 196)"><ellipse rx="18" ry="8" fill="#ff8a3d"/><path d="M16 0 L30 -9 L30 9Z" fill="#ff8a3d"/><circle cx="-9" cy="-2" r="2" fill="#15241d"/></g>
+    <g fill="none" stroke="#15241d" stroke-width="4" stroke-linecap="round"><path d="M430 70 q14 -14 28 0 q14 -14 28 0"/><path d="M520 100 q10 -10 20 0 q10 -10 20 0"/></g>
+    <g transform="translate(600 168)"><path d="M0 0 C-10 -24 10 -24 0 0" fill="#ef5b4c"/><path d="M0 0 C-24 -10 -24 10 0 0" fill="#ef5b4c"/><path d="M0 0 C10 -24 -10 -24 0 0" transform="rotate(90)" fill="#ef5b4c"/><path d="M0 0 C24 -10 24 10 0 0" fill="#ef5b4c"/><circle r="5" fill="#ffc93c"/><path d="M0 4 V40" stroke="#0e4d35" stroke-width="3"/></g>
+  </svg>
+  <h2>על מה עושים חזרה?</h2>
+  <div class="secs">${SECTIONS.map(s=>`<button class="sec" data-s="${s.id}" aria-pressed="${s.id===sel}"><b>${s.name}</b><span>${s.pages} · ${countOf(s.id)} שאלות</span></button>`).join("")}</div>
+  <button class="go" id="start">מתחילים!</button>`;
+  app.querySelectorAll(".sec").forEach(b=>b.onclick=()=>{sel=b.dataset.s;app.querySelectorAll(".sec").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  document.getElementById("start").onclick=()=>start(Q.filter(q=>sel==="all"||q.s===sel),"normal");
+  window.scrollTo(0,0);
+}
+
+function start(qs,m){
+  mode=m;list=qs.map(q=>({...q,order:q.k?q.o.map((_,j)=>j):shuffle(q.o.map((_,j)=>j)),ca:q.k?q.a:0}));
+  i=0;ans=[];streak=0;prog.classList.add("on");show();
+}
+
+function updProg(){
+  const right=ans.filter(a=>a.ok).length;
+  document.getElementById("ptxt").textContent=`שאלה ${Math.min(i+1,list.length)} מתוך ${list.length}`;
+  document.getElementById("pscore").textContent=`${right} נכונות`;
+  document.getElementById("pbar").style.width=(ans.length/list.length*100)+"%";
+}
+
+function show(){
+  const q=list[i];updProg();
+  const pas=q.r?`<div class="passage"><h3>${PASS[q.r].t}</h3><p>${PASS[q.r].p}</p></div>`:"";
+  app.innerHTML=`
+  <span class="pg">מבוסס על עמ׳ ${q.p}</span>
+  ${pas}
+  <p class="q">${q.q}</p>
+  <div class="opts">${q.order.map((oi,n)=>`<button class="opt" data-o="${oi}"><span class="k">${LETTERS[n]}</span><span>${q.o[oi]}</span></button>`).join("")}</div>
+  <div id="fbwrap"></div>`;
+  app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.o));
+  window.scrollTo(0,0);
+}
+
+function pick(o){
+  const q=list[i];if(ans.length>i)return;
+  const ok=o===q.ca;ans.push({q,o,ok});streak=ok?streak+1:0;
+  app.querySelectorAll(".opt").forEach(b=>{const v=+b.dataset.o;b.disabled=true;
+    if(v===q.ca)b.classList.add("ok");else if(v===o)b.classList.add("bad");else b.classList.add("dim")});
+  const last=i===list.length-1;
+  const head=ok?GOOD[Math.floor(Math.random()*GOOD.length)]+(streak>=3?` ${streak} ברצף!`:""):"כמעט! בואו נלמד מזה";
+  const body=ok?q.e:`התשובה הנכונה: <b>${q.o[q.ca]}</b>. ${q.e}`;
+  const w=document.getElementById("fbwrap");
+  w.innerHTML=`<div class="fb ${ok?"ok":"bad"} pop" role="status"><strong>${head}</strong><p>${body}</p></div>
+  <button class="go next" id="nx">${last?"לסיכום":"לשאלה הבאה"}</button>`;
+  updProg();
+  const nx=document.getElementById("nx");nx.onclick=()=>{if(last)summary();else{i++;show()}};
+  nx.focus({preventScroll:true});w.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+function summary(){
+  document.getElementById("pbar").style.width="100%";
+  const right=ans.filter(a=>a.ok).length,tot=ans.length,pct=Math.round(right/tot*100);
+  const stars=pct>=90?3:pct>=70?2:pct>=50?1:0;
+  const msg=pct===100?"מושלם! אתם מוכנים למבחן.":pct>=85?"עבודה מצוינת! עוד קצת ליטוש וזה בכיס.":pct>=65?"יפה מאוד! כדאי לחזור על הטעויות שלמטה.":"התחלה טובה! קראו שוב את העמודים שלמטה ונסו שוב.";
+  const wrong=ans.filter(a=>!a.ok);
+  const pages=[...new Set(wrong.map(a=>a.q.p))];
+  app.innerHTML=`
+  <div class="score"><div class="ring" style="--p:${pct}%"><span>${pct}%</span></div>
+   <div><h2>${right} מתוך ${tot} נכונות</h2><p>${msg}</p><div class="stars">${[0,1,2].map(n=>star(n<stars)).join("")}</div></div></div>
+  ${wrong.length?`
+  <div class="box"><h3>עמודים לחזרה בספר</h3><div class="chips">${pages.map(p=>`<span>עמ׳ ${p}</span>`).join("")}</div></div>
+  <h2>תיקון טעויות</h2>
+  ${wrong.map(a=>`<div class="box mis"><span class="pg">עמ׳ ${a.q.p}</span>
+    <p class="qq">${a.q.q}</p>
+    <div class="row"><b class="y">ענית</b><span>${a.q.o[a.o]}</span></div>
+    <div class="row"><b class="c">נכון</b><span>${a.q.o[a.q.ca]}</span></div>
+    <p class="why">${a.q.e}</p></div>`).join("")}`
+  :`<div class="perfect">אין אף טעות – כל הכבוד! אפשר לנסות נושא אחר או את כל החומר.</div>`}
+  <div class="btns">
+   ${wrong.length?`<button class="go alt" id="retry">תרגול הטעויות בלבד (${wrong.length})</button>`:""}
+   <button class="go" id="again">לעשות שוב את אותן שאלות</button>
+   <button class="go ghost" id="toHome">חזרה להתחלה</button>
+  </div>`;
+  const same=list.map(({order,ca,...q})=>q);
+  if(wrong.length)document.getElementById("retry").onclick=()=>start(wrong.map(a=>{const{order,ca,...q}=a.q;return q}),"retry");
+  document.getElementById("again").onclick=()=>start(same,mode);
+  document.getElementById("toHome").onclick=home;
+  window.scrollTo(0,0);
+}
+
+document.getElementById("homeBtn").onclick=home;
+document.addEventListener("keydown",e=>{
+  if(!prog.classList.contains("on"))return;
+  const n=["1","2","3","4"].indexOf(e.key);
+  if(n>=0){const b=app.querySelectorAll(".opt")[n];if(b&&!b.disabled)b.click()}
+});
+home();
+}
+</script>
+</body>
+</html>
