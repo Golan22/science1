@@ -16,12 +16,15 @@ main{max-width:1160px;margin:0 auto;padding:clamp(28px,6vw,64px) max(4vw,16px)}
 h1{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(40px,8vw,68px);line-height:1;margin:16px 0 10px}
 h1 em{font-style:normal;color:var(--lime)}
 p.lead{color:#d8efe3;margin:0 0 28px;max-width:56ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;align-items:stretch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:20px;align-items:stretch}
 a.card{display:flex!important;flex-direction:column}
 a.card .go{margin-top:auto;align-self:flex-start}
 a.card .tag{align-self:flex-start}
-.c .tag{background:#efe3ff}.c .go{background:#fff;}
-.thumb{display:block;width:100%;height:auto;aspect-ratio:600/330;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:16px;margin:10px 0 4px;background:#fffdf7}
+.c .tag{background:#efe3ff}
+.d .tag{background:#ffd9d2}.d .go{background:var(--coral);color:#fff}
+.d h2,.a h2,.b h2{margin-left:76px}
+svg.art{width:70px!important;height:70px!important}.c .go{background:#fff;}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:600/230;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:16px;margin:10px 0 4px;background:#fffdf7}
 a.card{display:block;text-decoration:none;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:22px;transition:transform .15s,box-shadow .15s}
 a.card:hover,a.card:focus-visible{transform:translate(-3px,-3px) rotate(-1deg);box-shadow:10px 10px 0 var(--ink);outline:none}
 a.card h2{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:30px;line-height:1.1;margin:8px 0 6px}
@@ -63,6 +66,13 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
       <img class="thumb" src="cheatsheet-thumb.jpg" width="600" height="582" alt="תצוגה מקדימה של דף החזרה" loading="lazy">
       <p>כל החומר בדף אחד: מאפייני חיים, צורכי קיום, התאמות לסביבה וביות בעלי חיים.</p>
       <span class="go">לדף החזרה</span>
+    </a>
+    <a class="card d" href="speedrun.html">
+      <svg class="art" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#10261d" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"><rect x="84" y="8" width="32" height="22" rx="6" fill="#ff6b57"/><circle cx="100" cy="112" r="78" fill="#fff"/><circle cx="100" cy="112" r="62" fill="#c6f432"/><path d="M100 112V66M100 112l30 18" fill="none"/></g></svg>
+      <span class="tag">15 כרטיסים · ציון A+ עד F</span>
+      <h2>הספידראן של רון</h2>
+      <p>מחליקים כמו בטינדר: שמאלה זה נכון, ימינה זה לא נכון. נגד השעון, עם עונש על טעות וציון אמריקאי בסוף.</p>
+      <span class="go">על השעון!</span>
     </a>
   </div>
   <footer>מבוסס על פרק ״בעלי חיים״ בספר המדעים, עמודים 14–29.</footer>

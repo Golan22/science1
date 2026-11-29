@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ספידראן של רון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: fast, arcade, high energy
+   IDEA: a stopwatch speedrun through a deck of swipe cards
+   PICTURE: big stopwatch + a stack of tilted cards with stamp overlays
+   COLOUR and TYPE: site jungle green, lime = נכון, coral = לא נכון, sun accents; Secular One + Rubik
+   LAYOUT: header, timer bar, card deck centered, two big swipe buttons, result screen with letter grade */
+:root{color-scheme:light;--bg:#0f3d2c;--bg2:#0a2c20;--ink:#10261d;--lime:#c6f432;--sun:#ffcf3a;--coral:#ff6b57;--ok:#1fb85a;--okbg:#dcfce7;--badbg:#ffe1dc;--mute:#5d6f66}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(198,244,50,.09) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
+button,a.btn{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--lime);color:var(--ink);font-weight:800;font-size:19px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn.white{background:#fff}.btn.sun{background:var(--sun)}.btn.coral{background:var(--coral);color:#fff}
+.btn svg{width:20px;height:20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:3px solid var(--ink);padding:8px max(3vw,12px)}
+.hrow{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.hb{min-height:44px;padding:0 14px;font-size:16px;border-radius:14px;box-shadow:3px 3px 0 #000}
+.ttl{flex:1;text-align:center;font-family:"Secular One";font-size:20px}
+.mute{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center}
+.mute svg{width:22px;height:22px}
+main{max-width:760px;margin:0 auto;padding:18px max(3vw,12px) 50px}
+/* start */
+.start{text-align:center}
+.kicker{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:15px;transform:rotate(-2deg)}
+.start h1{font-size:clamp(40px,9vw,72px);line-height:1;margin:14px 0 6px}
+.start h1 em{font-style:normal;color:var(--lime)}
+.start p{color:#d8efe3;margin:0 auto 14px;max-width:46ch}
+.watch{width:min(210px,52vw);margin:10px auto 8px;display:block;animation:tick 1s steps(2) infinite}
+@keyframes tick{50%{transform:rotate(3deg)}}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin:14px auto 18px}
+.rule{border:3px solid var(--ink);border-radius:20px;padding:12px;color:var(--ink);box-shadow:4px 4px 0 var(--ink);font-weight:700}
+.rule b{display:block;font-family:"Secular One";font-size:26px;font-weight:400}
+.rule.l{background:var(--lime)}.rule.r{background:var(--coral);color:#fff}
+.rule .arr{font-size:30px;line-height:1}
+.best{display:inline-block;margin-bottom:14px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 14px;font-size:15px}
+.go{min-height:68px;font-size:26px;width:min(100%,420px)}
+/* countdown */
+.cd{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(10,44,32,.85)}
+.cd span{font-family:"Secular One";font-size:min(46vw,240px);color:var(--lime);-webkit-text-stroke:6px var(--ink);text-shadow:8px 8px 0 var(--ink);animation:boom .9s ease-out both}
+@keyframes boom{from{transform:scale(2.2);opacity:0}25%{opacity:1}to{transform:scale(.8);opacity:0}}
+/* game */
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.clock{flex:none;font-family:"Secular One";font-size:clamp(34px,7vw,46px);line-height:1;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:6px 14px;box-shadow:4px 4px 0 #000;min-width:7ch;text-align:center;font-variant-numeric:tabular-nums}
+.clock.pen{animation:pen .5s}
+@keyframes pen{30%{background:var(--coral);color:#fff;transform:scale(1.08)}}
+.prog{flex:1}
+.ptxt{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin-bottom:4px}
+.bar{height:16px;border:3px solid var(--ink);border-radius:99px;background:#24533f;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lime);transition:width .3s}
+.deck{position:relative;height:clamp(300px,52vh,380px);margin:18px auto 0;max-width:460px;touch-action:none}
+.card{position:absolute;inset:0;border:3px solid var(--ink);border-radius:28px;background:#fff;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 22px;box-shadow:6px 6px 0 var(--ink);user-select:none;-webkit-user-select:none;will-change:transform}
+.card .topic{position:absolute;top:14px;inset-inline-start:16px;border:2px solid var(--ink);border-radius:99px;padding:1px 12px;font-size:14px;font-weight:800;background:var(--sun)}
+.card .num{position:absolute;top:16px;inset-inline-end:18px;font-size:14px;color:var(--mute);font-weight:700}
+.card .say{font-size:clamp(23px,4.8vw,30px);font-weight:800;line-height:1.3;text-wrap:balance}
+.card .hint{position:absolute;bottom:14px;font-size:13px;color:var(--mute)}
+.card.b1{transform:translateY(12px) rotate(3deg);background:#fff6d1}
+.card.b2{transform:translateY(24px) rotate(-3deg);background:#ffe9a0}
+.card.top{cursor:grab;animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.92)}}
+.stamp{position:absolute;top:50px;padding:4px 16px;border:5px solid;border-radius:14px;font-family:"Secular One";font-size:34px;opacity:0;pointer-events:none}
+.stamp.t{inset-inline-end:18px;color:var(--ok);transform:rotate(12deg)}
+.stamp.f{inset-inline-start:18px;color:var(--coral);transform:rotate(-12deg)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:460px;margin:30px auto 0}
+.btns .btn{min-height:72px;flex-direction:column;gap:0;font-size:22px;line-height:1.1}
+.btns small{font-size:13px;font-weight:500}
+.btns .t{background:var(--lime)}
+.flash{max-width:460px;margin:14px auto 0;min-height:52px;border-radius:14px;padding:8px 14px;font-weight:700;font-size:16px;text-align:center;opacity:0;transition:opacity .2s}
+.flash.on{opacity:1}
+.flash.g{background:var(--okbg);color:#137a46}.flash.r{background:var(--badbg);color:#b3261e}
+/* result */
+.res{text-align:center}
+.grade{width:min(250px,62vw);aspect-ratio:1;margin:8px auto 4px;border-radius:50%;border:5px solid var(--ink);display:grid;place-items:center;box-shadow:8px 8px 0 var(--ink);font-family:"Secular One";font-size:min(30vw,130px);line-height:1;color:var(--ink);animation:stamp .7s cubic-bezier(.2,1.6,.4,1) both;direction:ltr}
+@keyframes stamp{from{transform:scale(3) rotate(-25deg);opacity:0}}
+.res h1{font-size:clamp(32px,6vw,46px);margin:12px 0 4px;line-height:1.1}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 6px;box-shadow:4px 4px 0 var(--ink)}
+.stat b{display:block;font-family:"Secular One";font-size:28px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--mute)}
+.newbest{display:inline-block;background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:2px 16px;font-weight:800;transform:rotate(-3deg);animation:pop .5s .6s both}
+.scale{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 18px;direction:ltr}
+.scale span{border:2px solid rgba(255,255,255,.3);border-radius:10px;padding:1px 8px;font-size:13px;color:#cfe6da}
+.scale span.me{background:var(--lime);color:var(--ink);border-color:var(--ink);font-weight:800}
+.box{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:14px 16px;box-shadow:5px 5px 0 var(--ink);text-align:start;margin-bottom:14px}
+.box h2{margin:0 0 8px;font-size:24px}
+.mis{border-inline-start:5px solid var(--coral);background:#fff7f5;border-radius:12px;padding:8px 12px;margin-bottom:8px}
+.mis .q{font-weight:800}
+.mis .a{font-size:15px;color:#3a4a42}
+.mis .a b{color:#137a46}
+.pg{display:inline-block;background:var(--sun);border-radius:99px;padding:0 8px;font-size:12px;font-weight:800;margin-inline-start:6px}
+.perfect{font-weight:700;color:#137a46;margin:0}
+.end{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:8px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx i{position:absolute;width:10px;height:14px;border-radius:2px}
+@media(max-width:600px){.hb span{display:none}.ttl{font-size:17px}.rules{gap:8px}.stats b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="hrow">
+  <a class="btn white hb" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a>
+  <button class="btn sun hb" id="restart" aria-label="התחלה מחדש" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
+  <span class="ttl">ספידראן של רון</span>
+  <button class="mute" id="mute" aria-pressed="false" aria-label="השתקת צלילים"></button>
+</div></header>
+<main id="app"></main>
+<div id="fx"></div>
+<script>
+{
+const S=[
+ ["כל בעלי החיים נושמים – גם ביום וגם בלילה.",1,"נשימה","17","כולם נושמים במשך כל ימי חייהם, ביום ובלילה."],
+ ["הלווייתן קולט חמצן המומס במים, בדיוק כמו דג.",0,"נשימה","17","הלווייתן קולט חמצן מהאוויר – הוא עולה לנשום מעל המים."],
+ ["הפרה היא אוכלת כל.",0,"הזנה","18","הפרה צמחונית – היא ניזונה מאיברי צמחים."],
+ ["בני האדם הם אוכלי כל.",1,"הזנה","18","בני האדם ניזונים גם מצמחים וגם מבשר."],
+ ["עטלפים, עופות וחרקים עפים בעזרת כנפיים.",1,"תנועה","19","כולם עפים בעזרת הכנפיים."],
+ ["שתן וזיעה הם דוגמאות להפרשה.",1,"הפרשה","19","בעלי חיים מפרישים חומרים מהגוף לסביבה, כמו שתן וזיעה."],
+ ["דגי גופי מתרבים בהשרצה.",1,"רבייה","20","בהשרצה הביצים בוקעות בגוף הנקבה והצאצאים יוצאים מיד – כמו אצל גופי וגמבוזיה."],
+ ["פילים מתרבים בהטלת ביצים.",0,"רבייה","20","פילים ממליטים – העובר גדל ברחם הנקבה."],
+ ["הטווס הזכר יוצר תקשורת בעזרת הנוצות הצבעוניות שלו.",1,"תקשורת","21","זו תקשורת בעזרת צבעים."],
+ ["הפרפר והקרפדה עוברים גלגול.",1,"גדילה והתפתחות","22","הזחל שונה מאוד מהפרפר, והראשן שונה מאוד מהקרפדה – זה גלגול."],
+ ["עננים הם יצורים חיים, כי הם זזים.",0,"מאפייני חיים","23","תנועה לבד לא מספיקה. לעננים אין את כל מאפייני החיים."],
+ ["הסנפירים של הדג הם התאמה בהתנהגות.",0,"התאמה לסביבה","24–25","סנפירים הם איברי גוף – התאמה במבנה הגוף."],
+ ["סרטן החולות מסתתר ביום ויוצא בלילה – זו התאמה בהתנהגות.",1,"התאמה לסביבה","27","שעות פעילות ומציאת מסתור הן התאמות בהתנהגות."],
+ ["רוב בעלי החיים המבויתים יכולים לחיות בקלות בלי עזרת האדם.",0,"ביות","28","רוב המבויתים לא יצליחו לחיות בלי עזרת האדם – לכן צריך לדאוג להם."],
+ ["חרקים שמאביקים פרחים מביאים תועלת לאדם.",1,"חיות בר והאדם","29","הם דוגמה לחיות בר מועילות."]
+];
+const PEN=5000;
+const GR=[[97,"A+","#c6f432"],[93,"A","#c6f432"],[90,"A-","#c6f432"],[87,"B+","#9be7ff"],[83,"B","#9be7ff"],[80,"B-","#9be7ff"],[77,"C+","#ffcf3a"],[73,"C","#ffcf3a"],[70,"C-","#ffcf3a"],[60,"D","#ffa16b"],[0,"F","#ff6b57"]];
+const MSG={A:"וואו רון! אלוף הספידראן – אתה מוכן למבחן!",B:"יפה מאוד רון! עוד סיבוב קטן ואתה ב-A.",C:"לא רע! תעבור על הטעויות ונסה לשבור את השיא.",D:"כדאי לחזור על הטעויות ולנסות שוב – אתה תשתפר!",F:"זה רק אימון! תקרא את ההסברים ונסה שוב."};
+const app=document.getElementById('app'),fx=document.getElementById('fx');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let deck=[],i=0,res=[],t0=0,pen=0,raf=0,running=false,busy=false,muted=false,timers=[];
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.random()*(j+1)|0;[a[j],a[r]]=[a[r],a[j]]}return a};
+const fmt=ms=>{const s=ms/1000,m=Math.floor(s/60);return (m?m+':'+String(Math.floor(s%60)).padStart(2,'0'):Math.floor(s))+'.'+Math.floor((ms%1000)/100)};
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+const clearAll=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);running=false;busy=false;document.querySelector('.cd')?.remove()};
+const store={get(){try{return JSON.parse(localStorage.getItem('ron-speedrun')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('ron-speedrun',JSON.stringify(v))}catch(e){}}};
+
+/* sound */
+let ac=null;
+function tone(f,d,type='triangle',w=0,v=.12){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={ok:()=>{tone(660,.1);tone(880,.15,'triangle',.07)},bad:()=>tone(170,.25,'sawtooth',0,.07),beep:()=>tone(520,.12,'square',0,.06),go:()=>tone(1040,.3,'square',0,.07),win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.3,'triangle',k*.11))};
+const mb=document.getElementById('mute');
+const drawMute=()=>{mb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;mb.setAttribute('aria-pressed',muted)};
+mb.onclick=()=>{muted=!muted;drawMute()};drawMute();
+
+function confetti(n){if(RM)return;const c=['#c6f432','#ffcf3a','#ff6b57','#5cc8ff','#fff'];for(let k=0;k<n;k++){const p=document.createElement('i');p.style.background=c[k%c.length];p.style.left=(5+Math.random()*90)+'vw';p.style.top='-20px';fx.appendChild(p);p.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*300}px,${innerHeight+60}px) rotate(${Math.random()*900}deg)`}],{duration:1500+Math.random()*1200,delay:Math.random()*300,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>p.remove()}}
+
+/* start screen */
+function startScreen(){
+ clearAll();const best=store.get();
+ app.innerHTML=`<section class="start">
+  <span class="kicker">מדעים ד׳2 · עמודים 14–29</span>
+  <h1>ספידראן <em>בעלי חיים</em></h1>
+  <svg class="watch" viewBox="0 0 200 200" aria-hidden="true"><g stroke="#10261d" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="84" y="8" width="32" height="22" rx="6" fill="#ff6b57"/><path d="M150 40l16-14" fill="none"/><circle cx="100" cy="112" r="78" fill="#fff"/><circle cx="100" cy="112" r="62" fill="#c6f432"/><path d="M100 112V66M100 112l30 18" fill="none"/><circle cx="100" cy="112" r="8" fill="#10261d"/></g></svg>
+  <p>15 כרטיסים, כל אחד עם משפט מהחומר למבחן. מחליטים כמה שיותר מהר: נכון או לא נכון? כל טעות מוסיפה 5 שניות עונש לשעון.</p>
+  <div class="rules"><div class="rule r"><span class="arr" aria-hidden="true">→</span><b>לא נכון</b>החלקה ימינה</div><div class="rule l"><span class="arr" aria-hidden="true">←</span><b>נכון</b>החלקה שמאלה</div></div>
+  ${best?`<div class="best">השיא שלך: ${fmt(best.time)} שניות · ציון ${best.grade}</div><br>`:''}
+  <button class="btn go" id="go">מוכן? יוצאים!</button>
+  <p style="font-size:14px;margin-top:12px">אפשר גם לשחק עם המקלדת: חץ שמאלה = נכון, חץ ימינה = לא נכון</p></section>`;
+ document.getElementById('go').onclick=countdown;
+}
+
+function countdown(){
+ deck=shuffle(S);i=0;res=[];pen=0;
+ const cd=document.createElement('div');cd.className='cd';document.body.appendChild(cd);
+ const seq=['3','2','1','!GO'];
+ seq.forEach((s,k)=>later(()=>{cd.innerHTML=`<span>${s.replace('!','')}</span>`;k<3?sfx.beep():sfx.go()},RM?k*300:k*750));
+ later(()=>{cd.remove();game()},RM?1200:3000);
+}
+
+/* game */
+function game(){
+ app.innerHTML=`<div class="hud"><div class="clock" id="clock">0.0</div><div class="prog"><div class="ptxt"><span id="ptxt">כרטיס 1 מתוך 15</span><span id="pok">0 נכונות</span></div><div class="bar"><i id="pbar"></i></div></div></div>
+  <div class="deck" id="deck"></div>
+  <div class="btns"><button class="btn coral" id="bf">לא נכון<small>ימינה →</small></button><button class="btn t" id="bt">נכון<small>← שמאלה</small></button></div>
+  <div class="flash" id="flash" role="status"></div>`;
+ document.getElementById('bt').onclick=()=>answer(1);
+ document.getElementById('bf').onclick=()=>answer(0);
+ t0=performance.now();running=true;
+ const clock=document.getElementById('clock');
+ const tick=()=>{if(!running)return;clock.textContent=fmt(performance.now()-t0+pen);raf=requestAnimationFrame(tick)};tick();
+ drawDeck();
+}
+function drawDeck(){
+ const d=document.getElementById('deck');if(!d)return;
+ const show=deck.slice(i,i+3);
+ d.innerHTML=show.map((c,j)=>j?`<div class="card b${j}" style="z-index:${3-j}" aria-hidden="true"></div>`:
+  `<div class="card top" id="top" style="z-index:5"><span class="topic">${c[2]}</span><span class="num">${i+1}/15</span><div class="say">${c[0]}</div><span class="stamp t">נכון</span><span class="stamp f">לא נכון</span><span class="hint">החליקו או לחצו על כפתור</span></div>`).reverse().join('');
+ document.getElementById('ptxt').textContent=`כרטיס ${Math.min(i+1,15)} מתוך 15`;
+ document.getElementById('pbar').style.width=(i/15*100)+'%';
+ document.getElementById('pok').textContent=`${res.filter(r=>r.ok).length} נכונות`;
+ const top=document.getElementById('top');if(!top)return;
+ top.onpointerdown=e=>{if(busy)return;const sx=e.clientX;let dx=0;try{top.setPointerCapture(e.pointerId)}catch(_){}
+  top.style.animation='none';top.style.transition='none';
+  top.onpointermove=ev=>{dx=ev.clientX-sx;top.style.transform=`translateX(${dx}px) rotate(${dx/14}deg)`;
+   top.querySelector('.stamp.t').style.opacity=Math.max(0,Math.min(1,-dx/90));top.querySelector('.stamp.f').style.opacity=Math.max(0,Math.min(1,dx/90))};
+  top.onpointerup=top.onpointercancel=()=>{top.onpointermove=null;top.onpointerup=null;
+   if(dx<-90)answer(1,dx);else if(dx>90)answer(0,dx);else{top.style.transition='transform .2s';top.style.transform='';top.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0)}}};
+}
+function answer(v,dx){
+ if(!running||busy)return;busy=true;
+ const c=deck[i],ok=c[1]===v,top=document.getElementById('top');
+ res.push({c,v,ok});
+ if(!ok){pen+=PEN;const cl=document.getElementById('clock');cl.classList.remove('pen');void cl.offsetWidth;cl.classList.add('pen');sfx.bad()}else sfx.ok();
+ const fl=document.getElementById('flash');
+ fl.className='flash on '+(ok?'g':'r');
+ fl.innerHTML=ok?`נכון! ${c[4]}`:`אופס! התשובה: ${c[1]?'נכון':'לא נכון'} · +5 שניות`;
+ top.querySelector(v?'.stamp.t':'.stamp.f').style.opacity=1;
+ top.style.borderColor=ok?'#1fb85a':'#ff6b57';
+ const dir=v?-1:1;
+ const next=()=>{i++;busy=false;if(i>=deck.length)finish();else drawDeck()};
+ if(RM){later(next,250);return}
+ top.style.transition='none';
+ top.animate([{transform:top.style.transform||'none'},{transform:`translateX(${dir*700}px) rotate(${dir*40}deg)`,opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'}).onfinish=next;
+}
+
+/* result */
+function gradeOf(p){return GR.find(g=>p>=g[0])}
+function finish(){
+ running=false;cancelAnimationFrame(raf);
+ const time=performance.now()-t0+pen,right=res.filter(r=>r.ok).length,pct=Math.round(right/15*100),[,g,col]=gradeOf(right/15*100);
+ const prev=store.get();
+ const better=!prev||GR.findIndex(x=>x[1]===g)<GR.findIndex(x=>x[1]===prev.grade)||(g===prev.grade&&time<prev.time);
+ if(better)store.set({time,grade:g});
+ const wrong=res.filter(r=>!r.ok);
+ app.innerHTML=`<section class="res">
+  <div class="grade" style="background:${col}">${g}</div>
+  ${better&&prev?'<span class="newbest">שיא חדש!</span>':''}
+  <h1>${MSG[g[0]]}</h1>
+  <div class="stats"><div class="stat"><b>${fmt(time)}</b><span>שניות</span></div><div class="stat"><b>${right}/15</b><span>נכונות (${pct}%)</span></div><div class="stat"><b>+${wrong.length*5}</b><span>שניות עונש</span></div></div>
+  <div class="scale">${GR.map(x=>`<span class="${x[1]===g?'me':''}">${x[1]}</span>`).join('')}</div>
+  <div class="box"><h2>${wrong.length?'תיקון טעויות':'אין אף טעות!'}</h2>
+   ${wrong.length?wrong.map(r=>`<div class="mis"><div class="q">״${r.c[0]}״<span class="pg">עמ׳ ${r.c[3]}</span></div><div class="a">ענית: ${r.v?'נכון':'לא נכון'} · התשובה: <b>${r.c[1]?'נכון':'לא נכון'}</b><br>${r.c[4]}</div></div>`).join(''):'<p class="perfect">כל 15 הכרטיסים נכונים. נשאר רק לשבור את השיא בזמן!</p>'}
+  </div>
+  <div class="end"><button class="btn" id="again">עוד סיבוב (סדר חדש)</button><a class="btn white" href="./">לדף הבית</a></div></section>`;
+ document.getElementById('again').onclick=countdown;
+ if(right>=13){sfx.win();confetti(right===15?150:80)}
+ scrollTo(0,0);
+}
+
+document.getElementById('restart').onclick=startScreen;
+addEventListener('keydown',e=>{if(!running)return;if(e.key==='ArrowLeft'){e.preventDefault();answer(1)}if(e.key==='ArrowRight'){e.preventDefault();answer(0)}});
+startScreen();
+}
+</script>
+</body>
+</html>
