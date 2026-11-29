@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>האקדמיה לטייסי מספרים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e6f3ff; --bg2:#c4e4ff; --panel:#ffffff; --ink:#1d1846; --muted:#55527a; --soft:#f3efff;
+  --grape:#5b2eff; --grapeText:#4a20e0; --sun:#ffc93c; --mint:#1fc794; --coral:#ff5d73; --sky:#3aa8ff;
+  --line:#1d1846; --shadow:#1d1846; --hl:#fff1b8; --star:0; --tipbg:#fff6d6; --warnbg:#ffe4e8; --notebg:#e2fff4;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#120f33; --bg2:#231b5e; --panel:#1f1a4a; --ink:#f4f2ff; --muted:#bdb8ea; --soft:#2a2362;
+    --grapeText:#b9a8ff; --line:#0a0820; --shadow:#05040f; --hl:#5c4a00; --star:1;
+    --tipbg:#3a3010; --warnbg:#3d1620; --notebg:#0f3a2e; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#120f33; --bg2:#231b5e; --panel:#1f1a4a; --ink:#f4f2ff; --muted:#bdb8ea; --soft:#2a2362;
+  --grapeText:#b9a8ff; --line:#0a0820; --shadow:#05040f; --hl:#5c4a00; --star:1;
+  --tipbg:#3a3010; --warnbg:#3d1620; --notebg:#0f3a2e; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;font-family:Rubik,"Segoe UI",Arial,sans-serif;color:var(--ink);font-size:18px;line-height:1.7;
+  background:radial-gradient(1100px 560px at 85% -10%,var(--bg2),transparent 60%),var(--bg);background-attachment:fixed;-webkit-tap-highlight-color:transparent}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--star);z-index:0;
+  background-image:radial-gradient(1.5px 1.5px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),
+  radial-gradient(2px 2px at 50% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 85%,#fff,transparent),radial-gradient(1.5px 1.5px at 85% 45%,#fff,transparent),
+  radial-gradient(1px 1px at 15% 90%,#fff,transparent),radial-gradient(1px 1px at 60% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 15%,#fff,transparent)}
+.app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:16px 16px 60px}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.2;margin:0}
+h3{font-size:24px;margin:30px 0 8px}
+p{margin:0 0 12px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+b.n{font-weight:800;color:var(--grapeText)}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+.chunky{background:var(--panel);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--shadow)}
+.btn{border:3px solid var(--line);border-radius:14px;padding:9px 18px;font-size:17px;font-weight:700;background:var(--sun);color:#1d1846;
+  box-shadow:3px 3px 0 var(--shadow);transition:transform .08s,box-shadow .08s;text-decoration:none;display:inline-block}
+.btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.btn.grape{background:var(--grape);color:#fff}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.btn.mint{background:var(--mint);color:#0d2a22}
+.btn.sm{padding:6px 12px;font-size:15px}
+input.num{font-family:inherit;font-size:20px;font-weight:700;width:120px;padding:6px 10px;border:3px solid var(--line);border-radius:12px;background:var(--soft);color:var(--ink);text-align:center;direction:ltr}
+
+/* home */
+.hero{padding:26px 22px;margin:8px 0 22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(36px,8vw,54px);color:var(--grapeText);text-shadow:3px 3px 0 var(--sun)}
+.hero p{color:var(--muted);font-size:19px;max-width:34ch;margin-top:10px}
+.hero .badge{position:absolute;left:18px;top:14px;font-size:64px;transform:rotate(-12deg)}
+.prog{margin-top:14px;display:flex;align-items:center;gap:12px;font-weight:700}
+.prog .bar{flex:1;height:18px;border:3px solid var(--line);border-radius:99px;overflow:hidden;background:var(--soft)}
+.prog .bar i{display:block;height:100%;background:repeating-linear-gradient(45deg,var(--mint) 0 10px,#3fe0ae 10px 20px)}
+.group{margin:24px 4px 10px;font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.tile{display:flex;gap:12px;align-items:center;padding:12px 14px;text-align:right;position:relative;text-decoration:none;color:var(--ink)}
+.tile .em{width:54px;height:54px;flex:0 0 54px;border-radius:16px;border:3px solid var(--line);display:grid;place-items:center;font-size:26px}
+.tile .tt{font-weight:800;font-size:17px;line-height:1.3}
+.tile .ts{font-size:14px;color:var(--muted);line-height:1.35}
+.tile .done{position:absolute;left:10px;top:8px;font-size:18px}
+
+/* topic */
+.topbar{display:flex;gap:10px;align-items:center;margin-bottom:14px}
+.topbar .sp{flex:1}
+.iconbtn{width:46px;height:46px;border:3px solid var(--line);border-radius:14px;background:var(--panel);font-size:21px;box-shadow:3px 3px 0 var(--shadow);display:grid;place-items:center;padding:0;text-decoration:none}
+.thead{padding:20px 20px 18px;margin-bottom:20px;display:flex;gap:16px;align-items:center}
+.thead .em{width:76px;height:76px;flex:0 0 76px;border-radius:22px;border:3px solid var(--line);display:grid;place-items:center;font-size:40px;transform:rotate(-6deg)}
+.thead h2{font-size:clamp(28px,6vw,38px)}
+.thead p{margin:4px 0 0;color:var(--muted)}
+.body{padding:4px 4px}
+.call{border:3px solid var(--line);border-radius:18px;padding:12px 16px;margin:16px 0;box-shadow:4px 4px 0 var(--shadow)}
+.call .h{font-weight:800;margin-bottom:4px}
+.call.tip{background:var(--tipbg)} .call.warn{background:var(--warnbg)} .call.note{background:var(--notebg)}
+.call ol,.call ul{margin:4px 0;padding-right:22px}
+.ex{background:var(--panel);border:3px dashed var(--grape);border-radius:18px;padding:14px 16px;margin:14px 0}
+.ex .h{font-weight:800;color:var(--grapeText);margin-bottom:4px}
+.big{font-size:clamp(24px,6vw,32px);font-weight:800}
+.mark{background:var(--hl);border-radius:6px;padding:0 4px}
+table.t{border-collapse:separate;border-spacing:0;width:100%;margin:12px 0;border:3px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+table.t th,table.t td{padding:8px 10px;border-bottom:2px solid var(--soft);text-align:right;vertical-align:top}
+table.t th{background:var(--soft);font-weight:800}
+table.t tr:last-child td{border-bottom:none}
+.widget{background:var(--panel);border:3px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--shadow);padding:16px;margin:18px 0}
+.widget .wt{font-weight:800;font-size:19px;margin-bottom:10px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+
+/* place value */
+.pv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl;max-width:440px;margin:0 auto}
+.pv .col{display:flex;flex-direction:column;align-items:center;gap:6px;border:3px solid var(--line);border-radius:16px;padding:8px 4px;background:var(--soft)}
+.pv .lab{font-size:14px;font-weight:700;color:var(--muted)}
+.pv .dig{font-size:40px;font-weight:800;line-height:1}
+.pv .val{font-size:15px;font-weight:700}
+.pv button{width:40px;height:34px;border:2px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px}
+.pvout{text-align:center;margin-top:12px}
+
+/* vertical arithmetic */
+.vwrap{display:flex;justify-content:center;margin:10px 0}
+.vgrid{direction:ltr;display:grid;gap:0;font-size:34px;font-weight:800;line-height:1.15}
+.vgrid span{width:44px;text-align:center;position:relative;border-radius:8px}
+.vgrid .carry{font-size:18px;color:var(--coral);height:26px}
+.vgrid .rule{grid-column:1/-1;border-top:4px solid var(--ink);margin:4px 0}
+.vgrid .act{background:var(--hl)}
+.vgrid .res{color:var(--grapeText)}
+.vgrid .strike{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:3px;opacity:.55}
+.steptext{min-height:58px;text-align:center;font-weight:600;background:var(--soft);border-radius:14px;padding:10px 12px;margin-top:6px}
+
+/* times grid */
+.tgrid{direction:ltr;display:grid;grid-template-columns:repeat(11,1fr);gap:3px;max-width:520px;margin:0 auto}
+.tgrid button,.tgrid span{aspect-ratio:1;border:2px solid var(--line);border-radius:8px;font-weight:700;font-size:clamp(11px,2.8vw,16px);display:grid;place-items:center;padding:0;background:var(--panel)}
+.tgrid span{background:var(--sun);color:#1d1846;border-color:var(--line)}
+.tgrid span.corner{background:transparent;border:none;color:var(--ink)}
+.tgrid button.on{background:#d9ceff;color:#1d1846}
+.tgrid button.hit{background:var(--grape);color:#fff}
+.tout{text-align:center;font-size:24px;font-weight:800;margin-top:10px;min-height:38px}
+
+/* area model */
+.area{display:flex;direction:ltr;height:120px;border:3px solid var(--line);border-radius:12px;overflow:hidden;margin:10px 0}
+.area div{display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:18px;text-align:center;line-height:1.3;color:#1d1846}
+.area .a1{background:#cfe9ff} .area .a2{background:#ffe7a8;border-left:3px solid var(--line)}
+
+/* order ladder */
+.ladder{display:grid;gap:8px;margin:12px 0}
+.ladder div{border:3px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:10px;align-items:center}
+.ladder .n1{background:#ffd3dc;color:#1d1846} .ladder .n2{background:#ffe7a8;color:#1d1846;margin-right:26px} .ladder .n3{background:#c8f5e3;color:#1d1846;margin-right:52px}
+.ladder .k{width:34px;height:34px;flex:0 0 34px;border-radius:50%;background:var(--line);color:#fff;display:grid;place-items:center}
+.oexpr{text-align:center;font-size:clamp(24px,6.5vw,34px);font-weight:800;margin:10px 0}
+.oexpr .hl{background:var(--sun);color:#1d1846;border-radius:8px;padding:0 6px}
+
+/* misc */
+.seqrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.seqrow span{min-width:74px;text-align:center;padding:6px;border:3px solid var(--line);border-radius:12px;font-weight:800;background:var(--panel)}
+.seqrow span.q{background:var(--sun);color:#1d1846}
+.seqrow i{font-style:normal;color:var(--coral);font-weight:800;font-size:15px;align-self:center}
+.plates{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0}
+.plate{border:3px solid var(--line);border-radius:50%;width:96px;height:96px;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;background:var(--soft);font-size:18px;padding:8px}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.badges span{border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800}
+.yes{background:var(--mint);color:#0d2a22} .no{background:var(--warnbg);color:var(--ink)}
+.quiz{border:3px solid var(--line);border-radius:22px;padding:14px 16px;margin:24px 0 10px;background:linear-gradient(135deg,var(--soft),var(--panel));box-shadow:5px 5px 0 var(--shadow)}
+.quiz .qh{font-family:"Secular One",Rubik,sans-serif;font-size:22px;margin-bottom:6px}
+.qi{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:10px 0;border-top:2px dashed var(--soft)}
+.qi:first-of-type{border-top:none}
+.qi .q{flex:1 1 100%}
+.qi .fb{font-weight:700}
+.qi .fb.good{color:#0f9c70} .qi .fb.bad{color:var(--coral)}
+.reveal{margin-top:6px}
+.reveal .ans{display:none;background:var(--notebg);border-radius:12px;padding:8px 12px;margin-top:8px}
+.reveal.open .ans{display:block}
+.foot{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-top:30px}
+input[type=range]{width:100%;accent-color:var(--grape)}
+svg text{fill:var(--ink);font-family:Rubik,sans-serif;font-weight:700}
+svg .ln{stroke:var(--ink)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* site home bar */
+.sitebar{position:relative;z-index:30;display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px);background:#0a2c20;border-bottom:3px solid #10261d}
+.sitebar a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:3px solid #10261d;border-radius:12px;background:#fff;color:#10261d;font:700 15px/1 Rubik,Arial,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #000}
+.sitebar span{color:#cfe6da;font:500 14px Rubik,Arial,sans-serif}
+</style>
+</head>
+<body>
+<nav class="sitebar"><a href="./" aria-label="לדף הבית של האתר"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span>מתמטיקה · האקדמיה לטייסי מספרים</span></nav>
+<div class="app" id="app"></div>
+<script>
+/* ---------- helpers ---------- */
+const fmt=n=>Number(n).toLocaleString('en-US');
+const L=s=>`<span class="ltr">${s}</span>`;
+const N=s=>`<b class="n ltr">${s}</b>`;
+const $=s=>document.querySelector(s);
+const U=['','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע'];
+const TEEN=['עשר','אחת עשרה','שתים עשרה','שלוש עשרה','ארבע עשרה','חמש עשרה','שש עשרה','שבע עשרה','שמונה עשרה','תשע עשרה'];
+const TENS=['','','עשרים','שלושים','ארבעים','חמישים','שישים','שבעים','שמונים','תשעים'];
+const HUN=['','מאה','מאתיים','שלוש מאות','ארבע מאות','חמש מאות','שש מאות','שבע מאות','שמונה מאות','תשע מאות'];
+const THO=['','אלף','אלפיים','שלושת אלפים','ארבעת אלפים','חמשת אלפים','ששת אלפים','שבעת אלפים','שמונת אלפים','תשעת אלפים'];
+function words(n){
+  if(n===0)return 'אפס';
+  const th=Math.floor(n/1000),h=Math.floor(n/100)%10,t=Math.floor(n/10)%10,u=n%10,parts=[];
+  if(th)parts.push(THO[th]); if(h)parts.push(HUN[h]);
+  let last=null,internal=false;
+  if(t===1)last=TEEN[u]; else if(t>=2&&u){last=TENS[t]+' ו'+U[u];internal=true} else if(t>=2)last=TENS[t]; else if(u)last=U[u];
+  if(last){if(parts.length&&!internal)parts.push('ו'+last);else parts.push(last)}
+  else if(parts.length>1)parts[parts.length-1]='ו'+parts[parts.length-1];
+  return parts.join(' ');
+}
+const call=(type,title,html)=>`<div class="call ${type}"><div class="h">${title}</div>${html}</div>`;
+const ex=(title,html)=>`<div class="ex"><div class="h">${title}</div>${html}</div>`;
+function quiz(items){
+  return `<div class="quiz"><div class="qh">🎯 נסו בעצמכם</div>${items.map(([q,a,hint])=>`
+   <div class="qi" data-a="${a}"><div class="q">${q}</div>
+   <input class="num" inputmode="numeric" aria-label="תשובה"><button class="btn sm grape qc">בדיקה</button><span class="fb"></span>
+   ${hint?`<div class="q" style="font-size:15px;color:var(--muted);display:none" data-hint>💡 ${hint}</div>`:''}</div>`).join('')}</div>`;
+}
+function bindQuiz(){
+  document.querySelectorAll('.qi').forEach(row=>{
+    const inp=row.querySelector('input'),fb=row.querySelector('.fb'),go=()=>{
+      const v=inp.value.replace(/[,\s]/g,'').trim();if(!v)return;
+      const ok=v===String(row.dataset.a).replace(/[,\s]/g,'');
+      fb.className='fb '+(ok?'good':'bad');fb.textContent=ok?'✔ נכון! כל הכבוד':'✘ עוד לא. נסו שוב';
+      const h=row.querySelector('[data-hint]');if(h&&!ok)h.style.display='block';
+    };
+    row.querySelector('.qc').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};
+  });
+  document.querySelectorAll('.reveal button').forEach(b=>b.onclick=()=>{const r=b.closest('.reveal');r.classList.toggle('open');b.textContent=r.classList.contains('open')?'הסתירו את הפתרון':'הציגו את הפתרון'});
+}
+const reveal=(q,ans)=>`<div class="ex"><div>${q}</div><div class="reveal"><button class="btn sm ghost">הציגו את הפתרון</button><div class="ans">${ans}</div></div></div>`;
+
+/* ---------- vertical arithmetic stepper ---------- */
+function addSteps(a,b){
+  const n=Math.max(String(a).length,String(b).length)+1;
+  const A=String(a).padStart(n,' ').split(''),B=String(b).padStart(n,' ').split('');
+  const cols=['אחדות','עשרות','מאות','אלפים','עשרות אלפים'];
+  let carry=Array(n).fill(''),res=Array(n).fill(''),c=0;const steps=[];
+  steps.push({carry:[...carry],res:[...res],act:-1,text:'כותבים את המספרים זה מתחת לזה: אחדות מתחת לאחדות, עשרות מתחת לעשרות. מתחילים מימין — מהאחדות.'});
+  for(let k=0;k<n;k++){
+    const i=n-1-k,x=A[i]===' '?0:+A[i],y=B[i]===' '?0:+B[i];
+    if(A[i]===' '&&B[i]===' '&&!c)break;
+    const s=x+y+c;
+    let txt=`${cols[k]}: ${L(`${x} + ${y}${c?` + ${c}`:''} = ${s}`)}. `;
+    if(s>=10){txt+=`כותבים ${s%10} ומעבירים 1 לעמודת ה${cols[k+1]}.`;if(i>0)carry[i-1]='1'}else txt+=`כותבים ${s}.`;
+    res[i]=String(s%10);c=s>=10?1:0;
+    if(A[i]===' '&&B[i]===' '){res[i]='1';txt=`נשאר 1 שהעברנו — כותבים אותו בעמודת ה${cols[k]}.`}
+    steps.push({carry:[...carry],res:[...res],act:i,text:txt});
+  }
+  steps.push({carry:[...carry],res:[...res],act:-1,text:`התשובה: ${L(`${fmt(a)} + ${fmt(b)} = ${fmt(a+b)}`)} 🎉`});
+  return {A,B,op:'+',steps};
+}
+function subSteps(a,b){
+  const n=String(a).length;
+  const A=String(a).split('').map(Number),B=String(b).padStart(n,' ').split('');
+  const cols=['אחדות','עשרות','מאות','אלפים'];
+  let t=[...A],changed=Array(n).fill(false),res=Array(n).fill('');const steps=[];
+  const snap=(act,text)=>steps.push({t:[...t],changed:[...changed],res:[...res],act,text});
+  snap(-1,'כותבים את המספר הגדול למעלה ואת הקטן מתחתיו, ספרה מתחת לספרה. מתחילים מהאחדות.');
+  for(let k=0;k<n;k++){
+    const i=n-1-k,y=B[i]===' '?0:+B[i];
+    let txt='';
+    if(t[i]<y){
+      let j=i-1;while(t[j]===0)j--;
+      txt=`${cols[k]}: ${t[i]} קטן מ-${y}, אז פורטים. `;
+      t[j]--;changed[j]=true;
+      if(j<i-1)txt+=`בעמודה השכנה יש 0, אז הולכים עוד שמאלה: לוקחים 1 מה${cols[n-1-j]}. האפסים בדרך הופכים ל-9. `;
+      else txt+=`לוקחים 1 מה${cols[n-1-j]}. `;
+      for(let m=j+1;m<i;m++){t[m]=9;changed[m]=true}
+      t[i]+=10;changed[i]=true;
+      txt+=`עכשיו יש ${t[i]}, ו-${L(`${t[i]} − ${y} = ${t[i]-y}`)}.`;
+    }else txt=`${cols[k]}: ${L(`${t[i]} − ${y} = ${t[i]-y}`)}.`;
+    res[i]=String(t[i]-y);snap(i,txt);
+  }
+  // strip leading zeros in result display
+  for(let i=0;i<n-1&&res[i]==='0';i++)res[i]='';
+  steps[steps.length-1].res=[...res];
+  snap(-1,`התשובה: ${L(`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}`)} 🎉 בדיקה: ${L(`${fmt(a-b)} + ${fmt(b)} = ${fmt(a)}`)}`);
+  return {A,B,op:'−',steps,sub:true};
+}
+function renderV(data,si){
+  const s=data.steps[si],n=data.A.length,cells=[];
+  const cls=i=>i===s.act?' act':'';
+  cells.push('<span class="carry"></span>');
+  for(let i=0;i<n;i++){
+    if(data.sub)cells.push(`<span class="carry${cls(i)}">${s.changed[i]?s.t[i]:''}</span>`);
+    else cells.push(`<span class="carry${cls(i)}">${s.carry[i]}</span>`);
+  }
+  cells.push('<span></span>');
+  for(let i=0;i<n;i++){const d=data.A[i];cells.push(`<span class="${data.sub&&s.changed[i]?'strike':''}${cls(i)}">${d===' '?'':d}</span>`)}
+  cells.push(`<span>${data.op}</span>`);
+  for(let i=0;i<n;i++)cells.push(`<span class="${cls(i)}">${data.B[i]===' '?'':data.B[i]}</span>`);
+  cells.push('<div class="rule"></div><span></span>');
+  for(let i=0;i<n;i++)cells.push(`<span class="res${cls(i)}">${s.res[i]}</span>`);
+  return `<div class="vwrap"><div class="vgrid" style="grid-template-columns:repeat(${n+1},44px)">${cells.join('')}</div></div><div class="steptext">${s.text}</div>`;
+}
+function vWidget(id,kind,a,b){
+  return `<div class="widget" id="${id}"><div class="wt">🛠️ מכונת ה${kind==='add'?'חיבור':'חיסור'} — צעד אחר צעד</div>
+   <div class="ctrl"><input class="num" data-a value="${a}" inputmode="numeric" aria-label="מספר ראשון"><b>${kind==='add'?'+':'−'}</b><input class="num" data-b value="${b}" inputmode="numeric" aria-label="מספר שני"><button class="btn sm ghost" data-load>טענו תרגיל</button></div>
+   <div data-view></div><div class="ctrl" style="justify-content:center"><button class="btn sm ghost" data-prev>→ צעד אחורה</button><button class="btn grape" data-next>צעד הבא ←</button></div></div>`;
+}
+function bindV(id,kind){
+  const w=document.getElementById(id);let data,si=0;
+  const load=()=>{const a=parseInt(w.querySelector('[data-a]').value.replace(/,/g,'')),b=parseInt(w.querySelector('[data-b]').value.replace(/,/g,''));
+    const view=w.querySelector('[data-view]');
+    if(!(a>0&&b>0&&a<=9999&&b<=9999)){view.innerHTML='<div class="steptext">כתבו שני מספרים בין 1 ל-9,999.</div>';data=null;return}
+    if(kind==='sub'&&b>a){view.innerHTML='<div class="steptext">בחיסור, המספר הגדול צריך להיות למעלה. החליפו את הסדר.</div>';data=null;return}
+    data=kind==='add'?addSteps(a,b):subSteps(a,b);si=0;draw()};
+  const draw=()=>{w.querySelector('[data-view]').innerHTML=renderV(data,si);w.querySelector('[data-next]').textContent=si>=data.steps.length-1?'מההתחלה ↺':'צעד הבא ←'};
+  w.querySelector('[data-load]').onclick=load;
+  w.querySelector('[data-next]').onclick=()=>{if(!data)return;si=si>=data.steps.length-1?0:si+1;draw()};
+  w.querySelector('[data-prev]').onclick=()=>{if(!data)return;si=Math.max(0,si-1);draw()};
+  load();
+}
+
+/* ---------- topics ---------- */
+const T=[];
+const add=o=>T.push(o);
+
+add({id:'place-value',group:'מספרים עד 10,000',emoji:'🔢',color:'#ffc93c',title:'מבנה עשרוני',sub:'לכל ספרה יש מקום וערך',
+body:()=>`
+<p>במספר בן ארבע ספרות יש ארבעה מקומות: <b>אלפים, מאות, עשרות ואחדות</b>. המקום של הספרה קובע כמה היא שווה. הספרה 8 יכולה להיות שווה 8, 80, 800 או 8,000 — הכול תלוי איפה היא עומדת.</p>
+<div class="widget"><div class="wt">🧱 בנו מספר — לחצו על החצים</div>
+ <div class="pv" id="pv"></div><div class="pvout" id="pvout"></div></div>
+${ex('דוגמה מהמבחן: המספר 7,865',`
+<table class="t"><tr><th>אלפים</th><th>מאות</th><th>עשרות</th><th>אחדות</th></tr><tr><td>7</td><td>8</td><td>6</td><td>5</td></tr><tr><td>7,000</td><td>800</td><td>60</td><td>5</td></tr></table>
+<p>תרגיל לפי המבנה העשרוני: ${N('7,000 + 800 + 60 + 5 = 7,865')}</p>`)}
+<h3>מספר גדול ב-10, ב-100 או ב-1,000</h3>
+<p>כשמוסיפים 1,000 — רק ספרת האלפים גדלה ב-1. כשמוסיפים 100 — ספרת המאות, וכן הלאה.</p>
+<p>${N('7,865 + 1,000 = 8,865')} &nbsp;·&nbsp; ${N('7,865 + 100 = 7,965')} &nbsp;·&nbsp; ${N('7,865 − 10 = 7,855')}</p>
+${call('warn','⚠️ שימו לב — כשהספרה היא 9',`<p style="margin:0">${N('4,960 + 100')} הוא לא 4,1060! 9 מאות ועוד מאה הן 10 מאות = אלף. לכן ${N('4,960 + 100 = 5,060')}.</p>`)}
+<h3>מחליפים ספרה — בכמה המספר השתנה?</h3>
+<p>במספר 7,865 נחליף את ספרת העשרות (6) בספרה 2. המספר החדש: ${N('7,825')}.</p>
+<p>הוא <b>קטן</b>, כי 2 קטן מ-6. בכמה? ${L('6 − 2 = 4')} עשרות, כלומר ב-<b>40</b>.</p>
+${call('tip','💡 הטריק','<p style="margin:0">מחשבים את ההפרש בין הספרות ומוסיפים את המקום: הפרש של 4 במקום העשרות = 40. במקום המאות = 400. במקום האלפים = 4,000.</p>')}
+${quiz([['מה הערך של הספרה 3 במספר 4,390?','300','הספרה 3 נמצאת במקום המאות.'],['איזה מספר גדול ב-1,000 מ-6,745?','7745','רק ספרת האלפים משתנה.'],['איזה מספר קטן ב-100 מ-4,390?','4290'],['במספר 6,745 מחליפים את ספרת העשרות (4) ב-8. בכמה המספר גדל?','40','8 − 4 = 4 עשרות.']])}`,
+init(){
+  let d=[7,8,6,5];const lab=['אלפים','מאות','עשרות','אחדות'],pl=[1000,100,10,1];
+  const draw=()=>{
+    $('#pv').innerHTML=d.map((x,i)=>`<div class="col"><span class="lab">${lab[i]}</span><button data-u="${i}" aria-label="הגדלה">▲</button><span class="dig">${x}</span><button data-d="${i}" aria-label="הקטנה">▼</button><span class="val ltr">${fmt(x*pl[i])}</span></div>`).join('');
+    const n=d[0]*1000+d[1]*100+d[2]*10+d[3];
+    const parts=d.map((x,i)=>x*pl[i]).filter(x=>x).map(fmt);
+    $('#pvout').innerHTML=`<div class="big">${L(fmt(n))}</div><div>${L(parts.join(' + ')||'0')}</div><div style="color:var(--grapeText);font-weight:700">${words(n)}</div>`;
+    $('#pv').querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const i=+b.dataset.u;d[i]=(d[i]+1)%10;if(i===0&&d[0]===0)d[0]=1;draw()});
+    $('#pv').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;d[i]=(d[i]+9)%10;if(i===0&&d[0]===0)d[0]=9;draw()});
+  };draw();
+}});
+
+add({id:'words',group:'מספרים עד 10,000',emoji:'✍️',color:'#7fd3ff',title:'מספרים במילים ובספרות',sub:'אלפיים, שלושת אלפים, ו־החיבור',
+body:()=>`
+<p>כותבים את המספר מהמקום הגדול לקטן: קודם האלפים, אחר כך המאות, ובסוף העשרות והאחדות.</p>
+<table class="t"><tr><th>אלפים</th><th>מאות</th></tr>
+${[1,2,3,4,5,6,7,8,9].map(i=>`<tr><td>${L(fmt(i*1000))} — ${THO[i]}</td><td>${L(i*100)} — ${HUN[i]}</td></tr>`).join('')}</table>
+${call('note','🧠 שלושה כללים שכדאי לזכור',`<ol>
+<li><b>אלף, אלפיים</b> — ומ-3,000 אומרים: שלושת אלפים, ארבעת אלפים, חמשת אלפים...</li>
+<li><b>ו׳ החיבור</b> נכנסת לפני החלק האחרון: ${L('8,630')} = שמונת אלפים שש מאות <span class="mark">ו</span>שלושים.</li>
+<li>אם יש עשרות וגם אחדות — ה־ו׳ באה ביניהן: ${L('6,421')} = ששת אלפים ארבע מאות עשרים <span class="mark">ו</span>אחת.</li></ol>`)}
+<h3>מה עושים עם אפס?</h3>
+<p>אפס לא אומרים — פשוט מדלגים עליו.</p>
+<p>${L('3,060')} = שלושת אלפים ושישים &nbsp;·&nbsp; ${L('4,009')} = ארבעת אלפים ותשע &nbsp;·&nbsp; ${L('3,207')} = שלושת אלפים מאתיים ושבע</p>
+<h3>ממילים לספרות</h3>
+<p>מציירים ארבע משבצות — אלפים, מאות, עשרות, אחדות — וממלאים כל אחת. מקום שלא הוזכר מקבל <b>0</b>.</p>
+${ex('חמשת אלפים ושבע',`<table class="t" style="text-align:center"><tr><th>אלפים</th><th>מאות</th><th>עשרות</th><th>אחדות</th></tr><tr><td>5</td><td><span class="mark">0</span></td><td><span class="mark">0</span></td><td>7</td></tr></table><p>התשובה: ${N('5,007')}</p>`)}
+<div class="widget"><div class="wt">🔤 מתרגם המספרים</div><div class="ctrl"><input class="num" id="wIn" value="5318" inputmode="numeric" aria-label="מספר"></div>
+<div id="wOut" style="font-size:22px;font-weight:700;color:var(--grapeText)"></div><div style="font-size:15px;color:var(--muted)">הקלידו מספר בין 1 ל-9,999 וראו איך כותבים אותו במילים.</div></div>
+${quiz([['כתבו בספרות: שמונת אלפים ארבע מאות ושבע','8407','אין עשרות — שמים 0 במקום העשרות.'],['כתבו בספרות: חמשת אלפים תשע מאות תשעים ואחת','5991'],['כתבו בספרות: אלפיים וארבעים','2040','אין מאות ואין אחדות.']])}`,
+init(){const go=()=>{const n=parseInt($('#wIn').value.replace(/,/g,''));$('#wOut').textContent=n>0&&n<=9999?words(n):'—'};$('#wIn').oninput=go;go()}});
+
+add({id:'compare',group:'מספרים עד 10,000',emoji:'⚖️',color:'#ff9bb0',title:'השוואה וסידור',sub:'גדול, קטן או שווה',
+body:()=>`
+<p>כשמשווים שני מספרים בני ארבע ספרות, מתחילים <b>מהספרה השמאלית</b> — האלפים. הספרה הראשונה שונה היא שמכריעה.</p>
+${ex('6,089 או 6,098?',`<table class="t" style="text-align:center"><tr><th></th><th>אלפים</th><th>מאות</th><th>עשרות</th><th>אחדות</th></tr>
+<tr><td>${L('6,089')}</td><td>6</td><td>0</td><td><span class="mark">8</span></td><td>9</td></tr><tr><td>${L('6,098')}</td><td>6</td><td>0</td><td><span class="mark">9</span></td><td>8</td></tr></table>
+<p>אלפים שווים, מאות שוות, בעשרות 8 קטן מ-9. לכן: ${N('6,089 &lt; 6,098')}</p>`)}
+${call('tip','🐊 איך זוכרים את הסימן?',`<p style="margin:0">הסימן הוא פה של תנין רעב — הוא תמיד פותח את הפה לכיוון <b>המספר הגדול</b>. הצד החד מצביע על הקטן: ${N('4,500 &gt; 4,050')}</p>`)}
+<h3>כשאחד הצדדים הוא תרגיל</h3>
+<p>קודם מחשבים, אחר כך משווים: ${L('3,000 + 700 + 5')} = ${L('3,705')}, ולכן ${N('3,000 + 700 + 5 = 3,705')}.</p>
+<h3>סידור מהקטן לגדול</h3>
+<p>מוצאים את הקטן ביותר, כותבים אותו, ואז את הבא אחריו. בודקים קודם את ספרת האלפים: מי שמתחיל ב-4 קטן מכל מי שמתחיל ב-5.</p>
+${ex('סדרו: 5,409 · 5,094 · 5,940 · 4,995',`<p style="margin:0">${N('4,995 , 5,094 , 5,409 , 5,940')}</p>`)}
+${call('warn','⚠️ טעות נפוצה',`<p style="margin:0">${L('9,999')} נראה ״מלא תשיעיות״, אבל ${N('9,999 &lt; 10,000')} — למספר בן 5 ספרות יש תמיד יותר.</p>`)}
+${quiz([['איזה מספר גדול יותר: 7,061 או 7,106? (כתבו אותו)','7106'],['מה המספר הקטן ביותר: 6,999 · 7,061 · 7,610 · 7,106?','6999']])}`});
+
+add({id:'number-line',group:'מספרים עד 10,000',emoji:'📏',color:'#8ef0c8',title:'ישר המספרים',sub:'מה נמצא בתוך הקטע',
+body:()=>`
+<p>על ישר המספרים, המספרים <b>גדלים בכיוון החץ</b> — ימינה. קטע מסומן מתחיל במספר אחד ונגמר במספר אחר. מספר נמצא בקטע אם הוא <b>גדול</b> מההתחלה ו<b>קטן</b> מהסוף.</p>
+<div class="widget"><div class="wt">🎚️ הזיזו את החץ הצהוב</div>
+<svg viewBox="0 0 520 120" style="width:100%;max-width:560px;display:block;margin:0 auto" id="nlsvg"></svg>
+<input type="range" id="nlr" min="9725" max="9775" value="9750" aria-label="מספר על הישר">
+<div class="steptext" id="nlout"></div></div>
+${ex('מהמבחן: הקטע בין 9,745 ל-9,755',`<p>${L('9,750')} — כן ✓ (גדול מ-9,745 וקטן מ-9,755).<br>${L('9,590')} — לא ✗ (קטן מ-9,745).<br>${L('9,640')} — לא ✗ (גם הוא קטן מ-9,745).</p>`)}
+<h3>המספר שבאמצע</h3>
+<p>מחשבים את אורך הקטע, לוקחים חצי ממנו ומוסיפים להתחלה.</p>
+${ex('האמצע בין 4,280 ל-4,320',`<p style="margin:0">האורך: ${L('4,320 − 4,280 = 40')}. חצי: 20. האמצע: ${N('4,280 + 20 = 4,300')}</p>`)}
+${quiz([['כתבו מספר אחד שנמצא בין 6,520 ל-6,530 (בחרו מ: 6,250 · 6,525 · 6,540)','6525'],['מה המספר שבאמצע בין 3,400 ל-3,500?','3450']])}`,
+init(){
+  const a=9745,b=9755,lo=9725,hi=9775,X=v=>20+(v-lo)/(hi-lo)*480;
+  const draw=()=>{const v=+$('#nlr').value,x=X(v),inside=v>a&&v<b,edge=v===a||v===b;
+    let ticks='';for(let t=lo;t<=hi;t+=5)ticks+=`<line class="ln" x1="${X(t)}" y1="${t%10?54:50}" x2="${X(t)}" y2="${t%10?66:70}" stroke-width="2"/>`;
+    $('#nlsvg').innerHTML=`<line class="ln" x1="10" y1="60" x2="505" y2="60" stroke-width="3"/><path d="M505 52 L518 60 L505 68 z" style="fill:var(--ink)"/>
+     <line x1="${X(a)}" y1="60" x2="${X(b)}" y2="60" stroke="#5b2eff" stroke-width="12" stroke-linecap="round"/>${ticks}
+     <text x="${X(a)}" y="96" text-anchor="middle" font-size="17">${fmt(a)}</text><text x="${X(b)}" y="96" text-anchor="middle" font-size="17">${fmt(b)}</text>
+     <path d="M${x-11} 14 L${x+11} 14 L${x} 40 z" fill="#ffc93c" stroke="#1d1846" stroke-width="2"/><text x="${x}" y="11" text-anchor="middle" font-size="15">${fmt(v)}</text>`;
+    $('#nlout').innerHTML=edge?`${L(fmt(v))} הוא בדיוק קצה הקטע.`:inside?`✅ ${L(fmt(v))} נמצא <b>בתוך</b> הקטע.`:`❌ ${L(fmt(v))} <b>מחוץ</b> לקטע — הוא ${v<a?'קטן מ-'+L(fmt(a)):'גדול מ-'+L(fmt(b))}.`;
+  };$('#nlr').oninput=draw;draw();
+}});
+
+add({id:'divisibility',group:'מספרים עד 10,000',emoji:'🔍',color:'#ffd0a8',title:'מתחלק ב-2, ב-5 וב-10',sub:'מסתכלים רק על האחדות',
+body:()=>`
+<p>כדי לדעת אם מספר מתחלק ב-2, ב-5 או ב-10, לא צריך לחלק! מספיק להסתכל על <b>ספרת האחדות</b> — הספרה האחרונה מימין.</p>
+<table class="t"><tr><th>מתחלק ב…</th><th>הכלל</th><th>דוגמה</th></tr>
+<tr><td><b>2</b></td><td>ספרת האחדות זוגית: 0, 2, 4, 6, 8</td><td>${L('4,316')} ✓</td></tr>
+<tr><td><b>5</b></td><td>ספרת האחדות 0 או 5</td><td>${L('7,865')} ✓</td></tr>
+<tr><td><b>10</b></td><td>ספרת האחדות 0</td><td>${L('4,390')} ✓</td></tr></table>
+${call('tip','💡 בונוס','<p style="margin:0">מספר שמתחלק ב-10 מתחלק תמיד גם ב-2 וגם ב-5.</p>')}
+<div class="widget"><div class="wt">🔎 הבודק האוטומטי</div><div class="ctrl"><input class="num" id="dvIn" value="7865" inputmode="numeric" aria-label="מספר"></div><div class="badges" id="dvOut"></div></div>
+${quiz([['האם 6,745 מתחלק ב-2? כתבו 1 לכן או 0 ללא','0','ספרת האחדות 5 — אי-זוגית.'],['השלימו את ספרת האחדות כך ש-3,48_ יתחלק ב-10','0']])}`,
+init(){const go=()=>{const n=parseInt($('#dvIn').value.replace(/,/g,''));if(!(n>=0)){$('#dvOut').innerHTML='';return}
+  $('#dvOut').innerHTML=[2,5,10].map(d=>`<span class="${n%d===0?'yes':'no'}">${n%d===0?'✓':'✗'} מתחלק ב-${d}</span>`).join('')};$('#dvIn').oninput=go;go()}});
+
+add({id:'sequences',group:'מספרים עד 10,000',emoji:'🔁',color:'#c3a6ff',title:'סדרות חשבוניות',sub:'מוצאים את החוקיות',
+body:()=>`
+<p>סדרה חשבונית היא רשימת מספרים שבה <b>הקפיצה בין כל שני מספרים קבועה</b>. הקפיצה הזו היא <b>החוקיות</b>. בדף המבחן קוראים את הסדרה מימין לשמאל.</p>
+${call('note','🧠 שלושה צעדים',`<ol><li>מחשבים את ההפרש בין שני מספרים שכנים.</li><li>בודקים שזה אותו הפרש גם בזוג הבא.</li><li>ממשיכים את הקפיצות כדי להשלים.</li></ol>`)}
+${ex('עולה ב-10',`<div class="seqrow"><span>1,934</span><i>+10</i><span>1,944</span><i>+10</i><span>1,954</span><i>+10</i><span class="q">1,964</span><i>+10</i><span class="q">1,974</span></div><p style="margin:0">החוקיות: <b>עולה ב-10</b>.</p>`)}
+${ex('יורדת ב-1,000 — עם חורים באמצע',`<div class="seqrow"><span>7,500</span><i>−1,000</i><span>6,500</span><i>−1,000</i><span class="q">5,500</span><i>−1,000</i><span class="q">4,500</span><i>−1,000</i><span>3,500</span></div>
+<p style="margin:0">בודקים שהסוף מסתדר: מ-4,500 עוד קפיצה אחת של 1,000 אחורה — 3,500 ✓</p>`)}
+${call('warn','⚠️ שימו לב',`<p style="margin:0">כשכותבים את החוקיות, כותבים גם את הכיוון וגם את הגודל: ״עולה ב-100״ או ״יורדת ב-50״. ״100״ לבד זו תשובה חסרה.</p>`)}
+${quiz([['השלימו: 8,250 · 8,200 · 8,150 · ? — מה המספר הבא?','8100','בכל צעד יורדים ב-50.'],['השלימו: 2,375 · 2,475 · ? · 2,675','2575'],['השלימו: 1,250 · 1,500 · ? · 2,000','1750','הקפיצה היא 250.']])}`});
+
+add({id:'times-table',group:'פעולות חשבון',emoji:'✖️',color:'#6be3e0',title:'לוח הכפל',sub:'טריקים ושורות',
+body:()=>`
+<p>לוח הכפל הוא הבסיס לכפל ולחילוק. לחצו על משבצת בלוח וראו את התרגיל.</p>
+<div class="widget"><div class="wt">🟪 לוח הכפל החי</div><div class="tgrid" id="tg"></div><div class="tout" id="tout">לחצו על משבצת</div></div>
+${call('tip','💡 טריקים שחוסכים זמן',`<ul>
+<li><b>×2</b> — מכפילים: ${L('2 × 8 = 8 + 8 = 16')}</li>
+<li><b>×5</b> — התשובה תמיד מסתיימת ב-0 או ב-5.</li>
+<li><b>×9</b> — סכום הספרות בתשובה הוא 9: ${L('9 × 7 = 63')}, ו-6 + 3 = 9.</li>
+<li><b>×10</b> — מוסיפים 0 מימין: ${L('10 × 7 = 70')}</li>
+<li><b>סדר לא משנה:</b> ${L('6 × 7 = 7 × 6')} — אם יודעים אחד, יודעים את השני. זה חוסך חצי מהלוח!</li></ul>`)}
+<h3>איך מזהים שורה מלוח הכפל?</h3>
+<p>מחשבים את ההפרש בין שני מספרים שכנים — זה מספר השורה.</p>
+${ex('40, 32, 24, ?, ?',`<p style="margin:0">ההפרש הוא 8 → זו שורת ה-8, בירידה. המספרים החסרים: ${N('16 , 8')}</p>`)}
+${call('warn','🔥 התרגילים שהכי קשה לזכור',`<p style="margin:0">${L('6 × 7 = 42')} · ${L('6 × 8 = 48')} · ${L('7 × 7 = 49')} · ${L('7 × 8 = 56')} · ${L('8 × 8 = 64')} · ${L('6 × 9 = 54')} · ${L('7 × 9 = 63')} · ${L('8 × 9 = 72')}</p>`)}
+${quiz([['7 × 8 = ?','56'],['63, 54, ?, 36 — מה המספר החסר?','45','זו שורת ה-9 בירידה.'],['9 × 6 = ?','54']])}`,
+init(){
+  const g=$('#tg');let h='<span class="corner">×</span>';for(let c=1;c<=10;c++)h+=`<span>${c}</span>`;
+  for(let r=1;r<=10;r++){h+=`<span>${r}</span>`;for(let c=1;c<=10;c++)h+=`<button data-r="${r}" data-c="${c}" aria-label="${r} כפול ${c}">${r*c}</button>`}
+  g.innerHTML=h;
+  g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=+b.dataset.r,c=+b.dataset.c;
+    g.querySelectorAll('button').forEach(x=>{const xr=+x.dataset.r,xc=+x.dataset.c;x.classList.toggle('on',(xr===r&&xc<=c)||(xc===c&&xr<=r));x.classList.remove('hit')});
+    b.classList.add('hit');$('#tout').innerHTML=L(`${r} × ${c} = ${r*c}`)+(r!==c?` &nbsp; וגם &nbsp; ${L(`${c} × ${r} = ${r*c}`)}`:'')});
+}});
+
+add({id:'addition',group:'פעולות חשבון',emoji:'➕',color:'#ffb36b',title:'חיבור במאונך',sub:'מעבירים עשרת',
+body:()=>`
+<p>בחיבור במאונך כותבים את המספרים זה מתחת לזה, <b>אחדות מתחת לאחדות</b>, ומחברים עמודה אחרי עמודה — מתחילים <b>מימין</b>.</p>
+${call('note','🧠 הכלל החשוב',`<p style="margin:0">אם בעמודה יוצא 10 או יותר — כותבים רק את האחדות, ואת ה-1 <b>מעבירים</b> לעמודה הבאה (כותבים אותו קטן למעלה).</p>`)}
+${vWidget('vadd','add',6496,2545)}
+<p>אפשר לכתוב כל תרגיל שתרצו בתיבות ולראות אותו נפתר צעד אחר צעד.</p>
+${call('tip','💡 בדיקה מהירה — אומדן',`<p style="margin:0">לפני שמתחילים, מעגלים: ${L('6,496')} זה בערך 6,500, ${L('2,545')} בערך 2,500. התשובה צריכה להיות בערך 9,000. יצא 9,041? מתאים ✓</p>`)}
+${call('warn','⚠️ טעות נפוצה','<p style="margin:0">לשכוח להוסיף את ה-1 שהעברנו. תמיד בודקים: יש מספר קטן למעלה? מוסיפים אותו!</p>')}
+${quiz([['3,758 + 4,187 = ?','7945'],['5,378 + 3,654 = ?','9032']])}`,
+init(){bindV('vadd','add')}});
+
+add({id:'subtraction',group:'פעולות חשבון',emoji:'➖',color:'#ff8fa3',title:'חיסור במאונך',sub:'פורטים — גם דרך אפסים',
+body:()=>`
+<p>בחיסור במאונך <b>המספר הגדול למעלה</b>, ומחסרים עמודה אחרי עמודה מימין. כשהספרה למעלה קטנה מהספרה שמתחת — <b>פורטים</b>: לוקחים 1 מהעמודה השכנה משמאל, והוא הופך ל-10 בעמודה שלנו.</p>
+${vWidget('vsub','sub',4102,2315)}
+${call('warn','⚠️ הכי מבלבל: פריטה דרך אפס',`<p style="margin:0">ב-${L('4,102 − 2,315')} באחדות צריך לפרוט, אבל בעשרות יש 0. אז הולכים עוד שמאלה — למאות. ה-1 של המאות הופך ל-0, העשרות הופכות ל-9, והאחדות מקבלות 10. הפעילו את המכונה וראו!</p>`)}
+${call('tip','💡 בודקים בחיבור',`<p style="margin:0">התשובה ועוד המספר שחיסרנו צריכים לתת את המספר הגדול: ${L('1,787 + 2,315 = 4,102')} ✓</p>`)}
+<h3>תרגיל עם מספר חסר</h3>
+<p>${N('____ + 906 = 6,412')} — מחפשים חלק מהשלם, אז <b>מחסרים</b>: ${L('6,412 − 906 = 5,506')}.</p>
+<p>${N('7,215 − ____ = 2,830')} — כמה הורידו? מחסרים: ${L('7,215 − 2,830 = 4,385')}.</p>
+${quiz([['8,000 − 3,462 = ?','4538','כאן צריך לפרוט דרך שלושה אפסים.'],['7,203 − 4,586 = ?','2617'],['____ + 847 = 5,320','4473']])}`,
+init(){bindV('vsub','sub')}});
+
+add({id:'multiplication',group:'פעולות חשבון',emoji:'🧩',color:'#a8e6ff',title:'כפל דו-ספרתי',sub:'מפרקים לעשרות ואחדות',
+body:()=>`
+<p>איך פותרים ${L('34 × 6')} בלי מחשבון? <b>מפרקים</b> את 34 לעשרות ולאחדות, כופלים כל חלק ומחברים.</p>
+<div class="widget"><div class="wt">🟦🟨 מלבן הכפל</div>
+<div class="ctrl">${['34×6','42×7','15×6','53×4','27×8'].map(x=>`<button class="btn sm ghost" data-m="${x}">${L(x.replace('×',' × '))}</button>`).join('')}</div>
+<div id="area"></div></div>
+${call('note','🧠 שלושה צעדים',`<ol><li>מפרקים: ${L('34 = 30 + 4')}</li><li>כופלים כל חלק: ${L('30 × 6 = 180')}, ${L('4 × 6 = 24')}</li><li>מחברים: ${L('180 + 24 = 204')}</li></ol>`)}
+${call('tip','💡 30 × 6 — איך?',`<p style="margin:0">כופלים ${L('3 × 6 = 18')} ומוסיפים 0: ${L('30 × 6 = 180')}.</p>`)}
+<p>${L('7 × 42')} זה בדיוק כמו ${L('42 × 7')} — הסדר לא משנה בכפל.</p>
+${quiz([['36 × 7 = ?','252','30 × 7 = 210, 6 × 7 = 42'],['8 × 16 = ?','128'],['4 × 75 = ?','300']])}`,
+init(){
+  const show=s=>{const [a,b]=s.split('×').map(Number),t=Math.floor(a/10)*10,o=a%10;
+    $('#area').innerHTML=`<div class="area"><div class="a1" style="flex:${t}">${L(`${t} × ${b}`)}<br>${L('= '+t*b)}</div>${o?`<div class="a2" style="flex:${Math.max(o,3)}">${L(`${o} × ${b}`)}<br>${L('= '+o*b)}</div>`:''}</div>
+    <div class="steptext">${L(`${a} × ${b} = ${t} × ${b} + ${o} × ${b} = ${t*b} + ${o*b} = ${a*b}`)}</div>`;
+    document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('grape',x.dataset.m===s))};
+  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>show(b.dataset.m));show('34×6');
+}});
+
+add({id:'division',group:'פעולות חשבון',emoji:'🍪',color:'#ffe08a',title:'חילוק',sub:'החבר הכי טוב של הכפל',
+body:()=>`
+<p>חילוק הוא <b>חלוקה שווה</b>. ${L('12 : 3')} פירושו: מחלקים 12 עוגיות ל-3 צלחות — כמה בכל צלחת?</p>
+<div class="widget"><div class="wt">🍽️ מחלקים 12 עוגיות</div>
+<div class="ctrl" style="justify-content:center">${[2,3,4,6].map(g=>`<button class="btn sm ghost" data-g="${g}">ל-${g} צלחות</button>`).join('')}</div>
+<div class="plates" id="plates"></div><div class="steptext" id="pout"></div></div>
+<h3>הסוד: חילוק הפוך לכפל</h3>
+<p>כדי לפתור ${L('45 : 9')} שואלים: <b>9 כפול כמה זה 45?</b> → ${L('9 × 5 = 45')}, לכן ${N('45 : 9 = 5')}.</p>
+${call('note','🧠 משפחת תרגילים',`<p style="margin:0">מכל תרגיל כפל יוצאים ארבעה תרגילים:<br>${L('6 × 7 = 42')} · ${L('7 × 6 = 42')} · ${L('42 : 6 = 7')} · ${L('42 : 7 = 6')}</p>`)}
+<h3>מספר חסר</h3>
+<p>${N('____ : 6 = 7')} — מה חילקו? כופלים: ${L('7 × 6 = 42')}.</p>
+<p>${N('36 : ____ = 4')} — לכמה חילקו? ${L('4 × 9 = 36')}, אז התשובה 9.</p>
+${quiz([['56 : 7 = ?','8'],['72 : 8 = ?','9'],['8 × ____ = 56','7']])}`,
+init(){
+  const show=g=>{const per=12/g;$('#plates').innerHTML=Array.from({length:g},()=>`<div class="plate">${'🍪'.repeat(per)}</div>`).join('');
+    $('#pout').innerHTML=`${L(`12 : ${g} = ${per}`)} — בכל צלחת ${per} עוגיות. בדיקה: ${L(`${g} × ${per} = 12`)}`;
+    document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('grape',+x.dataset.g===g))};
+  document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>show(+b.dataset.g));show(3);
+}});
+
+const ORD=[
+ {e:'(30 + 6) : 9 + 5',s:[['{(30 + 6)} : 9 + 5','קודם סוגריים: 30 + 6 = 36'],['{36 : 9} + 5','אחר כך חילוק: 36 : 9 = 4'],['{4 + 5}','ולבסוף חיבור: 4 + 5 = 9'],['9','התשובה: 9 🎉']]},
+ {e:'42 − 10 : (2 + 3) + 4',s:[['42 − 10 : {(2 + 3)} + 4','סוגריים: 2 + 3 = 5'],['42 − {10 : 5} + 4','חילוק לפני חיסור: 10 : 5 = 2'],['{42 − 2} + 4','חיבור וחיסור — משמאל לימין: 42 − 2 = 40'],['{40 + 4}','40 + 4 = 44'],['44','התשובה: 44 🎉']]},
+ {e:'50 − 6 × 7 + 3',s:[['50 − {6 × 7} + 3','אין סוגריים. כפל קודם: 6 × 7 = 42'],['{50 − 42} + 3','משמאל לימין: 50 − 42 = 8'],['{8 + 3}','8 + 3 = 11'],['11','התשובה: 11 🎉']]},
+ {e:'8 × (7 − 2) − 15',s:[['8 × {(7 − 2)} − 15','סוגריים: 7 − 2 = 5'],['{8 × 5} − 15','כפל: 8 × 5 = 40'],['{40 − 15}','40 − 15 = 25'],['25','התשובה: 25 🎉']]},
+ {e:'100 − (25 + 15) : 5',s:[['100 − {(25 + 15)} : 5','סוגריים: 25 + 15 = 40'],['100 − {40 : 5}','חילוק: 40 : 5 = 8'],['{100 − 8}','100 − 8 = 92'],['92','התשובה: 92 🎉']]},
+];
+add({id:'order',group:'שילובים',emoji:'🧮',color:'#f7a6ff',title:'סדר פעולות חשבון',sub:'מי קודם למי',
+body:()=>`
+<p>כשיש כמה פעולות בתרגיל אחד, לא תמיד פותרים משמאל לימין. יש <b>סדר עדיפויות</b>:</p>
+<div class="ladder"><div class="n1"><span class="k">1</span>סוגריים ( ) — תמיד ראשונים</div><div class="n2"><span class="k">2</span>כפל × וחילוק : — משמאל לימין</div><div class="n3"><span class="k">3</span>חיבור + וחיסור − — משמאל לימין</div></div>
+<div class="widget"><div class="wt">🪜 פותרים יחד — בחרו תרגיל</div>
+<div class="ctrl" id="obtn"></div><div class="oexpr" id="oex"></div><div class="steptext" id="otx"></div>
+<div class="ctrl" style="justify-content:center"><button class="btn sm ghost" id="oprev">→ אחורה</button><button class="btn grape" id="onext">צעד הבא ←</button></div></div>
+${call('warn','⚠️ הטעות הכי נפוצה',`<p style="margin:0">ב-${L('50 − 6 × 7 + 3')} לא מחסרים קודם ${L('50 − 6')}! הכפל קודם: ${L('6 × 7 = 42')}, ורק אחר כך ${L('50 − 42 + 3 = 11')}.</p>`)}
+${call('tip','💡 תרגיל קטן בכל שורה',`<p style="margin:0">כתבו את התרגיל מחדש אחרי כל פעולה — כמו המכונה למעלה. כך לא מתבלבלים.</p>`)}
+${quiz([['(40 + 8) : 6 + 3 = ?','11'],['48 : 6 + 9 × 3 = ?','35','קודם 48 : 6 ו-9 × 3, ואז מחברים.'],['36 − 12 : (1 + 3) + 5 = ?','38']])}`,
+init(){
+  let p=0,s=0;
+  $('#obtn').innerHTML=ORD.map((o,i)=>`<button class="btn sm ghost" data-o="${i}">${L(o.e)}</button>`).join('');
+  const draw=()=>{const st=ORD[p].s[s];
+    $('#oex').innerHTML=L(st[0].replace('{','<span class="hl">').replace('}','</span>'));
+    $('#otx').innerHTML=st[1].replace(/(\d[\d\s+−×:=().]*\d|\d)/g,m=>L(m));
+    $('#onext').textContent=s>=ORD[p].s.length-1?'מההתחלה ↺':'צעד הבא ←';
+    document.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('grape',+x.dataset.o===p))};
+  document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{p=+b.dataset.o;s=0;draw()});
+  $('#onext').onclick=()=>{s=s>=ORD[p].s.length-1?0:s+1;draw()};
+  $('#oprev').onclick=()=>{s=Math.max(0,s-1);draw()};
+  draw();
+}});
+
+add({id:'word-problems',group:'שילובים',emoji:'📖',color:'#b6e86b',title:'בעיות מילוליות',sub:'מהסיפור לתרגיל',
+body:()=>`
+<p>בעיה מילולית היא סיפור עם שאלה. המטרה: להפוך את הסיפור לתרגיל, לפתור, ולכתוב תשובה מלאה.</p>
+${call('note','🧠 ארבעה צעדים קבועים',`<ol><li><b>קוראים פעמיים</b> — פעם להבין את הסיפור, פעם לחפש מספרים.</li><li><b>מסמנים</b> מה יודעים ומה שואלים.</li><li><b>בוחרים פעולה</b> וכותבים תרגיל.</li><li><b>תשובה במשפט מלא</b> — עם המילה: 1,025 מדבקות, 21 ₪.</li></ol>`)}
+<h3>מילים שעוזרות לבחור פעולה</h3>
+<table class="t"><tr><th>אם כתוב…</th><th>הפעולה בדרך כלל</th></tr>
+<tr><td>יחד, בסך הכול, הוסיפו, יותר מ…</td><td>➕ חיבור</td></tr>
+<tr><td>נשארו, נותרו, פחות מ…, ההפרש, כמה עודף</td><td>➖ חיסור</td></tr>
+<tr><td>בכל אחד יש… כמה יש בכולם?</td><td>✖️ כפל</td></tr>
+<tr><td>התחלקו שווה בשווה, כמה בכל קבוצה</td><td>➗ חילוק</td></tr></table>
+${call('warn','⚠️ זהירות ממילת המלכודת',`<p style="margin:0">״יותר מ…״ לא תמיד אומר שהתשובה היא החיבור הראשון. קראו מה <b>שואלים</b> בסוף!</p>`)}
+${ex('בעיה דו-שלבית מהמבחן',`<p>דנה אספה 450 מדבקות. גילה אספה 125 מדבקות יותר מדנה. כמה מדבקות אספו שתיהן יחד?</p>
+<p><b>שלב 1</b> — כמה אספה גילה? ${L('450 + 125 = 575')}<br><b>שלב 2</b> — כמה יחד? ${L('450 + 575 = 1,025')}</p>
+<p style="margin:0"><b>תשובה:</b> שתיהן אספו יחד 1,025 מדבקות. <span style="color:var(--coral)">(575 זו רק התשובה של שלב 1!)</span></p>`)}
+<h3>נסו לבד — ואז הציגו פתרון</h3>
+${reveal('בבית הספר יש 5,706 משחקים. התלמידים שיחקו ב-3,908 משחקים. כמה משחקים נותרו?',`תרגיל: ${L('5,706 − 3,908 = 1,798')}<br>תשובה: נותרו 1,798 משחקים.`)}
+${reveal('בספרייה היו 4,800 ספרים. השאילו 1,275 ספרים, ואחר כך החזירו 640. כמה ספרים יש עכשיו?',`שלב 1: ${L('4,800 − 1,275 = 3,525')}<br>שלב 2: ${L('3,525 + 640 = 4,165')}<br>תשובה: יש עכשיו 4,165 ספרים.`)}
+${reveal('יואב קנה 3 מחברות ב-8 ₪ כל אחת ועט ב-5 ₪. הוא שילם בשטר של 50 ₪. כמה עודף קיבל?',`כמה שילם על המחברות? ${L('3 × 8 = 24')}<br>כמה בסך הכול? ${L('24 + 5 = 29')}<br>עודף: ${L('50 − 29 = 21')}<br>תשובה: יואב קיבל 21 ₪ עודף.`)}
+${reveal('48 ילדים התחלקו ל-6 קבוצות שוות. כמה ילדים יש בכל קבוצה?',`תרגיל: ${L('48 : 6 = 8')}<br>תשובה: בכל קבוצה 8 ילדים.`)}
+${quiz([['בחנות 7 ארגזים, ובכל ארגז 24 תפוחים. כמה תפוחים בסך הכול?','168'],['לעומר היו 1,000 ₪. הוא קנה אופניים ב-645 ₪ וקסדה ב-129 ₪. כמה נשאר לו?','226','מחסרים פעמיים, או מחברים קודם את מה שקנה.']])}`});
+
+/* ---------- progress ---------- */
+const KEY='academy-progress-v1';let done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const saveDone=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+
+/* ---------- views ---------- */
+const app=$('#app');
+function home(){
+  const cnt=T.filter(t=>done[t.id]).length;
+  const groups=[...new Set(T.map(t=>t.group))];
+  app.innerHTML=`<div class="hero chunky"><span class="badge" aria-hidden="true">📘</span>
+   <h1>האקדמיה<br>לטייסי מספרים</h1>
+   <p>כל החומר למבחן במתמטיקה, נושא אחרי נושא — עם הסברים, מכונות שפותרות צעד אחר צעד ותרגילים קצרים.</p>
+   <div class="prog"><span>הבנתי ${cnt} מתוך ${T.length}</span><span class="bar"><i style="width:${cnt/T.length*100}%"></i></span></div></div>
+   ${groups.map(g=>`<h2 class="group">${g}</h2><div class="tiles">${T.filter(t=>t.group===g).map(t=>`
+     <a class="tile chunky" href="#${t.id}"><span class="em" style="background:${t.color}">${t.emoji}</span><span><div class="tt">${t.title}</div><div class="ts">${t.sub}</div></span>${done[t.id]?'<span class="done" aria-label="הושלם">✅</span>':''}</a>`).join('')}</div>`).join('')}
+   <div class="chunky" style="padding:16px 18px;margin-top:26px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+    <span style="font-size:40px">🚀</span><span style="flex:1;min-width:180px"><b>סיימתם לקרוא?</b><br><span style="color:var(--muted)">עכשיו מתרגלים במשחק חללית המספרים.</span></span>
+    <a class="btn grape" href="math-spaceship.html">למשחק</a></div>`;
+}
+function topic(t){
+  const i=T.indexOf(t),prev=T[i-1],next=T[i+1];
+  app.innerHTML=`<div class="topbar"><a class="iconbtn" href="#" aria-label="לכל הנושאים">🏠</a><div class="sp"></div><span style="color:var(--muted);font-weight:700">${i+1} / ${T.length}</span></div>
+   <div class="thead chunky"><span class="em" style="background:${t.color}">${t.emoji}</span><div><h2>${t.title}</h2><p>${t.sub}</p></div></div>
+   <div class="body">${t.body()}</div>
+   <div class="foot"><button class="btn ${done[t.id]?'mint':'ghost'}" id="mk">${done[t.id]?'✅ הבנתי את הנושא':'סמנו: הבנתי את הנושא ✓'}</button>
+    <span style="display:flex;gap:10px">${prev?`<a class="btn ghost" href="#${prev.id}">→ ${prev.title}</a>`:''}${next?`<a class="btn grape" href="#${next.id}">${next.title} ←</a>`:''}</span></div>`;
+  if(t.init)t.init();bindQuiz();
+  $('#mk').onclick=()=>{done[t.id]=!done[t.id];saveDone();const b=$('#mk');b.className='btn '+(done[t.id]?'mint':'ghost');b.textContent=done[t.id]?'✅ הבנתי את הנושא':'סמנו: הבנתי את הנושא ✓'};
+}
+function route(){const h=location.hash.slice(1),t=T.find(x=>x.id===h);if(t)topic(t);else home();scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>

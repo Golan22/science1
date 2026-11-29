@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>חללית המספרים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#dff0ff; --bg2:#b9e0ff; --panel:#ffffff; --ink:#1d1846; --muted:#5d5a7e;
+  --grape:#5b2eff; --sun:#ffc93c; --mint:#1fc794; --coral:#ff5d73; --sky:#3aa8ff;
+  --line:#1d1846; --shadow:#1d1846; --star:0; --key:#f3efff; --keyink:#1d1846;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#120f33; --bg2:#231b5e; --panel:#1f1a4a; --ink:#f4f2ff; --muted:#b7b2e6;
+    --line:#0a0820; --shadow:#05040f; --star:1; --key:#2c2566; --keyink:#f4f2ff;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#120f33; --bg2:#231b5e; --panel:#1f1a4a; --ink:#f4f2ff; --muted:#b7b2e6;
+  --line:#0a0820; --shadow:#05040f; --star:1; --key:#2c2566; --keyink:#f4f2ff;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{
+  margin:0;min-height:100%;font-family:Rubik,"Segoe UI",Arial,sans-serif;color:var(--ink);
+  background:radial-gradient(1200px 600px at 80% -10%,var(--bg2),transparent 60%),var(--bg);
+  background-attachment:fixed;-webkit-tap-highlight-color:transparent;overflow-x:hidden;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--star);z-index:0;
+  background-image:
+   radial-gradient(1.5px 1.5px at 10% 20%,#fff,transparent),radial-gradient(1px 1px at 30% 70%,#fff,transparent),
+   radial-gradient(2px 2px at 50% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 85%,#fff,transparent),
+   radial-gradient(1.5px 1.5px at 85% 45%,#fff,transparent),radial-gradient(1px 1px at 15% 90%,#fff,transparent),
+   radial-gradient(1px 1px at 60% 10%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 15%,#fff,transparent),
+   radial-gradient(1px 1px at 40% 55%,#fff,transparent),radial-gradient(1px 1px at 5% 50%,#fff,transparent);}
+.app{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
+h1,h2,.display{font-family:"Secular One",Rubik,sans-serif;font-weight:400;margin:0}
+button{font-family:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.chunky{background:var(--panel);border:3px solid var(--line);border-radius:22px;box-shadow:6px 6px 0 var(--shadow)}
+.btn{border:3px solid var(--line);border-radius:16px;padding:12px 22px;font-size:20px;font-weight:700;
+  box-shadow:4px 4px 0 var(--shadow);transition:transform .08s,box-shadow .08s;background:var(--sun);color:#1d1846}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.grape{background:var(--grape);color:#fff}
+.btn.mint{background:var(--mint);color:#0d2a22}
+.btn.ghost{background:var(--panel);color:var(--ink)}
+.hidden{display:none!important}
+
+/* top bar */
+.topbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.topbar .spacer{flex:1}
+.iconbtn{width:46px;height:46px;border:3px solid var(--line);border-radius:14px;background:var(--panel);font-size:22px;
+  box-shadow:3px 3px 0 var(--shadow);display:grid;place-items:center;padding:0}
+.pill{border:3px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--panel);font-weight:800;font-size:18px;box-shadow:3px 3px 0 var(--shadow)}
+
+/* home */
+.hero{text-align:center;padding:26px 18px 30px;margin-top:10px}
+.hero .rocket{font-size:84px;display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-6deg)}}
+.hero h1{font-size:clamp(40px,9vw,64px);line-height:1;margin:6px 0 10px;color:var(--grape);
+  text-shadow:3px 3px 0 var(--sun)}
+:root[data-theme="dark"] .hero h1{color:#b9a8ff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero h1{color:#b9a8ff}}
+.hero p{font-size:19px;color:var(--muted);margin:0 auto 22px;max-width:30ch}
+.hero .stats{display:flex;justify-content:center;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+
+/* map */
+.map{display:flex;flex-direction:column;gap:6px;padding:8px 0 20px}
+.node{display:flex;align-items:center;gap:14px;width:min(100%,430px);padding:12px 14px;text-align:right}
+.node:nth-child(odd){align-self:flex-start}
+.node:nth-child(even){align-self:flex-end}
+.planet{width:64px;height:64px;flex:0 0 64px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;
+  font-size:30px;box-shadow:inset -8px -8px 0 rgba(0,0,0,.15)}
+.node .nm{font-weight:800;font-size:19px}
+.node .sub{font-size:14px;color:var(--muted)}
+.node .st{font-size:18px;letter-spacing:2px;margin-top:2px}
+.node.boss{width:100%;align-self:center;background:linear-gradient(135deg,var(--grape),#9b4dff);color:#fff}
+.node.boss .sub{color:#e6dcff}
+.dots{align-self:center;color:var(--muted);font-size:18px;line-height:1;letter-spacing:4px}
+
+/* game */
+.track{position:relative;height:30px;margin:4px 6px 16px}
+.track .bar{position:absolute;inset:11px 0;border:3px solid var(--line);border-radius:99px;background:var(--panel);overflow:hidden}
+.track .fill{height:100%;background:repeating-linear-gradient(45deg,var(--mint) 0 12px,#3fe0ae 12px 24px);width:0;transition:width .5s}
+.track .ship{position:absolute;top:-6px;font-size:30px;transition:right .5s;transform:scaleX(-1)}
+.track .goal{position:absolute;left:-8px;top:-6px;font-size:30px}
+.hearts{font-size:22px;letter-spacing:2px}
+.combo{font-weight:800;color:var(--coral)}
+.card{padding:22px 18px;text-align:center;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.qtag{font-size:14px;font-weight:700;color:var(--muted)}
+.prompt{font-size:clamp(20px,4.6vw,25px);font-weight:700;line-height:1.45}
+.big{font-size:clamp(30px,8vw,46px);font-weight:800;letter-spacing:1px}
+.answerbox{min-width:170px;min-height:62px;margin:0 auto;border:3px dashed var(--grape);border-radius:16px;padding:6px 18px;
+  font-size:36px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;direction:ltr;background:var(--key)}
+.answerbox.empty::after{content:"?";color:var(--muted)}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.06)}}
+
+.keypad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px auto 0;max-width:360px}
+.key{height:62px;border:3px solid var(--line);border-radius:16px;background:var(--key);color:var(--keyink);font-size:28px;font-weight:800;
+  box-shadow:3px 3px 0 var(--shadow);transition:transform .06s,box-shadow .06s}
+.key:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--shadow)}
+.key.ok{background:var(--mint);color:#0d2a22}
+.key.del{background:var(--coral);color:#fff}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.choices.one{grid-template-columns:1fr}
+.choice{min-height:64px;padding:10px 12px;border:3px solid var(--line);border-radius:16px;background:var(--panel);font-size:20px;font-weight:700;
+  box-shadow:3px 3px 0 var(--shadow);line-height:1.35}
+.choice.sym{font-size:38px;font-weight:800}
+.choice.right{background:var(--mint);color:#0d2a22}
+.choice.wrong{background:var(--coral);color:#fff}
+
+.feedback{margin-top:16px;padding:16px;text-align:center;border-radius:20px;border:3px solid var(--line);box-shadow:5px 5px 0 var(--shadow)}
+.feedback.good{background:var(--mint);color:#0d2a22}
+.feedback.bad{background:#ffe2e6;color:#5a0d1a}
+.feedback .t{font-family:"Secular One",Rubik,sans-serif;font-size:28px}
+.feedback .ex{font-size:18px;margin:6px 0 12px;line-height:1.5}
+
+/* vertical arithmetic */
+.vert{direction:ltr;display:inline-grid;grid-template-columns:repeat(5,38px);font-size:34px;font-weight:800;margin:4px auto;line-height:1.25}
+.vert span{text-align:center}
+.vert .rule{grid-column:1/-1;border-top:4px solid var(--ink);margin:4px 0}
+.vert .q{color:var(--grape)}
+/* sequence */
+.seq{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.seq span{min-width:74px;padding:8px 6px;border:3px solid var(--line);border-radius:12px;font-weight:800;font-size:21px;background:var(--panel)}
+.seq span.miss{background:var(--sun);color:#1d1846}
+svg.nl{width:100%;max-width:520px;margin:0 auto;display:block}
+svg.nl text{fill:var(--ink);font-family:Rubik,sans-serif;font-weight:700}
+svg.nl .ln{stroke:var(--ink)}
+svg.nl rect{fill:var(--panel);stroke:var(--ink)}
+
+/* end */
+.end{text-align:center;padding:28px 18px}
+.end .stars{font-size:62px;letter-spacing:6px;margin:10px 0}
+.end .stars .off{filter:grayscale(1);opacity:.3}
+.end h2{font-size:40px}
+.end p{font-size:19px;color:var(--muted)}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+canvas#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.key{height:56px}.choice{font-size:18px}.seq span{min-width:62px;font-size:18px}}
+
+/* site home bar */
+.sitebar{position:relative;z-index:30;display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px);background:#0a2c20;border-bottom:3px solid #10261d}
+.sitebar a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:3px solid #10261d;border-radius:12px;background:#fff;color:#10261d;font:700 15px/1 Rubik,Arial,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #000}
+.sitebar span{color:#cfe6da;font:500 14px Rubik,Arial,sans-serif}
+</style>
+</head>
+<body>
+<nav class="sitebar"><a href="./" aria-label="לדף הבית של האתר"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span>מתמטיקה · חללית המספרים</span></nav>
+<canvas id="fx"></canvas>
+<div class="app" id="app"></div>
+
+<script id="logic">
+/* ===== helpers ===== */
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fmt=n=>Number(n).toLocaleString('en-US');
+const L=s=>`<span class="ltr">${s}</span>`;
+const digits=n=>String(n).split('').map(Number);
+const uniq=a=>[...new Set(a)];
+
+/* ===== Hebrew number words (feminine counting form, 1–9999) ===== */
+const U=['','אחת','שתיים','שלוש','ארבע','חמש','שש','שבע','שמונה','תשע'];
+const TEEN=['עשר','אחת עשרה','שתים עשרה','שלוש עשרה','ארבע עשרה','חמש עשרה','שש עשרה','שבע עשרה','שמונה עשרה','תשע עשרה'];
+const TENS=['','','עשרים','שלושים','ארבעים','חמישים','שישים','שבעים','שמונים','תשעים'];
+const HUN=['','מאה','מאתיים','שלוש מאות','ארבע מאות','חמש מאות','שש מאות','שבע מאות','שמונה מאות','תשע מאות'];
+const THO=['','אלף','אלפיים','שלושת אלפים','ארבעת אלפים','חמשת אלפים','ששת אלפים','שבעת אלפים','שמונת אלפים','תשעת אלפים'];
+function words(n){
+  const th=Math.floor(n/1000),h=Math.floor(n/100)%10,t=Math.floor(n/10)%10,u=n%10;
+  const parts=[];
+  if(th)parts.push(THO[th]);
+  if(h)parts.push(HUN[h]);
+  let last=null,internal=false;
+  if(t===1)last=TEEN[u];
+  else if(t>=2&&u){last=TENS[t]+' ו'+U[u];internal=true}
+  else if(t>=2)last=TENS[t];
+  else if(u)last=U[u];
+  if(last){
+    if(parts.length&&!internal)parts.push('ו'+last);else parts.push(last);
+  }else if(parts.length>1){parts[parts.length-1]='ו'+parts[parts.length-1]}
+  return parts.join(' ');
+}
+function makeN(){ // 4-digit number, sometimes with zeros
+  let d=[rnd(1,9),rnd(0,9),rnd(0,9),rnd(0,9)];
+  for(let i=1;i<4;i++)if(Math.random()<.2)d[i]=0;
+  return d[0]*1000+d[1]*100+d[2]*10+d[3];
+}
+const distinct4=()=>{let n;do{n=rnd(1023,9876)}while(new Set(String(n)).size<4);return n};
+
+const NAMES=[['נועה',1],['דנה',1],['מאיה',1],['תמר',1],['שירה',1],['יואב',0],['עומר',0],['איתי',0],['אורי',0],['נדב',0]];
+const g=(p,m,f)=>p[1]?f:m;
+
+/* ===== question generators =====
+   return {tag, prompt, kind:'num'|'choice', answer, choices?, sym?, explain} */
+const GEN={
+decimal(){
+  const t=rnd(0,4);
+  if(t===0){const n=distinct4(),ds=digits(n),places=[1000,100,10,1],names=['האלפים','המאות','העשרות','האחדות'];
+    let i;do{i=rnd(0,3)}while(ds[i]===0);
+    return{prompt:`מה הערך של הספרה <b>${ds[i]}</b> במספר<div class="big">${L(fmt(n))}</div>`,kind:'num',answer:ds[i]*places[i],
+      explain:`הספרה ${ds[i]} נמצאת במקום ${names[i]}, לכן ערכה ${L(fmt(ds[i]*places[i]))}.`};}
+  if(t===1){const delta=pick([10,100,1000]),up=Math.random()<.5;let n;do{n=makeN()}while(n+(up?delta:-delta)<1000||n+(up?delta:-delta)>9999);
+    const a=n+(up?delta:-delta);
+    return{prompt:`איזה מספר ${up?'גדול':'קטן'} ב-${L(fmt(delta))} מ-<div class="big">${L(fmt(n))}</div>`,kind:'num',answer:a,
+      explain:`${L(fmt(n)+(up?' + ':' − ')+fmt(delta)+' = '+fmt(a))}`};}
+  if(t===2){const n=distinct4(),ds=digits(n),places=[1000,100,10,1],names=['האלפים','המאות','העשרות','האחדות'];
+    const i=rnd(0,3);let k;do{k=rnd(i===0?1:0,9)}while(k===ds[i]);
+    const diff=(k-ds[i])*places[i],up=diff>0,amt=Math.abs(diff);
+    const lab=(u,a)=>`${u?'יגדל':'יקטן'} ב-${L(fmt(a))}`;
+    const correct=lab(up,amt);
+    let opts=[correct,lab(!up,amt)];
+    const alt=uniq([amt*10,amt/10,Math.abs(k-ds[i])*places[(i+1)%4],amt+places[i]].filter(x=>Number.isInteger(x)&&x>0&&x!==amt&&x<=9000));
+    for(const x of shuffle(alt)){if(opts.length>=4)break;opts.push(lab(Math.random()<.6?up:!up,x))}
+    opts=uniq(opts).slice(0,4);
+    const nn=n+diff;
+    return{prompt:`במספר ${L(fmt(n))} מחליפים את ספרת ${names[i]} (${ds[i]}) בספרה <b>${k}</b>.<br>המספר יקטן או יגדל? בכמה?`,kind:'choice',answer:correct,choices:shuffle(opts),
+      explain:`המספר החדש הוא ${L(fmt(nn))}, ההפרש הוא ${L(fmt(amt))}.`};}
+  if(t===3){let n;do{n=makeN()}while(digits(n).filter(x=>x).length<3);
+    const ds=digits(n),places=[1000,100,10,1];let parts=ds.map((d,i)=>d*places[i]).filter(x=>x);
+    const mixed=Math.random()<.4; if(mixed)parts=shuffle(parts);
+    return{prompt:`איזה מספר מתאים לתרגיל?<div class="big" style="font-size:clamp(24px,6vw,34px)">${L(parts.map(fmt).join(' + '))}</div>`,kind:'num',answer:n,
+      explain:`מחברים לפי המקומות: ${L(fmt(n))}.`};}
+  const dv=pick([2,5,10]);let n=makeN();if(Math.random()<.5){n=n-(n%dv);if(n<1000)n+=dv}
+  const yes=n%dv===0;
+  const rule={2:'מספר מתחלק ב-2 אם ספרת האחדות זוגית (0, 2, 4, 6, 8).',5:'מספר מתחלק ב-5 אם הוא מסתיים ב-0 או ב-5.',10:'מספר מתחלק ב-10 אם הוא מסתיים ב-0.'}[dv];
+  return{prompt:`האם המספר ${L(fmt(n))} מתחלק ב-${dv}?`,kind:'choice',answer:yes?'כן':'לא',choices:['כן','לא'],explain:rule};
+},
+words(){
+  const n=makeN();
+  if(Math.random()<.55){
+    const cands=shuffle(uniq([n+10,n-10,n+100,n-100,n+1000,n-1000,n+1,n-1,
+      Number(String(n).slice(0,2)+String(n)[3]+String(n)[2]),Number(String(n)[0]+String(n)[2]+String(n)[1]+String(n)[3])]))
+      .filter(x=>x>=1000&&x<=9999&&x!==n).slice(0,2);
+    const opts=shuffle([n,...cands]).map(words);
+    return{prompt:`איך כותבים במילים את המספר<div class="big">${L(fmt(n))}</div>`,kind:'choice',answer:words(n),choices:opts,wide:true,
+      explain:`${L(fmt(n))} = ${words(n)}`};
+  }
+  return{prompt:`כתבו בספרות:<div style="font-size:clamp(22px,5vw,28px);margin-top:8px;color:var(--grape)">${words(n)}</div>`,kind:'num',answer:n,
+    explain:`${words(n)} = ${L(fmt(n))}`};
+},
+compare(){
+  if(Math.random()<.7){
+    let a=makeN(),b,aStr,bStr,av,bv;
+    const t=rnd(0,3);
+    if(t===0){const s=String(a).split('');const i=rnd(1,2);[s[i],s[i+1]]=[s[i+1],s[i]];b=Number(s.join(''));if(b===a)b=a+rnd(1,9)}
+    else if(t===1){b=a+pick([-1,1])*pick([1,9,10,90,100,900])}
+    else if(t===2){b=a}
+    else{b=a+pick([-100,-10,0,10,100])}
+    if(b<1000||b>9999)b=a;
+    av=a;bv=b;aStr=fmt(a);bStr=fmt(b);
+    if(Math.random()<.4){const ds=digits(b),pl=[1000,100,10,1];bStr=ds.map((d,i)=>d*pl[i]).filter(x=>x).map(fmt).join(' + ')}
+    if(Math.random()<.5){[aStr,bStr]=[bStr,aStr];[av,bv]=[bv,av]}
+    const ans=av>bv?'>':av<bv?'<':'=';
+    return{prompt:`בחרו את הסימן המתאים:<div class="big" style="font-size:clamp(24px,6.5vw,38px)">${L(aStr+' &nbsp;<span style="color:var(--coral)">?</span>&nbsp; '+bStr)}</div>`,
+      kind:'choice',answer:ans,choices:['<','=','>'],sym:true,explain:`${L(fmt(av)+' '+ans.replace('<','&lt;').replace('>','&gt;')+' '+fmt(bv))}`};
+  }
+  const base=distinct4(),perms=new Set([base]);
+  while(perms.size<4){const s=shuffle(String(base).split(''));if(s[0]!=='0')perms.add(Number(s.join('')))}
+  const arr=[...perms],big=Math.random()<.5,ans=big?Math.max(...arr):Math.min(...arr);
+  return{prompt:`איזה מספר הוא ה${big?'גדול':'קטן'} ביותר?`,kind:'choice',answer:fmt(ans),choices:shuffle(arr.map(fmt)).map(x=>x),ltrChoices:true,
+    explain:`משווים קודם את ספרת האלפים, אחר כך המאות, וכן הלאה.`};
+},
+line(){
+  const w=pick([10,10,20,40,100]),a=rnd(100,989)*10,b=a+w;
+  const svg=`<svg class="nl" viewBox="0 0 520 110"><line class="ln" x1="10" y1="34" x2="505" y2="34" stroke-width="3"/>
+   <path d="M505 26 L518 34 L505 42 z" fill="currentColor" style="color:var(--ink)"/>
+   <line x1="110" y1="34" x2="380" y2="34" stroke="var(--grape)" stroke-width="12" stroke-linecap="round"/>
+   <line class="ln" x1="110" y1="18" x2="110" y2="50" stroke-width="3"/><line class="ln" x1="380" y1="18" x2="380" y2="50" stroke-width="3"/>
+   <rect x="58" y="60" width="104" height="40" rx="8" stroke-width="3"/><rect x="328" y="60" width="104" height="40" rx="8" stroke-width="3"/>
+   <text x="110" y="88" text-anchor="middle" font-size="22">${fmt(a)}</text><text x="380" y="88" text-anchor="middle" font-size="22">${fmt(b)}</text></svg>`;
+  if(Math.random()<.3){
+    return{prompt:`איזה מספר נמצא בדיוק באמצע הקטע?${svg}`,kind:'num',answer:a+w/2,explain:`חצי מ-${w} הוא ${w/2}, ולכן ${L(fmt(a)+' + '+(w/2)+' = '+fmt(a+w/2))}.`};
+  }
+  const inside=a+rnd(1,w-1);
+  const pool=shuffle(uniq([a-rnd(1,w),b+rnd(1,w),a-100,b+100,a-1000>999?a-1000:b+10,
+     Number(String(inside).slice(0,1)+String(inside)[2]+String(inside)[1]+String(inside)[3]),inside+1000<10000?inside+1000:inside-1000,b+1,a-1]))
+     .filter(x=>x>=1000&&x<=9999&&(x<a||x>b));
+  const opts=shuffle([inside,...pool.slice(0,3)]);
+  return{prompt:`איזה מספר נמצא בקטע הסגול?${svg}`,kind:'choice',answer:fmt(inside),choices:opts.map(fmt),ltrChoices:true,
+    explain:`המספר צריך להיות גדול מ-${L(fmt(a))} וקטן מ-${L(fmt(b))}.`};
+},
+seq(){
+  if(Math.random()<.35)return GEN.table();
+  const step=pick([10,20,50,100,250,500,1000,-10,-20,-50,-100,-500,-1000,5,25]);
+  let s;do{s=rnd(1000,9999);if(Math.abs(step)>=100)s=Math.round(s/50)*50}while(s+4*step<1000||s+4*step>9999||s>9999);
+  const terms=[0,1,2,3,4].map(i=>s+i*step);
+  if(Math.random()<.3){
+    const lab=(st)=>`${st>0?'עולה':'יורדת'} ב-${L(fmt(Math.abs(st)))}`;
+    const correct=lab(step);
+    const opts=uniq([correct,lab(-step),lab(step>0?step*2:step*2),lab(Math.abs(step)%2===0&&Math.abs(step)>=20?step/2:step*10)]).slice(0,4);
+    return{prompt:`מהי החוקיות של הסדרה?<div class="seq" style="margin-top:10px">${terms.map(x=>`<span class="ltr">${fmt(x)}</span>`).join('')}</div>`,
+      kind:'choice',answer:correct,choices:shuffle(opts),explain:`כל מספר ${step>0?'גדול':'קטן'} מהקודם ב-${L(fmt(Math.abs(step)))}.`};
+  }
+  const mi=rnd(1,4);
+  return{prompt:`איזה מספר חסר בסדרה?<div class="seq" style="margin-top:10px">${terms.map((x,i)=>i===mi?'<span class="miss">?</span>':`<span class="ltr">${fmt(x)}</span>`).join('')}</div>`,
+    kind:'num',answer:terms[mi],explain:`החוקיות: ${step>0?'עולה':'יורדת'} ב-${L(fmt(Math.abs(step)))} בכל צעד.`};
+},
+table(){
+  const k=rnd(3,9),st=rnd(1,6),down=Math.random()<.5;
+  let terms=[0,1,2,3,4].map(i=>k*(st+i));if(down)terms.reverse();
+  if(Math.random()<.25){
+    return{prompt:`השורה הזו מלוח הכפל — של איזה מספר?<div class="seq" style="margin-top:10px">${terms.map(x=>`<span>${x}</span>`).join('')}</div>`,
+      kind:'num',answer:k,explain:`ההפרש בין כל שני מספרים הוא ${k}, זו שורת ה-${k}.`};
+  }
+  const mi=rnd(0,4);
+  return{prompt:`חלק משורה בלוח הכפל. מהו המספר החסר?<div class="seq" style="margin-top:10px">${terms.map((x,i)=>i===mi?'<span class="miss">?</span>':`<span>${x}</span>`).join('')}</div>`,
+    kind:'num',answer:terms[mi],explain:`זו שורת ה-${k}: ${k} × ${terms[mi]/k} = ${terms[mi]}.`};
+},
+addsub(){
+  const vert=(a,b,op)=>{const A=String(a).padStart(4,' '),B=String(b).padStart(4,' ');
+    const cell=c=>`<span>${c===' '?'':c}</span>`;
+    return `<div class="vert"><span></span>${[...A].map(cell).join('')}<span>${op}</span>${[...B].map(cell).join('')}<div class="rule"></div><span></span><span class="q"></span><span class="q"></span><span class="q">?</span><span class="q"></span></div>`};
+  const t=rnd(0,3);
+  if(t===0){const a=rnd(1200,7800),b=rnd(1100,9999-a);return{prompt:`פתרו במאונך:<div>${vert(a,b,'+')}</div>`,kind:'num',answer:a+b,
+    explain:`${L(fmt(a)+' + '+fmt(b)+' = '+fmt(a+b))}. זכרו להעביר עשרת כשהסכום בעמודה עובר 9.`};}
+  if(t===1){let a=Math.random()<.3?pick([3000,5000,7000,8000,9000,6003,7002,8004]):rnd(3000,9999);const b=rnd(1000,a-300);
+    return{prompt:`פתרו במאונך:<div>${vert(a,b,'−')}</div>`,kind:'num',answer:a-b,explain:`${L(fmt(a)+' − '+fmt(b)+' = '+fmt(a-b))}. בדיקה: ${L(fmt(a-b)+' + '+fmt(b)+' = '+fmt(a))}.`};}
+  if(t===2){const c=rnd(3000,9999),b=rnd(150,c-1000);return{prompt:`השלימו:<div class="big" style="font-size:clamp(26px,7vw,40px)">${L('____ + '+fmt(b)+' = '+fmt(c))}</div>`,kind:'num',answer:c-b,
+    explain:`מחסרים: ${L(fmt(c)+' − '+fmt(b)+' = '+fmt(c-b))}.`};}
+  const a=rnd(4000,9999),c=rnd(1000,a-1000);return{prompt:`השלימו:<div class="big" style="font-size:clamp(26px,7vw,40px)">${L(fmt(a)+' − ____ = '+fmt(c))}</div>`,kind:'num',answer:a-c,
+    explain:`${L(fmt(a)+' − '+fmt(c)+' = '+fmt(a-c))}.`};
+},
+muldiv(){
+  const t=rnd(0,3);
+  if(t===0||t===3){const a=rnd(12,99),b=rnd(2,9),swap=Math.random()<.5;const tens=Math.floor(a/10)*10,ones=a%10;
+    return{prompt:`כמה זה?<div class="big">${L(swap?`${b} × ${a}`:`${a} × ${b}`)}</div>`,kind:'num',answer:a*b,
+      explain:`דרך נוחה: ${L(`${tens} × ${b} = ${tens*b}`)}${ones?`, ${L(`${ones} × ${b} = ${ones*b}`)}, יחד ${L(`${tens*b} + ${ones*b} = ${a*b}`)}`:''}.`};}
+  if(t===1){const b=rnd(2,9),q=rnd(2,10);return{prompt:`כמה זה?<div class="big">${L(`${b*q} : ${b}`)}</div>`,kind:'num',answer:q,
+    explain:`כי ${L(`${q} × ${b} = ${b*q}`)}.`};}
+  const b=rnd(2,9),q=rnd(2,9),f=rnd(0,3);
+  const forms=[[`____ : ${b} = ${q}`,b*q],[`${b*q} : ____ = ${q}`,b],[`${b} × ____ = ${b*q}`,q],[`____ × ${q} = ${b*q}`,b]];
+  return{prompt:`מהו המספר החסר?<div class="big">${L(forms[f][0])}</div>`,kind:'num',answer:forms[f][1],
+    explain:`משתמשים בלוח הכפל: ${L(`${b} × ${q} = ${b*q}`)}.`};
+},
+order(){
+  const t=rnd(0,6);let e,a,x;
+  if(t===0){const c=rnd(2,9),q=rnd(2,9),tot=c*q,p=rnd(1,tot-1),d=rnd(1,20);e=`(${p} + ${tot-p}) : ${c} + ${d}`;a=q+d;x=`קודם סוגריים: ${tot}, אחר כך חילוק: ${tot} : ${c} = ${q}, ולבסוף ${q} + ${d} = ${a}`}
+  else if(t===1){const c=rnd(1,5),d=rnd(1,5),s=c+d,q=rnd(1,9),b=s*q,A=rnd(q+5,60),E=rnd(1,10);e=`${A} − ${b} : (${c} + ${d}) + ${E}`;a=A-q+E;x=`סוגריים: ${s}, חילוק: ${b} : ${s} = ${q}, ואז משמאל לימין: ${A} − ${q} + ${E} = ${a}`}
+  else if(t===2){const df=rnd(2,9),c=rnd(1,9),b=c+df,m=rnd(2,9),p=m*df,d=rnd(1,p-1);e=`${m} × (${b} − ${c}) − ${d}`;a=p-d;x=`סוגריים: ${df}, כפל: ${m} × ${df} = ${p}, ואז ${p} − ${d} = ${a}`}
+  else if(t===3){const b=rnd(2,9),c=rnd(2,9),p=b*c,A=rnd(p,p+40),d=rnd(1,10);e=`${A} − ${b} × ${c} + ${d}`;a=A-p+d;x=`כפל לפני חיבור וחיסור: ${b} × ${c} = ${p}, ואז ${A} − ${p} + ${d} = ${a}`}
+  else if(t===4){const b=rnd(2,9),q=rnd(2,9),c=rnd(2,9),d=rnd(2,9);e=`${b*q} : ${b} + ${c} × ${d}`;a=q+c*d;x=`קודם כפל וחילוק: ${q} ו-${c*d}, ואז ${q} + ${c*d} = ${a}`}
+  else if(t===5){const d=rnd(2,9),q=rnd(2,12),s=d*q,b=rnd(1,s-1),A=rnd(q+1,100);e=`${A} − (${b} + ${s-b}) : ${d}`;a=A-q;x=`סוגריים: ${s}, חילוק: ${s} : ${d} = ${q}, ואז ${A} − ${q} = ${a}`}
+  else{const s1=rnd(3,10),p1=rnd(1,s1-1),d2=rnd(2,9),c=rnd(d2+1,20);e=`(${p1} + ${s1-p1}) × (${c} − ${c-d2})`;a=s1*d2;x=`שני הסוגריים: ${s1} ו-${d2}, ואז ${s1} × ${d2} = ${a}`}
+  return{prompt:`פתרו לפי סדר פעולות החשבון:<div class="big" style="font-size:clamp(24px,6.5vw,38px)">${L(e+' =')}</div>`,kind:'num',answer:a,explain:x};
+},
+story(){
+  const p=pick(NAMES);let q=pick(NAMES.filter(z=>z!==p));
+  const t=rnd(0,8);
+  if(t===0){const a=rnd(150,600),b=rnd(20,250);return{prompt:`${p[0]} ${g(p,'אסף','אספה')} ${a} מדבקות. ${q[0]} ${g(q,'אסף','אספה')} ${b} מדבקות יותר מ${p[0]}. כמה מדבקות הם אספו יחד?`,kind:'num',answer:a+a+b,
+    explain:`${q[0]}: ${L(`${a} + ${b} = ${a+b}`)}. יחד: ${L(`${a} + ${a+b} = ${fmt(2*a+b)}`)}.`};}
+  if(t===1){const a=rnd(3000,9500),b=rnd(1000,a-400);return{prompt:`בבית הספר היו ${L(fmt(a))} עפרונות. חילקו לתלמידים ${L(fmt(b))} עפרונות. כמה עפרונות נשארו?`,kind:'num',answer:a-b,
+    explain:L(`${fmt(a)} − ${fmt(b)} = ${fmt(a-b)}`)};}
+  if(t===2){const a=rnd(30,90)*100,b=rnd(500,2500),c=rnd(100,900);return{prompt:`בספרייה היו ${L(fmt(a))} ספרים. השאילו ${L(fmt(b))} ספרים, ואחר כך החזירו ${c}. כמה ספרים יש עכשיו בספרייה?`,kind:'num',answer:a-b+c,
+    explain:L(`${fmt(a)} − ${fmt(b)} + ${c} = ${fmt(a-b+c)}`)};}
+  if(t===3){const k=rnd(3,9),m=rnd(12,60);return{prompt:`בחנות יש ${k} ארגזים. בכל ארגז ${m} תפוחים. כמה תפוחים יש בסך הכול?`,kind:'num',answer:k*m,explain:L(`${k} × ${m} = ${k*m}`)};}
+  if(t===4){const gr=rnd(3,9),qq=rnd(3,9);return{prompt:`${gr*qq} ילדים התחלקו ל-${gr} קבוצות שוות. כמה ילדים יש בכל קבוצה?`,kind:'num',answer:qq,explain:L(`${gr*qq} : ${gr} = ${qq}`)};}
+  if(t===5){const k=rnd(2,5),pr=rnd(3,12),pen=rnd(2,9),cost=k*pr+pen,bill=cost<50?50:100;
+    return{prompt:`${p[0]} ${g(p,'קנה','קנתה')} ${k} מחברות ב-${pr} ₪ כל אחת ועט ב-${pen} ₪. ${g(p,'הוא שילם','היא שילמה')} בשטר של ${bill} ₪. כמה עודף ${g(p,'קיבל','קיבלה')}?`,kind:'num',answer:bill-cost,
+      explain:`${L(`${k} × ${pr} + ${pen} = ${cost}`)}, ואז ${L(`${bill} − ${cost} = ${bill-cost}`)} ₪.`};}
+  if(t===6){const r=rnd(3,6),tb=rnd(4,8);return{prompt:`בכיתה יש ${r} שורות של שולחנות. בכל שורה ${tb} שולחנות, וליד כל שולחן יושבים 2 ילדים. כמה ילדים יש בכיתה?`,kind:'num',answer:r*tb*2,
+    explain:`${L(`${r} × ${tb} = ${r*tb}`)} שולחנות, ${L(`${r*tb} × 2 = ${r*tb*2}`)} ילדים.`};}
+  if(t===7){const M=pick([500,800,1000,1200]),b=rnd(150,M-250),h=rnd(30,M-b-20);return{prompt:`ל${p[0]} היו ${L(fmt(M))} ₪. ${g(p,'הוא קנה','היא קנתה')} אופניים ב-${b} ₪ וקסדה ב-${h} ₪. כמה כסף ${g(p,'נשאר לו','נשאר לה')}?`,kind:'num',answer:M-b-h,
+    explain:L(`${fmt(M)} − ${b} − ${h} = ${M-b-h}`)};}
+  const pl=rnd(4,9),per=rnd(4,9),ate=rnd(1,pl-1);return{prompt:`${pl*per} עוגיות חולקו שווה בשווה ל-${pl} צלחות. אכלו את כל העוגיות של ${ate} צלחות. כמה עוגיות נשארו?`,kind:'num',answer:(pl-ate)*per,
+    explain:`בכל צלחת ${L(`${pl*per} : ${pl} = ${per}`)}. נשארו ${pl-ate} צלחות: ${L(`${pl-ate} × ${per} = ${(pl-ate)*per}`)}.`};
+}
+};
+
+const LEVELS=[
+ {id:'decimal',name:'כוכב המבנה',sub:'ערך הספרה ומבנה עשרוני',emoji:'🔢',color:'#ffc93c',gen:['decimal']},
+ {id:'words',name:'כוכב המילים',sub:'מספרים במילים ובספרות',emoji:'✍️',color:'#7fd3ff',gen:['words']},
+ {id:'compare',name:'כוכב ההשוואה',sub:'גדול, קטן או שווה',emoji:'⚖️',color:'#ff9bb0',gen:['compare']},
+ {id:'line',name:'כוכב הישר',sub:'ישר המספרים',emoji:'📏',color:'#8ef0c8',gen:['line']},
+ {id:'seq',name:'כוכב הסדרות',sub:'סדרות ולוח הכפל',emoji:'🔁',color:'#c3a6ff',gen:['seq']},
+ {id:'addsub',name:'כוכב החיבור והחיסור',sub:'תרגילים במאונך',emoji:'➕',color:'#ffb36b',gen:['addsub']},
+ {id:'muldiv',name:'כוכב הכפל והחילוק',sub:'כפל, חילוק ומספר חסר',emoji:'✖️',color:'#6be3e0',gen:['muldiv']},
+ {id:'order',name:'כוכב סדר הפעולות',sub:'סוגריים, כפל וחילוק קודם',emoji:'🧮',color:'#f7a6ff',gen:['order']},
+ {id:'story',name:'כוכב הסיפורים',sub:'בעיות מילוליות',emoji:'📖',color:'#b6e86b',gen:['story']},
+ {id:'boss',name:'ספינת האם',sub:'אתגר מסכם — כל הנושאים',emoji:'👾',color:'#ffffff',gen:['decimal','words','compare','line','seq','addsub','muldiv','order','story'],boss:true},
+];
+</script>
+
+<script>
+/* ===== state & storage ===== */
+const STORE='hallit-mispar-v1';
+let save={stars:{},best:0,mute:false};
+try{const s=localStorage.getItem(STORE);if(s)save=Object.assign(save,JSON.parse(s))}catch(e){}
+const persist=()=>{try{localStorage.setItem(STORE,JSON.stringify(save))}catch(e){}};
+const totalStars=()=>Object.values(save.stars).reduce((a,b)=>a+b,0);
+
+/* ===== sound ===== */
+let AC=null;
+function tone(freqs,dur=.12,type='triangle',gap=.09){
+  if(save.mute)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    freqs.forEach((f,i)=>{const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;
+      const t=AC.currentTime+i*gap;gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(.25,t+.015);gn.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(gn).connect(AC.destination);o.start(t);o.stop(t+dur+.02)})}catch(e){}
+}
+const sfx={ok:()=>tone([660,880,1320]),bad:()=>tone([220,180],.22,'sawtooth',.14),key:()=>tone([520],.05,'sine'),win:()=>tone([523,659,784,1047,1319],.18,'triangle',.11)};
+
+/* ===== confetti ===== */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let parts=[],raf=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio}
+addEventListener('resize',resize);resize();
+function burst(n=60,x=innerWidth/2,y=innerHeight/2.4){
+  if(reduce)return;const cols=['#ffc93c','#5b2eff','#1fc794','#ff5d73','#3aa8ff'];
+  for(let i=0;i<n;i++)parts.push({x,y,vx:(Math.random()-.5)*14,vy:Math.random()*-13-3,r:Math.random()*6+4,c:pick(cols),a:Math.random()*6,life:90});
+  if(!raf)loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);const d=devicePixelRatio;
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;p.a+=.2;p.life--;
+    cx.save();cx.translate(p.x*d,p.y*d);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.r*d/2,-p.r*d/4,p.r*d,p.r*d/2);cx.restore()});
+  parts=parts.filter(p=>p.life>0&&p.y<innerHeight+40);
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,cv.width,cv.height),null);
+}
+
+/* ===== screens ===== */
+const app=document.getElementById('app');
+const muteBtn=()=>`<button class="iconbtn" id="mute" aria-label="צליל">${save.mute?'🔇':'🔊'}</button>`;
+function bindMute(){const b=document.getElementById('mute');if(b)b.onclick=()=>{save.mute=!save.mute;persist();b.textContent=save.mute?'🔇':'🔊'}}
+
+function home(){
+  app.innerHTML=`<div class="topbar"><div class="spacer"></div>${muteBtn()}</div>
+  <div class="hero chunky">
+    <div class="rocket">🚀</div>
+    <h1>חללית המספרים</h1>
+    <p>טסים בין 10 כוכבים, פותרים תרגילים ואוספים כוכבי זהב.</p>
+    <div class="stats"><span class="pill">⭐ ${totalStars()} / 30</span><span class="pill">🏆 שיא: ${save.best}</span></div>
+    <button class="btn grape" id="go" style="font-size:24px;padding:14px 34px">יאללה, ממריאים!</button>
+  </div>`;
+  bindMute();document.getElementById('go').onclick=()=>{tone([400,600,800],.1);map()};
+}
+
+function starStr(n){return '⭐'.repeat(n)+'<span style="opacity:.25">'+'⭐'.repeat(3-n)+'</span>'}
+function map(){
+  let html=`<div class="topbar"><button class="iconbtn" id="back" aria-label="חזרה">🏠</button><span class="pill">⭐ ${totalStars()} / 30</span><div class="spacer"></div>${muteBtn()}</div>
+  <h2 style="font-size:30px;margin:6px 4px 4px">בחרו כוכב לנחיתה</h2><div class="map">`;
+  LEVELS.forEach((lv,i)=>{
+    if(i)html+=`<div class="dots">• • •</div>`;
+    html+=`<button class="node chunky ${lv.boss?'boss':''}" data-i="${i}">
+      <span class="planet" style="background:${lv.color}">${lv.emoji}</span>
+      <span><div class="nm">${lv.name}</div><div class="sub">${lv.sub}</div><div class="st">${starStr(save.stars[lv.id]||0)}</div></span></button>`;
+  });
+  app.innerHTML=html+'</div>';bindMute();
+  document.getElementById('back').onclick=home;
+  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+  scrollTo(0,0);
+}
+
+let G=null;
+function start(i){
+  const lv=LEVELS[i];
+  G={lv,i,total:lv.boss?12:8,n:0,hearts:3,mistakes:0,score:0,combo:0,q:null,input:'',locked:false};
+  next();
+}
+function next(){
+  if(G.n>=G.total)return finish(true);
+  const gen=pick(G.lv.gen);G.q=GEN[gen]();G.input='';G.locked=false;render();
+}
+function render(){
+  const pct=G.n/G.total*100;
+  const q=G.q;
+  let input='';
+  if(q.kind==='num'){
+    const keys=[1,2,3,4,5,6,7,8,9,'⌫',0,'✓'];
+    input=`<div style="margin-top:14px"><div class="answerbox ${G.input?'':'empty'}" id="ab">${G.input?fmt(G.input):''}</div></div>
+    <div class="keypad">${keys.map(k=>`<button class="key ${k==='✓'?'ok':k==='⌫'?'del':''}" data-k="${k}" aria-label="${k==='✓'?'בדיקה':k==='⌫'?'מחיקה':k}">${k}</button>`).join('')}</div>`;
+  }else{
+    const cls=q.sym?'choices':(q.wide||q.choices.length<=2&&false)?'choices one':'choices';
+    input=`<div class="${q.wide?'choices one':cls}" ${q.sym?'style="grid-template-columns:repeat(3,1fr);direction:ltr"':''}>${q.choices.map(c=>`<button class="choice ${q.sym?'sym':''}" data-c="${encodeURIComponent(c)}">${q.ltrChoices?L(c):c}</button>`).join('')}</div>`;
+  }
+  app.innerHTML=`<div class="topbar"><button class="iconbtn" id="back" aria-label="למפה">🗺️</button>
+    <span class="hearts" aria-label="לבבות">${'❤️'.repeat(G.hearts)}${'🤍'.repeat(3-G.hearts)}</span>
+    <div class="spacer"></div>${G.combo>=2?`<span class="combo">🔥 ×${G.combo}</span>`:''}<span class="pill">${G.score}</span>${muteBtn()}</div>
+  <div class="track"><div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+    <span class="ship" style="right:calc(${pct}% - 14px)">🚀</span><span class="goal">${G.lv.emoji}</span></div>
+  <div class="card chunky" id="card"><div class="qtag">${G.lv.name} · שאלה ${G.n+1} מתוך ${G.total}</div><div class="prompt">${q.prompt}</div></div>
+  <div id="inp">${input}</div><div id="fb"></div>`;
+  bindMute();
+  document.getElementById('back').onclick=map;
+  app.querySelectorAll('.key').forEach(b=>b.onclick=()=>press(b.dataset.k));
+  app.querySelectorAll('.choice').forEach(b=>b.onclick=()=>answer(decodeURIComponent(b.dataset.c),b));
+}
+function press(k){
+  if(G.locked)return;
+  if(k==='✓'){if(G.input)answer(Number(G.input));return}
+  sfx.key();
+  if(k==='⌫')G.input=G.input.slice(0,-1);
+  else if(G.input.length<5&&!(G.input===''&&k==='0'&&false))G.input=(G.input+k).replace(/^0+(?=\d)/,'');
+  const ab=document.getElementById('ab');ab.textContent=G.input?fmt(G.input):'';ab.classList.toggle('empty',!G.input);
+}
+const PRAISE=['מעולה!','כל הכבוד!','אלופים!','בול!','וואו, נכון!','מדויק!','איזה תותחים!'];
+function answer(val,btn){
+  if(G.locked)return;G.locked=true;
+  const q=G.q;const ok=q.kind==='num'?Number(val)===q.answer:val===q.answer;
+  const card=document.getElementById('card');
+  if(q.kind==='choice'){app.querySelectorAll('.choice').forEach(b=>{const c=decodeURIComponent(b.dataset.c);if(c===q.answer)b.classList.add('right');else if(b===btn)b.classList.add('wrong')})}
+  const fb=document.getElementById('fb');
+  if(ok){
+    G.combo++;const pts=10+Math.min(G.combo-1,5)*2;G.score+=pts;G.n++;
+    sfx.ok();burst(G.combo>=3?90:50);card.classList.add('pop');
+    fb.innerHTML=`<div class="feedback good"><div class="t">${pick(PRAISE)} +${pts}</div></div>`;
+    setTimeout(next,1000);
+  }else{
+    G.combo=0;G.hearts--;G.mistakes++;sfx.bad();card.classList.add('shake');
+    if(q.kind==='num'){const ab=document.getElementById('ab');ab.style.borderColor='var(--coral)'}
+    const shown=q.kind==='num'?L(fmt(q.answer)):(q.sym||q.ltrChoices?L(q.answer):q.answer);
+    fb.innerHTML=`<div class="feedback bad"><div class="t">כמעט! התשובה: ${shown}</div><div class="ex">${q.explain}</div>
+      <button class="btn" id="cont">${G.hearts>0?'הבנתי, ממשיכים':'לסיום הסיבוב'}</button></div>`;
+    const c=document.getElementById('cont');c.focus({preventScroll:true});fb.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+    c.onclick=()=>{if(G.hearts<=0)finish(false);else{G.n++;next()}};
+  }
+}
+function finish(won){
+  const stars=won?Math.max(1,3-G.mistakes):0;
+  const id=G.lv.id;if(stars>(save.stars[id]||0))save.stars[id]=stars;
+  const newBest=G.score>save.best;if(newBest)save.best=G.score;persist();
+  if(won){sfx.win();burst(140);setTimeout(()=>burst(100,innerWidth*.2,innerHeight*.3),300);setTimeout(()=>burst(100,innerWidth*.8,innerHeight*.3),550)}
+  else sfx.bad();
+  const nextI=G.i+1<LEVELS.length?G.i+1:null;
+  app.innerHTML=`<div class="topbar"><div class="spacer"></div>${muteBtn()}</div>
+  <div class="end chunky">
+    <div style="font-size:70px">${won?(G.lv.boss?'🏆':'🪐'):'🛸'}</div>
+    <h2>${won?(G.lv.boss?'ניצחתם את ספינת האם!':'נחיתה מוצלחת!'):'נגמר הדלק…'}</h2>
+    ${won?`<div class="stars">${[0,1,2].map(i=>i<stars?'⭐':'<span class="off">⭐</span>').join('')}</div>`:'<p>נגמרו הלבבות. כל ניסיון מחזק את המוח — נסו שוב!</p>'}
+    <p>ניקוד: <b>${G.score}</b>${newBest?' · 🎉 שיא חדש!':''}</p>
+    ${won&&G.mistakes?`<p>טעויות: ${G.mistakes}. בלי טעויות מקבלים 3 כוכבים.</p>`:''}
+    <div class="row">
+      <button class="btn ghost" id="again">🔁 עוד סיבוב</button>
+      ${won&&nextI!==null?`<button class="btn grape" id="nxt">לכוכב הבא 🚀</button>`:''}
+      <button class="btn" id="tomap">🗺️ למפה</button>
+    </div></div>`;
+  bindMute();
+  document.getElementById('again').onclick=()=>start(G.i);
+  document.getElementById('tomap').onclick=map;
+  const nb=document.getElementById('nxt');if(nb)nb.onclick=()=>start(nextI);
+}
+
+addEventListener('keydown',e=>{
+  if(!G||!document.getElementById('card'))return;
+  const c=document.getElementById('cont');
+  if(e.key==='Enter'&&c){c.click();e.preventDefault();return}
+  if(G.q&&G.q.kind==='num'&&!G.locked){
+    if(/^[0-9]$/.test(e.key))press(e.key);
+    else if(e.key==='Backspace')press('⌫');
+    else if(e.key==='Enter')press('✓');
+  }
+});
+home();
+</script>
+</body>
+</html>
