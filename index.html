@@ -71,6 +71,7 @@ button.folder:hover .empty-in span,button.folder:focus-visible .empty-in span{tr
 button.folder.shake .fold{animation:shake .45s}
 @keyframes shake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
 @media(max-width:600px){.shelf{grid-template-columns:1fr 1fr!important;gap:38px 14px!important}a.folder.wide{grid-column:1/-1}
+ a.folder:not(.wide) .label{margin-top:2px;padding:5px 10px}a.folder:not(.wide) .ffront{gap:4px;padding:8px}a.folder:not(.wide) .ffront::before{inset:6px}
  a.folder:not(.wide) .label b{font-size:16px}a.folder:not(.wide) .count{font-size:12px;padding:0 8px}a.folder:not(.wide) .fback::before{top:-26px;height:28px;border-width:3px}a.folder:not(.wide) .fback,a.folder:not(.wide) .ffront{border-width:3px;border-radius:16px}
  button.folder .fback::before{top:-26px;height:28px;border-width:3px}button.folder .fback,button.folder .ffront{border-width:3px;border-radius:16px}
  button.folder .label{padding:5px 10px}button.folder .label b{font-size:16px}.soon{font-size:12px;padding:0 8px}.empty-in span{font-size:12px}
@@ -105,6 +106,8 @@ svg.art{position:absolute;top:16px;left:18px;width:70px;height:70px}
 .e1 .tag{background:#eaf6d8}.e1 .go{background:#7cc142}
 .e2 .tag{background:#efe3ff}.e2 .go{background:#7a4cc0;color:#fff}
 .e1 h2,.e2 h2{margin-left:76px}
+.m1 .tag{background:#e6f3ff}.m1 .go{background:#5b2eff;color:#fff}.m1 h2{margin-left:76px}
+.grid.one{max-width:620px}
 .thumb{display:block;width:100%;height:auto;aspect-ratio:600/230;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:16px;margin:10px 0 4px;background:#fffdf7}
 footer{margin-top:40px;color:#a9c9b8;font-size:14px}
 @media(max-width:600px){.date{left:10px;width:54px;height:54px;font-size:17px}.fback::before{top:-32px;height:36px}}
@@ -135,16 +138,19 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
           </div>
         </div>
       </a>
-      <button class="folder f-math" type="button" aria-label="תיקייה: מתמטיקה – ריקה בינתיים">
+      <a class="folder f-math" href="#math" data-open="math" aria-label="תיקייה: מתמטיקה – האקדמיה לטייסי מספרים">
         <div class="fold">
           <div class="fback"></div>
-          <div class="empty-in" aria-hidden="true"><span>ריקה בינתיים…</span></div>
+          <div class="papers" aria-hidden="true">
+            <div class="paper p2" style="background:#fff6d6"><svg viewBox="0 0 100 100"><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="34" fill="#5b2eff" stroke="#10261d" stroke-width="1.2">7×8</text></svg></div>
+            <div class="paper p3" style="background:#e6f3ff"><svg viewBox="0 0 100 100"><g stroke="#10261d" stroke-width="4" stroke-linejoin="round"><path d="M50 12l12 30H38z" fill="#ff5d73"/><rect x="38" y="42" width="24" height="34" rx="4" fill="#fff"/><circle cx="50" cy="56" r="6" fill="#3aa8ff"/><path d="M38 66l-12 14h12zM62 66l12 14H62z" fill="#ffc93c"/></g></svg></div>
+          </div>
           <div class="ffront">
             <div class="label"><b>מתמטיקה</b></div>
-            <span class="soon">בקרוב</span>
+            <span class="count">13 נושאים בפנים</span>
           </div>
         </div>
-      </button>
+      </a>
       <button class="folder f-lang" type="button" aria-label="תיקייה: שפה – ריקה בינתיים">
         <div class="fold">
           <div class="fback"></div>
@@ -222,6 +228,28 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
         <span class="go">על השעון!</span>
       </a>
     </div>
+  </section>
+
+  <!-- opened folder: Math -->
+  <section id="v-math" hidden>
+    <div class="ohead">
+      <a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>לכל התיקיות</a>
+    </div>
+    <div class="otitle">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#10261d" stroke-width="5" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 8-8h30l10 10h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#3a9ee0"/><rect x="26" y="18" width="40" height="46" rx="5" fill="#fff6d6" transform="rotate(-6 46 41)"/><rect x="58" y="16" width="40" height="46" rx="5" fill="#e6f3ff" transform="rotate(6 78 39)"/><path d="M4 46a6 6 0 0 1 6-7h100a6 6 0 0 1 6 7l-6 38a8 8 0 0 1-8 7H18a8 8 0 0 1-8-7z" fill="#6ec8ff"/></g></svg>
+      <h2>מתמטיקה</h2>
+    </div>
+    <p class="lead" style="margin-bottom:0">כל החומר למבחן: מספרים עד 10,000, ארבע פעולות החשבון ובעיות מילוליות.</p>
+    <div class="grid one">
+      <a class="card m1" href="https://claude.ai/artifact/8SGmEVqFeiH4Z9kArqSPpn" target="_blank" rel="noopener">
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#10261d" stroke-width="3.5" stroke-linejoin="round"><path d="M50 8l13 32H37z" fill="#ff5d73"/><rect x="37" y="40" width="26" height="38" rx="5" fill="#fff"/><circle cx="50" cy="56" r="7" fill="#3aa8ff"/><path d="M37 66l-14 16h14zM63 66l14 16H63z" fill="#ffc93c"/><path d="M44 80l6 12 6-12" fill="#ff9a3d"/></g></svg>
+        <span class="tag">13 נושאים · הסברים ותרגול</span>
+        <h2>האקדמיה לטייסי מספרים</h2>
+        <p>נושא אחרי נושא: מבנה עשרוני, השוואה, ישר המספרים, סדרות, לוח הכפל, חיבור וחיסור במאונך, כפל, חילוק, סדר פעולות ובעיות מילוליות. מכונות שפותרות צעד אחר צעד, תרגילים קצרים, וסימון "הבנתי" לכל נושא.</p>
+        <span class="go">ממריאים!</span>
+      </a>
+    </div>
+    <p class="hint">האקדמיה נפתחת בלשונית חדשה.</p>
   </section>
 
   <!-- opened folder: English -->
