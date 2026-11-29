@@ -51,6 +51,31 @@ a.folder:hover .p4,a.folder:focus-visible .p4{transition-delay:.12s}
 a.folder.opening .ffront{transform:perspective(900px) rotateX(-70deg);transition-duration:.45s}
 a.folder.opening .paper{transform:translateY(-70px) scale(1.05);transition-duration:.45s}
 .hint{margin-top:16px;color:#cfe6da;font-size:15px}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+.logo{height:clamp(58px,8vw,86px);width:auto;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px rgba(255,255,255,.75)) drop-shadow(0 0 24px rgba(200,190,255,.45))}
+.shelf{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))!important}
+a.folder,.folder{max-width:none!important}
+.folder{--fold:#ffc533;--fold2:#f0a31a}
+.folder .fback,.folder .fback::before{background:var(--fold2)}
+.folder .ffront{background:var(--fold)}
+button.folder{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:inherit}
+.f-math{--fold:#6ec8ff;--fold2:#3a9ee0}
+.f-lang{--fold:#ff9ec4;--fold2:#e86f9f}
+.f-eng{--fold:#ff8a6b;--fold2:#e0603f}
+.f-geo{--fold:#c9a2ff;--fold2:#9f72e8}
+.empty-in{position:absolute;inset:8% 10% 34% 10%;display:grid;place-items:center}
+.empty-in span{font-family:"Secular One",Rubik,sans-serif;font-size:15px;color:rgba(16,38,29,.55);transform:translateY(40px);transition:transform .35s}
+button.folder:hover .ffront,button.folder:focus-visible .ffront{transform:perspective(900px) rotateX(-28deg)}
+button.folder:hover .empty-in span,button.folder:focus-visible .empty-in span{transform:translateY(0)}
+.soon{position:relative;font-weight:700;font-size:14px;background:rgba(255,255,255,.75);color:var(--ink);border:2px dashed var(--ink);border-radius:99px;padding:0 12px}
+button.folder.shake .fold{animation:shake .45s}
+@keyframes shake{20%{transform:rotate(-3deg)}40%{transform:rotate(3deg)}60%{transform:rotate(-2deg)}80%{transform:rotate(1deg)}}
+@media(max-width:600px){.shelf{grid-template-columns:1fr 1fr!important;gap:38px 14px!important}a.folder{grid-column:1/-1}
+ button.folder .fback::before{top:-26px;height:28px;border-width:3px}button.folder .fback,button.folder .ffront{border-width:3px;border-radius:16px}
+ button.folder .label{padding:5px 10px}button.folder .label b{font-size:16px}.soon{font-size:12px;padding:0 8px}.empty-in span{font-size:12px}
+ button.folder .ffront{gap:5px;padding:8px}button.folder .ffront::before{inset:6px}}
+.label b.en{direction:ltr;font-family:"Secular One",Rubik,sans-serif}
+
 
 /* opened folder */
 .ohead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
@@ -86,7 +111,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
 <main>
   <!-- all folders -->
   <section id="v-home">
-    <span class="kicker">כיתה ד׳2 · נגבה</span>
+    <div class="toprow"><span class="kicker">כיתה ד׳2 · נגבה</span><img class="logo" src="logo.png" width="720" height="331" alt="Golan Tofman Design"></div>
     <h1>חזרות למבחנים <em>כיתה ד׳2 נגבה</em></h1>
     <p class="lead">כל החזרות במקום אחד. בוחרים תיקייה, פותחים, ומתחילים לשחק וללמוד.</p>
     <div class="shelf">
@@ -106,8 +131,48 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
           </div>
         </div>
       </a>
+      <button class="folder f-math" type="button" aria-label="תיקייה: מתמטיקה – ריקה בינתיים">
+        <div class="fold">
+          <div class="fback"></div>
+          <div class="empty-in" aria-hidden="true"><span>ריקה בינתיים…</span></div>
+          <div class="ffront">
+            <div class="label"><b>מתמטיקה</b></div>
+            <span class="soon">בקרוב</span>
+          </div>
+        </div>
+      </button>
+      <button class="folder f-lang" type="button" aria-label="תיקייה: שפה – ריקה בינתיים">
+        <div class="fold">
+          <div class="fback"></div>
+          <div class="empty-in" aria-hidden="true"><span>ריקה בינתיים…</span></div>
+          <div class="ffront">
+            <div class="label"><b>שפה</b></div>
+            <span class="soon">בקרוב</span>
+          </div>
+        </div>
+      </button>
+      <button class="folder f-eng" type="button" aria-label="תיקייה: English – ריקה בינתיים">
+        <div class="fold">
+          <div class="fback"></div>
+          <div class="empty-in" aria-hidden="true"><span>ריקה בינתיים…</span></div>
+          <div class="ffront">
+            <div class="label"><b class="en">English</b></div>
+            <span class="soon">בקרוב</span>
+          </div>
+        </div>
+      </button>
+      <button class="folder f-geo" type="button" aria-label="תיקייה: גיאומטריה – ריקה בינתיים">
+        <div class="fold">
+          <div class="fback"></div>
+          <div class="empty-in" aria-hidden="true"><span>ריקה בינתיים…</span></div>
+          <div class="ffront">
+            <div class="label"><b>גיאומטריה</b></div>
+            <span class="soon">בקרוב</span>
+          </div>
+        </div>
+      </button>
     </div>
-    <p class="hint">לוחצים על התיקייה כדי לפתוח אותה.</p>
+    <p class="hint">לוחצים על תיקייה כדי לפתוח אותה. תיקיות עם התווית "בקרוב" עוד ריקות.</p>
   </section>
 
   <!-- opened folder: science 29.11 -->
@@ -169,6 +234,7 @@ document.querySelectorAll('a.folder').forEach(f=>f.addEventListener('click',e=>{
   e.preventDefault();f.classList.add('opening');
   setTimeout(()=>{location.hash=f.dataset.open},450);
 }));
+document.querySelectorAll('button.folder').forEach(f=>f.addEventListener('click',()=>{f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}));
 document.querySelector('.back').addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',location.pathname);route()});
 addEventListener('hashchange',route);addEventListener('popstate',route);
 route();
