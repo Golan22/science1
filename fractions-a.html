@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שברים א – הדליקו את השברים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful arcade for 9-year-olds, same cartoon language as the science final test
+   IDEA: a switchboard of lamp panels – light exactly the fraction you see
+   PICTURE: three lamp panels per question; tapped parts glow yellow
+   COLOUR and TYPE: math = blues (deep navy ground, sky accents), sun-yellow light, coral for mistakes; Secular One + Rubik
+   LAYOUT: sticky header (home, restart, points, streak, 12-station trail), one game card, feedback sheet, summary */
+:root{color-scheme:light;--bg:#0c2747;--bg2:#081c35;--ink:#0d1b33;--sky:#6ec8ff;--blue:#3a9ee0;--ice:#e6f4ff;--sun:#ffcf3a;--coral:#ff6b57;--ok:#1fb85a;--okbg:#dcfce7;--badbg:#ffe1dc;--mute:#5a6b82;--off:#173a63;--off2:#10294a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(rgba(110,200,255,.11) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--sky);color:var(--ink);font-weight:800;font-size:19px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sun{background:var(--sun)}.btn.white{background:#fff}.btn.wide{width:100%}
+.btn svg{width:20px;height:20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:3px solid var(--ink);padding:8px max(3vw,12px) 10px}
+.hrow{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.hb{min-height:44px;padding:0 14px;font-size:16px;border-radius:14px;box-shadow:3px 3px 0 #000}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:3px 11px;font-weight:800;font-size:16px;white-space:nowrap}
+.pill svg{width:20px;height:20px}
+.sp{flex:1}
+.mute{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center}
+.mute svg{width:22px;height:22px}
+.trail{max-width:860px;margin:8px auto 0;position:relative;display:none}
+.trail.on{display:block}
+.tline{position:absolute;inset-inline:12px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 8px,transparent 8px 14px)}
+.tfill{position:absolute;inset-inline-start:12px;top:50%;height:4px;margin-top:-2px;background:var(--sky);border-radius:4px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.stops{position:relative;display:flex;justify-content:space-between}
+.stop{width:26px;height:26px;border-radius:50%;background:var(--bg2);border:3px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:12px;font-weight:800;color:rgba(255,255,255,.75);transition:.3s}
+.stop.cur{background:var(--sun);border-color:var(--ink);color:var(--ink);transform:scale(1.25);animation:pulse 1.4s infinite}
+.stop.g{background:var(--ok);border-color:var(--ink);color:#fff}.stop.r{background:var(--coral);border-color:var(--ink);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,207,58,.3)}}
+main{max-width:860px;margin:0 auto;padding:22px max(3vw,12px) 140px}
+/* start */
+.kicker{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:15px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(38px,8vw,64px);line-height:1;margin:14px 0 8px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--sun);text-shadow:0 0 22px rgba(255,207,58,.55)}
+.hero p{margin:0 0 6px;color:#d6e8fb;max-width:60ch}
+.demo{margin:20px 0;border:3px solid var(--ink);border-radius:28px;background:linear-gradient(#123663,#0b2342);box-shadow:6px 6px 0 var(--ink);padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.how span{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:15px}
+/* fraction display */
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:"Secular One",Rubik,sans-serif;line-height:1;direction:ltr}
+.frac b{font-weight:400}.frac i{display:block;height:6px;width:100%;min-width:1.2em;background:currentColor;border-radius:3px;margin:6px 0}
+.frac.big{font-size:clamp(54px,11vw,84px);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:22px;padding:10px 22px;box-shadow:4px 4px 0 var(--ink)}
+.frac.mid{font-size:30px}.frac.sm{font-size:19px}.frac.sm i{height:3px;margin:3px 0}
+/* card */
+.card{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:clamp(16px,3vw,26px)}
+.enter{animation:enter .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes enter{from{opacity:0;transform:translateY(40px) rotate(-3deg) scale(.94)}}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;background:var(--ice)}
+.tag.st{background:var(--ink);color:#fff}
+.qtop{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.qtop h2{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.15;flex:1;min-width:200px}
+.qtop h2 small{display:block;font-family:Rubik;font-size:16px;color:var(--mute);margin-top:6px}
+/* lamp panels */
+.board{background:linear-gradient(#0f2d52,#0a2140);border:3px solid var(--ink);border-radius:22px;padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.whole{position:relative;display:flex;height:96px;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--off2);box-shadow:0 4px 0 #05101f}
+.whole .lbl{position:absolute;top:-1px;inset-inline-start:6px;font-size:11px;color:rgba(255,255,255,.45);pointer-events:none}
+.cell{flex:1;border:0;border-inline-start:3px solid var(--ink);background:radial-gradient(circle at 50% 40%,#21497a,var(--off) 70%);padding:0;position:relative;transition:background .15s}
+.cell:first-child{border-inline-start:0}
+.cell::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.cell.on{background:radial-gradient(circle at 50% 40%,#fffbe0,#ffe27a 45%,var(--sun) 80%);box-shadow:inset 0 0 18px rgba(255,255,255,.7),0 0 22px rgba(255,214,74,.9);z-index:1;animation:flick .35s}
+.cell.on::after{border-color:rgba(255,255,255,.9);background:#fff;box-shadow:0 0 12px #fff}
+@keyframes flick{0%{filter:brightness(2.2)}30%{filter:brightness(.6)}60%{filter:brightness(1.6)}100%{filter:none}}
+.cell:hover:not(:disabled){filter:brightness(1.25)}
+.cell:disabled{cursor:default}
+.board.locked .cell.on.bad{background:radial-gradient(circle,#ffd0c8,var(--coral))}
+.live{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.count{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--mute)}
+.count .frac{color:var(--ink)}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+/* feedback sheet */
+.sheet{position:fixed;z-index:30;inset-inline:0;bottom:0;margin:0 auto;max-width:820px;max-height:74vh;overflow:auto;background:#fff;color:var(--ink);border:3px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;padding:18px clamp(16px,3vw,26px) 22px;box-shadow:0 -8px 0 rgba(0,0,0,.25);animation:up .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet.good{border-top:10px solid var(--ok)}.sheet.low{border-top:10px solid var(--coral)}
+.shh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.shh h3{margin:0;font-size:30px;line-height:1}
+.plus{margin-inline-start:auto;background:var(--sky);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:20px;animation:pop .5s .2s both}
+@keyframes pop{from{transform:scale(.4)}}
+.sheet p{margin:6px 0}
+.why{background:var(--ice);border-radius:14px;padding:10px 14px}
+.why b{color:#1d6fc0}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mini .w{display:flex;width:120px;height:30px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--off2)}
+.mini .w span{flex:1;border-inline-start:2px solid var(--ink);background:var(--off)}
+.mini .w span:first-child{border-inline-start:0}
+.mini .w span.on{background:var(--sun)}
+/* summary */
+.res{text-align:center}
+.res h1{font-size:clamp(36px,7vw,56px);margin:6px 0 4px;line-height:1.05}
+.ring{width:190px;height:190px;margin:14px auto 6px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),#1c4675 0);box-shadow:6px 6px 0 var(--ink)}
+.ring div{width:140px;height:140px;border-radius:50%;background:var(--bg2);border:4px solid var(--ink);display:grid;place-items:center;font-family:"Secular One";font-size:48px;line-height:1}
+.ring small{display:block;font-size:16px;font-family:Rubik;color:#cfe2f7}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.stars svg{width:64px;height:64px;animation:starpop .6s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes starpop{from{transform:scale(0) rotate(-120deg)}}
+.sec{margin-top:26px;text-align:start}
+.sec>h2{font-size:30px;margin:0 0 12px}
+.rv{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:4px 4px 0 var(--ink)}
+.rv .res-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);font-weight:800}
+.rv .res-ic.g{background:var(--okbg)}.rv .res-ic.r{background:var(--badbg)}
+.rv .txt{flex:1;font-size:15px}
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rc{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.rc h3{margin:0 0 4px;font-size:21px}
+.rc p{margin:0;font-size:15.5px}
+.endbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx i{position:absolute;width:10px;height:14px;border-radius:2px}
+@media(max-width:600px){.hb span{display:none}.stop{width:20px;height:20px;font-size:10px;border-width:2px}.pill{font-size:14px;padding:2px 8px}.demo{grid-template-columns:1fr;justify-items:center}.whole{height:84px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="btn white hb" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a>
+    <button class="btn sun hb" id="restart" aria-label="התחלה מחדש" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
+    <span class="sp"></span>
+    <span class="pill" title="נקודות"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffcf3a" stroke="#0d1b33" stroke-width="1.6"/></svg><span id="xp">0</span></span>
+    <span class="pill" title="רצף"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff6b57" stroke="#0d1b33" stroke-width="1.6"/></svg><span id="streak">0</span></span>
+    <button class="mute" id="mute" aria-pressed="false" aria-label="השתקת צלילים"></button>
+  </div>
+  <div class="trail" id="trail"><div class="tline"></div><div class="tfill" id="tfill"></div><div class="stops" id="stops"></div></div>
+</header>
+<main id="app"></main>
+<div id="fx"></div>
+<div id="sheetHost"></div>
+<script>
+{
+/* the 12 fractions from the worksheet, in order: [numerator, denominator] */
+const Q=[[2,3],[5,6],[7,4],[4,4],[8,5],[1,2],[5,2],[7,7],[3,8],[10,4],[6,5],[9,3]];
+const WHOLES=3;
+const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let qi=0,R=[],xp=0,streak=0,best=0,muted=false,st={};
+const fr=(a,b,c='')=>`<span class="frac ${c}"><b>${a}</b><i></i><b>${b}</b></span>`;
+
+/* sound */
+let ac=null;
+function tone(f,d,type='triangle',w=0,v=.12){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={on:()=>tone(880,.07,'square',0,.05),off:()=>tone(440,.06,'square',0,.04),good:()=>[523,659,784].forEach((f,k)=>tone(f,.18,'triangle',k*.1)),bad:()=>{tone(240,.18,'sawtooth',0,.07);tone(180,.25,'sawtooth',.12,.07)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.3,'triangle',k*.12))};
+const mb=document.getElementById('mute');
+const drawMute=()=>{mb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;mb.setAttribute('aria-pressed',muted)};
+mb.onclick=()=>{muted=!muted;drawMute()};drawMute();
+function confetti(n=60){if(RM)return;const fx=document.getElementById('fx'),cols=['#6ec8ff','#ffcf3a','#ff6b57','#ffffff','#3a9ee0'];
+ for(let k=0;k<n;k++){const p=document.createElement('i');p.style.background=cols[k%cols.length];p.style.left=(10+Math.random()*80)+'vw';p.style.top='-20px';fx.appendChild(p);
+  p.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*300}px,${innerHeight+60}px) rotate(${Math.random()*900}deg)`}],{duration:1400+Math.random()*1200,easing:'cubic-bezier(.2,.6,.4,1)',delay:Math.random()*300}).onfinish=()=>p.remove()}}
+
+/* header */
+function drawTrail(){
+ document.getElementById('stops').innerHTML=Q.map((q,k)=>{const r=R[k];const c=r?(r.ok?'g':'r'):k===qi?'cur':'';return `<span class="stop ${c}">${k+1}</span>`}).join('');
+ document.getElementById('tfill').style.width=`calc((100% - 24px) * ${R.filter(Boolean).length/Q.length})`;
+}
+function bumpXP(to){const el=document.getElementById('xp'),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const setStreak=()=>document.getElementById('streak').textContent=streak;
+
+/* explanation for a/b */
+function explain(a,b){
+ let t=`המכנה <b>${b}</b> אומר לחלק כל מלבן ל-${b} חלקים שווים. המונה <b>${a}</b> אומר כמה חלקים מדליקים.`;
+ const q=Math.floor(a/b),r=a%b;
+ if(a===b)t+=` כאן מדליקים את כל ${b} החלקים של מלבן אחד – זה <b>שלם אחד</b>.`;
+ else if(a>b&&r===0)t+=` ${a} חלקים זה ${q} מלבנים שלמים – השבר שווה ל-<b>${q}</b>.`;
+ else if(a>b)t+=` ${a} חלקים זה יותר משלם: ${q===1?'מלבן שלם אחד':q+' מלבנים שלמים'} ועוד ${r} חלקים – <b>${q} ו-${r}/${b}</b>.`;
+ else t+=` המונה קטן מהמכנה, אז השבר קטן משלם – רק חלק ממלבן אחד.`;
+ return t;
+}
+const mini=(a,b,wholes)=>{let left=a;return `<div class="mini" dir="rtl">${Array.from({length:wholes},()=>`<div class="w">${Array.from({length:b},()=>`<span class="${left-->0?'on':''}"></span>`).join('')}</div>`).join('')}</div>`};
+
+/* start */
+function home(){
+ sheetHost.innerHTML='';document.getElementById('trail').classList.remove('on');
+ qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();
+ app.innerHTML=`<section class="hero">
+  <span class="kicker">מתמטיקה · שברים א</span>
+  <h1>הדליקו את <em>השברים!</em></h1>
+  <p>לפניכם לוח מתגים של 3 מלבנים. בכל שאלה מופיע שבר – הקישו על החלקים כדי להדליק בדיוק את הכמות של השבר. 12 שברים, וכל אחד מדליק משהו אחר.</p>
+  <div class="demo">${fr(5,2,'big')}<div><div class="board" style="pointer-events:none" aria-hidden="true">${[2,2,1].map(n=>`<div class="whole">${[0,1].map(k=>`<span class="cell ${k<n?'on':''}"></span>`).join('')}</div>`).join('')}</div><p style="margin:10px 0 0;color:#d6e8fb">לדוגמה: <b>5/2</b> – כל מלבן מחולק ל-2 חלקים, ומדליקים 5 חלקים: שני מלבנים שלמים וחצי.</p></div></div>
+  <div class="how"><span>המכנה = לכמה חלקים מחלקים כל מלבן</span><span>המונה = כמה חלקים מדליקים</span><span>הקשה נוספת מכבה</span></div>
+  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">מדליקים את האורות!</button></section>`;
+ document.getElementById('go').onclick=()=>{sfx.win();document.getElementById('trail').classList.add('on');show()};
+ scrollTo(0,0);
+}
+
+/* question */
+function show(){
+ sheetHost.innerHTML='';const [a,b]=Q[qi];st={lit:new Set(),locked:false};drawTrail();
+ app.innerHTML=`<article class="card enter">
+  <div class="qhead"><span class="tag st">שבר ${qi+1} מתוך ${Q.length}</span><span class="tag">ציירו את השבר</span></div>
+  <div class="qtop">${fr(a,b,'big')}<h2>הדליקו ${a} חלקים מתוך ${b}<small>כל מלבן מחולק ל-${b} חלקים. הקישו על חלק כדי להדליק אותו.</small></h2></div>
+  <div class="board" id="board">${Array.from({length:WHOLES},(_,w)=>`<div class="whole" role="group" aria-label="מלבן ${w+1}">${Array.from({length:b},(_,k)=>`<button class="cell" data-i="${w*b+k}" aria-pressed="false" aria-label="מלבן ${w+1}, חלק ${k+1}"></button>`).join('')}</div>`).join('')}</div>
+  <div class="live"><div class="count">דלוקים עכשיו: <span id="cnt">${fr(0,b,'mid')}</span></div>
+   <div class="act"><button class="btn white" id="clear">לכבות הכול</button><button class="btn sun" id="chk" disabled>בדיקה</button></div></div>
+ </article>`;
+ const upd=()=>{document.getElementById('cnt').innerHTML=fr(st.lit.size,b,'mid');document.getElementById('chk').disabled=st.lit.size===0};
+ app.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{if(st.locked)return;const i=+c.dataset.i;
+  if(st.lit.has(i)){st.lit.delete(i);c.classList.remove('on');c.setAttribute('aria-pressed','false');sfx.off()}
+  else{st.lit.add(i);c.classList.add('on');c.setAttribute('aria-pressed','true');sfx.on()}
+  upd()});
+ document.getElementById('clear').onclick=()=>{if(st.locked)return;st.lit.clear();app.querySelectorAll('.cell').forEach(c=>{c.classList.remove('on');c.setAttribute('aria-pressed','false')});sfx.off();upd()};
+ document.getElementById('chk').onclick=check;
+ scrollTo(0,0);
+}
+function check(){
+ const [a,b]=Q[qi],n=st.lit.size,ok=n===a;st.locked=true;
+ document.getElementById('board').classList.add('locked');
+ app.querySelectorAll('.cell').forEach(c=>c.disabled=true);
+ document.querySelector('.act').innerHTML='';
+ R[qi]={ok,n};
+ if(ok){streak++;best=Math.max(best,streak);xp+=10+(streak>=3?2:0);sfx.win();confetti(streak>=3?100:60)}else{streak=0;sfx.bad()}
+ bumpXP(xp);setStreak();drawTrail();
+ const last=qi===Q.length-1,PR=['האור דולק בדיוק!','מבריק!','בול!','איזה חשמלאי!','מושלם!'];
+ const head=ok?PR[Math.random()*PR.length|0]+(streak>=3?` רצף של ${streak}!`:''):'כמעט! בואו נבדוק';
+ const wrongLine=ok?'':`<p>הדלקתם <b>${n}</b> חלקים, והשבר מבקש <b>${a}</b> חלקים${n<a?` – חסרים עוד ${a-n}`:` – יש ${n-a} יותר מדי`}. ככה נראה ${a}/${b}:</p>${mini(a,b,WHOLES)}`;
+ sheetHost.innerHTML=`<div class="sheet ${ok?'good':'low'}" role="dialog" aria-label="משוב"><div class="shh"><h3>${head}</h3><span class="plus">+${ok?10+(streak>=3?2:0):0}</span></div>
+  ${wrongLine}<div class="why">${explain(a,b)}</div>
+  <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn wide" id="nx">${last?'לסיכום':'לשבר הבא'}</button></div></div>`;
+ const nx=document.getElementById('nx');nx.focus({preventScroll:true});nx.onclick=()=>{if(last)summary();else{qi++;show()}};
+}
+
+/* summary */
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#ffcf3a':'#1c4675'}" stroke="#0d1b33" stroke-width="1.4"/></svg>`;
+function summary(){
+ sheetHost.innerHTML='';qi=Q.length;drawTrail();
+ const right=R.filter(r=>r.ok).length,total=Math.round(right/Q.length*100),stars=total>=90?3:total>=70?2:total>=50?1:0;
+ const msg=total>=90?'כל האורות דולקים – אתם אלופי השברים!':total>=70?'עבודה מצוינת! עוד מבט על הטעויות וזה בכיס.':total>=50?'התחלה טובה! קראו את התיקונים ונסו שוב.':'שווה לחזור על החזרה למטה ולנסות שוב – אתם תצליחו!';
+ app.innerHTML=`<section class="res enter"><span class="kicker">סוף הסיבוב</span><h1>${total>=70?'האורות דולקים!':'סיימתם!'}</h1>
+  <div class="ring" style="--p:0" id="ring"><div><span><span id="cnt">0</span><small>מתוך 100</small></span></div></div>
+  <div class="stars">${[0,1,2].map(k=>STAR(k<stars).replace('<svg',`<svg style="animation-delay:${.6+k*.35}s"`)).join('')}</div>
+  <p style="font-size:19px;margin:4px 0 10px">${msg}</p>
+  <p><span class="pill">${right} מתוך 12 נכונים</span> <span class="pill">נקודות: ${xp}</span> <span class="pill">רצף ארוך: ${best}</span></p></section>
+ <section class="sec"><h2>תיקון טעויות</h2>${Q.map(([a,b],k)=>{const r=R[k];return `<div class="rv"><span class="res-ic ${r.ok?'g':'r'}">${r.ok?'✓':'✗'}</span>${fr(a,b,'sm')}<div class="txt">${r.ok?`הדלקתם ${a} חלקים – נכון!`:`הדלקתם ${r.n} חלקים במקום ${a}.`}${r.ok?'':mini(a,b,WHOLES)}</div></div>`}).join('')}</section>
+ <section class="sec"><h2>חזרה סופית על השברים</h2><div class="recap">
+  <div class="rc"><h3>מכנה – למטה</h3><p>אומר לכמה חלקים <b>שווים</b> מחלקים את השלם. ב-3/8 מחלקים כל מלבן ל-8.</p></div>
+  <div class="rc"><h3>מונה – למעלה</h3><p>אומר כמה חלקים לוקחים (מדליקים). ב-3/8 מדליקים 3 חלקים.</p></div>
+  <div class="rc"><h3>שבר שווה לשלם</h3><p>כשהמונה שווה למכנה: 4/4, 7/7 – מדליקים מלבן שלם אחד.</p></div>
+  <div class="rc"><h3>שבר גדול משלם</h3><p>כשהמונה גדול מהמכנה: 7/4 = שלם אחד ועוד 3/4. ממשיכים להדליק במלבן הבא.</p></div>
+  <div class="rc"><h3>שבר שהוא מספר שלם</h3><p>9/3 = 3 ו-10/4 = 2 ועוד 2/4. מחלקים את המונה במכנה כדי לדעת כמה שלמים יש.</p></div>
+  <div class="rc"><h3>שבר קטן משלם</h3><p>כשהמונה קטן מהמכנה: 2/3, 1/2, 3/8 – רק חלק ממלבן אחד דולק.</p></div></div></section>
+ <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב</button><a class="btn white" href="./">לדף הבית</a></div>`;
+ document.getElementById('again').onclick=()=>{qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();show()};
+ const ring=document.getElementById('ring'),cnt=document.getElementById('cnt');
+ if(RM){ring.style.setProperty('--p',total);cnt.textContent=total}else{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);ring.style.setProperty('--p',total*e);cnt.textContent=Math.round(total*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(stars>=2)setTimeout(()=>{confetti(140);sfx.win()},900);
+ scrollTo(0,0);
+}
+document.getElementById('restart').onclick=home;
+home();
+}
+</script>
+</body>
+</html>

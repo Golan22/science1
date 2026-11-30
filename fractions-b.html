@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שברים ב – מה השבר?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful arcade for 9-year-olds, same cartoon language as the science final test
+   IDEA: read a lit switchboard and type the fraction it shows
+   PICTURE: lamp panels with lit parts above fraction boxes and a chunky number pad
+   COLOUR and TYPE: math = blues (deep navy ground, sky accents), sun-yellow light, coral for mistakes; Secular One + Rubik
+   LAYOUT: sticky header (home, restart, points, streak, 12-station trail), one game card, feedback sheet, summary */
+:root{color-scheme:light;--bg:#0c2747;--bg2:#081c35;--ink:#0d1b33;--sky:#6ec8ff;--blue:#3a9ee0;--ice:#e6f4ff;--sun:#ffcf3a;--coral:#ff6b57;--ok:#1fb85a;--okbg:#dcfce7;--badbg:#ffe1dc;--mute:#5a6b82;--off:#173a63;--off2:#10294a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(rgba(110,200,255,.11) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--sky);color:var(--ink);font-weight:800;font-size:19px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sun{background:var(--sun)}.btn.white{background:#fff}.btn.wide{width:100%}
+.btn svg{width:20px;height:20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:3px solid var(--ink);padding:8px max(3vw,12px) 10px}
+.hrow{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.hb{min-height:44px;padding:0 14px;font-size:16px;border-radius:14px;box-shadow:3px 3px 0 #000}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:3px 11px;font-weight:800;font-size:16px;white-space:nowrap}
+.pill svg{width:20px;height:20px}
+.sp{flex:1}
+.mute{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center}
+.mute svg{width:22px;height:22px}
+.trail{max-width:860px;margin:8px auto 0;position:relative;display:none}
+.trail.on{display:block}
+.tline{position:absolute;inset-inline:12px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 8px,transparent 8px 14px)}
+.tfill{position:absolute;inset-inline-start:12px;top:50%;height:4px;margin-top:-2px;background:var(--sky);border-radius:4px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.stops{position:relative;display:flex;justify-content:space-between}
+.stop{width:26px;height:26px;border-radius:50%;background:var(--bg2);border:3px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:12px;font-weight:800;color:rgba(255,255,255,.75);transition:.3s}
+.stop.cur{background:var(--sun);border-color:var(--ink);color:var(--ink);transform:scale(1.25);animation:pulse 1.4s infinite}
+.stop.g{background:var(--ok);border-color:var(--ink);color:#fff}.stop.r{background:var(--coral);border-color:var(--ink);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,207,58,.3)}}
+main{max-width:860px;margin:0 auto;padding:22px max(3vw,12px) 140px}
+/* start */
+.kicker{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:15px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(38px,8vw,64px);line-height:1;margin:14px 0 8px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--sun);text-shadow:0 0 22px rgba(255,207,58,.55)}
+.hero p{margin:0 0 6px;color:#d6e8fb;max-width:60ch}
+.demo{margin:20px 0;border:3px solid var(--ink);border-radius:28px;background:linear-gradient(#123663,#0b2342);box-shadow:6px 6px 0 var(--ink);padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.how{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.how span{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-size:15px}
+/* fraction display */
+.frac{display:inline-flex;flex-direction:column;align-items:center;font-family:"Secular One",Rubik,sans-serif;line-height:1;direction:ltr}
+.frac b{font-weight:400}.frac i{display:block;height:6px;width:100%;min-width:1.2em;background:currentColor;border-radius:3px;margin:6px 0}
+.frac.big{font-size:clamp(54px,11vw,84px);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:22px;padding:10px 22px;box-shadow:4px 4px 0 var(--ink)}
+.frac.mid{font-size:30px}.frac.sm{font-size:19px}.frac.sm i{height:3px;margin:3px 0}
+/* card */
+.card{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:clamp(16px,3vw,26px)}
+.enter{animation:enter .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes enter{from{opacity:0;transform:translateY(40px) rotate(-3deg) scale(.94)}}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;background:var(--ice)}
+.tag.st{background:var(--ink);color:#fff}
+.qtop{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+.qtop h2{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.15;flex:1;min-width:200px}
+.qtop h2 small{display:block;font-family:Rubik;font-size:16px;color:var(--mute);margin-top:6px}
+/* lamp panels */
+.board{background:linear-gradient(#0f2d52,#0a2140);border:3px solid var(--ink);border-radius:22px;padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.whole{position:relative;display:flex;height:96px;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--off2);box-shadow:0 4px 0 #05101f}
+.whole .lbl{position:absolute;top:-1px;inset-inline-start:6px;font-size:11px;color:rgba(255,255,255,.45);pointer-events:none}
+.cell{flex:1;border:0;border-inline-start:3px solid var(--ink);background:radial-gradient(circle at 50% 40%,#21497a,var(--off) 70%);padding:0;position:relative;transition:background .15s}
+.cell:first-child{border-inline-start:0}
+.cell::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.cell.on{background:radial-gradient(circle at 50% 40%,#fffbe0,#ffe27a 45%,var(--sun) 80%);box-shadow:inset 0 0 18px rgba(255,255,255,.7),0 0 22px rgba(255,214,74,.9);z-index:1;animation:flick .35s}
+.cell.on::after{border-color:rgba(255,255,255,.9);background:#fff;box-shadow:0 0 12px #fff}
+@keyframes flick{0%{filter:brightness(2.2)}30%{filter:brightness(.6)}60%{filter:brightness(1.6)}100%{filter:none}}
+.cell:hover:not(:disabled){filter:brightness(1.25)}
+.cell:disabled{cursor:default}
+.board.locked .cell.on.bad{background:radial-gradient(circle,#ffd0c8,var(--coral))}
+.live{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.count{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--mute)}
+.count .frac{color:var(--ink)}
+.act{display:flex;gap:10px;flex-wrap:wrap}
+/* feedback sheet */
+.sheet{position:fixed;z-index:30;inset-inline:0;bottom:0;margin:0 auto;max-width:820px;max-height:74vh;overflow:auto;background:#fff;color:var(--ink);border:3px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;padding:18px clamp(16px,3vw,26px) 22px;box-shadow:0 -8px 0 rgba(0,0,0,.25);animation:up .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet.good{border-top:10px solid var(--ok)}.sheet.low{border-top:10px solid var(--coral)}
+.shh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.shh h3{margin:0;font-size:30px;line-height:1}
+.plus{margin-inline-start:auto;background:var(--sky);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:20px;animation:pop .5s .2s both}
+@keyframes pop{from{transform:scale(.4)}}
+.sheet p{margin:6px 0}
+.why{background:var(--ice);border-radius:14px;padding:10px 14px}
+.why b{color:#1d6fc0}
+.mini{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.mini .w{display:flex;width:120px;height:30px;border:3px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--off2)}
+.mini .w span{flex:1;border-inline-start:2px solid var(--ink);background:var(--off)}
+.mini .w span:first-child{border-inline-start:0}
+.mini .w span.on{background:var(--sun)}
+/* summary */
+.res{text-align:center}
+.res h1{font-size:clamp(36px,7vw,56px);margin:6px 0 4px;line-height:1.05}
+.ring{width:190px;height:190px;margin:14px auto 6px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;background:conic-gradient(var(--sun) calc(var(--p)*1%),#1c4675 0);box-shadow:6px 6px 0 var(--ink)}
+.ring div{width:140px;height:140px;border-radius:50%;background:var(--bg2);border:4px solid var(--ink);display:grid;place-items:center;font-family:"Secular One";font-size:48px;line-height:1}
+.ring small{display:block;font-size:16px;font-family:Rubik;color:#cfe2f7}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.stars svg{width:64px;height:64px;animation:starpop .6s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes starpop{from{transform:scale(0) rotate(-120deg)}}
+.sec{margin-top:26px;text-align:start}
+.sec>h2{font-size:30px;margin:0 0 12px}
+.rv{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:4px 4px 0 var(--ink)}
+.rv .res-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);font-weight:800}
+.rv .res-ic.g{background:var(--okbg)}.rv .res-ic.r{background:var(--badbg)}
+.rv .txt{flex:1;font-size:15px}
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rc{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.rc h3{margin:0 0 4px;font-size:21px}
+.rc p{margin:0;font-size:15.5px}
+.endbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx i{position:absolute;width:10px;height:14px;border-radius:2px}
+@media(max-width:600px){.hb span{display:none}.stop{width:20px;height:20px;font-size:10px;border-width:2px}.pill{font-size:14px;padding:2px 8px}.demo{grid-template-columns:1fr;justify-items:center}.whole{height:84px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* typing game */
+.board.static{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.board.static .whole{height:78px}
+.board.static .cell{cursor:default}
+.ans{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;margin-top:16px}
+.grp{border:3px solid var(--ink);border-radius:20px;padding:10px 12px 14px;background:var(--ice);text-align:center}
+.grp h3{margin:0 0 8px;font-size:20px}
+.fbox{display:inline-flex;align-items:center;gap:12px;direction:ltr}
+.stack{display:inline-flex;flex-direction:column;align-items:center;gap:6px}
+.stack i{display:block;width:100%;height:6px;background:var(--ink);border-radius:3px}
+.box{width:64px;height:58px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-family:"Secular One",Rubik,sans-serif;font-size:32px;line-height:1;color:var(--ink);display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink);padding:0}
+.box.whole-n{height:72px;width:70px;font-size:40px}
+.box:empty::after{content:"";width:18px;height:4px;border-radius:2px;background:#b8c9dd}
+.box.act{background:#fff6cc;outline:4px solid var(--sun);outline-offset:2px}
+.box.act:empty::after{background:var(--ink);animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.box.ok{background:var(--okbg);border-color:var(--ok)}.box.bad{background:var(--badbg);border-color:var(--coral)}
+.pad{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:18px auto 0}
+.key{height:58px;border:3px solid var(--ink);border-radius:16px;background:#fff;font-family:"Secular One",Rubik,sans-serif;font-size:28px;box-shadow:3px 3px 0 var(--ink);color:var(--ink);transition:transform .06s,box-shadow .06s}
+.key:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.key.del{background:var(--badbg);font-size:22px}.key.nx{background:var(--sky);font-size:18px;font-family:Rubik;font-weight:800}
+.key.chk{grid-column:span 2;background:var(--sun);font-size:20px;font-family:Rubik;font-weight:800}
+.key:disabled{opacity:.45}
+.cmp{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:8px 0;align-items:center}
+.cmp .lab{font-size:14px;color:var(--mute);display:block;text-align:center;margin-bottom:4px}
+.mixed{display:inline-flex;align-items:center;gap:8px;direction:ltr;font-family:"Secular One",Rubik,sans-serif}
+.mixed>b{font-weight:400}
+@media(max-width:600px){.ans{grid-template-columns:1fr}.box{width:58px;height:52px;font-size:28px}.key{height:54px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="btn white hb" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a>
+    <button class="btn sun hb" id="restart" aria-label="התחלה מחדש" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
+    <span class="sp"></span>
+    <span class="pill" title="נקודות"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffcf3a" stroke="#0d1b33" stroke-width="1.6"/></svg><span id="xp">0</span></span>
+    <span class="pill" title="רצף"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff6b57" stroke="#0d1b33" stroke-width="1.6"/></svg><span id="streak">0</span></span>
+    <button class="mute" id="mute" aria-pressed="false" aria-label="השתקת צלילים"></button>
+  </div>
+  <div class="trail" id="trail"><div class="tline"></div><div class="tfill" id="tfill"></div><div class="stops" id="stops"></div></div>
+</header>
+<main id="app"></main>
+<div id="fx"></div>
+<div id="sheetHost"></div>
+<script>
+{
+/* the 12 drawings from the worksheet: [rectangles drawn, parts per rectangle, lit parts] */
+const Q=[[2,4,7],[2,3,4],[3,5,12],[3,2,5],[2,6,11],[3,4,11],[2,8,11],[3,3,8],[2,5,9],[3,6,13],[4,2,7],[4,4,13]];
+const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let qi=0,R=[],xp=0,streak=0,best=0,muted=false,st={};
+const fr=(a,b,c='')=>`<span class="frac ${c}"><b>${a}</b><i></i><b>${b}</b></span>`;
+const mixed=(w,a,b,c='sm')=>`<span class="mixed"><b style="font-size:${c==='mid'?40:26}px">${w}</b>${fr(a,b,c)}</span>`;
+const answer=([,d,n])=>({fn:n,fd:d,mw:Math.floor(n/d),mn:n%d,md:d});
+
+/* sound */
+let ac=null;
+function tone(f,d,type='triangle',w=0,v=.12){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={key:()=>tone(620,.05,'sine',0,.08),good:()=>[523,659,784].forEach((f,k)=>tone(f,.18,'triangle',k*.1)),bad:()=>{tone(240,.18,'sawtooth',0,.07);tone(180,.25,'sawtooth',.12,.07)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.3,'triangle',k*.12))};
+const mb=document.getElementById('mute');
+const drawMute=()=>{mb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;mb.setAttribute('aria-pressed',muted)};
+mb.onclick=()=>{muted=!muted;drawMute()};drawMute();
+function confetti(n=60){if(RM)return;const fx=document.getElementById('fx'),cols=['#6ec8ff','#ffcf3a','#ff6b57','#ffffff','#3a9ee0'];
+ for(let k=0;k<n;k++){const p=document.createElement('i');p.style.background=cols[k%cols.length];p.style.left=(10+Math.random()*80)+'vw';p.style.top='-20px';fx.appendChild(p);
+  p.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*300}px,${innerHeight+60}px) rotate(${Math.random()*900}deg)`}],{duration:1400+Math.random()*1200,easing:'cubic-bezier(.2,.6,.4,1)',delay:Math.random()*300}).onfinish=()=>p.remove()}}
+function drawTrail(){
+ document.getElementById('stops').innerHTML=Q.map((q,k)=>{const r=R[k];const c=r?(r.pts===10?'g':'r'):k===qi?'cur':'';return `<span class="stop ${c}">${k+1}</span>`}).join('');
+ document.getElementById('tfill').style.width=`calc((100% - 24px) * ${R.filter(Boolean).length/Q.length})`;
+}
+function bumpXP(to){const el=document.getElementById('xp'),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const setStreak=()=>document.getElementById('streak').textContent=streak;
+const board=([w,d,n])=>{let left=n;return `<div class="board static" aria-label="${w} מלבנים, בכל אחד ${d} חלקים, ${n} חלקים דולקים">${Array.from({length:w},()=>`<div class="whole">${Array.from({length:d},()=>`<span class="cell ${left-->0?'on':''}"></span>`).join('')}</div>`).join('')}</div>`};
+function explain(q){const [w,d,n]=q,a=answer(q);
+ return `בכל מלבן יש <b>${d}</b> חלקים – זה המכנה. סופרים את כל החלקים הדולקים: <b>${n}</b> – זה המונה. לכן השבר הוא <b>${n}/${d}</b>.<br>יש <b>${a.mw}</b> ${a.mw===1?'מלבן מלא':'מלבנים מלאים'} ועוד <b>${a.mn}</b> ${a.mn===1?'חלק':'חלקים'} מתוך ${d} – המספר המעורב הוא <b>${a.mw} ו-${a.mn}/${d}</b>.`}
+
+/* start */
+function home(){
+ sheetHost.innerHTML='';document.getElementById('trail').classList.remove('on');
+ qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();
+ const ex=[2,4,7];
+ app.innerHTML=`<section class="hero">
+  <span class="kicker">מתמטיקה · שברים ב</span>
+  <h1>מה <em>השבר</em> הדולק?</h1>
+  <p>בכל שאלה יש לוח עם אורות דולקים. כתבו בעזרת המקשים את השבר שהלוח מראה, ואת אותו מספר גם כמספר מעורב. 12 לוחות.</p>
+  <div class="demo">${board(ex)}<div><div class="cmp"><div><span class="lab">שבר</span>${fr(7,4,'mid')}</div><div><span class="lab">מספר מעורב</span>${mixed(1,3,4,'mid')}</div></div><p style="margin:6px 0 0;color:#d6e8fb">לדוגמה: בכל מלבן 4 חלקים, ודולקים 7 – השבר הוא 7/4. מלבן אחד מלא ועוד 3 חלקים – 1 ו-3/4.</p></div></div>
+  <div class="how"><span>המכנה = כמה חלקים בכל מלבן</span><span>המונה = כמה חלקים דולקים בסך הכול</span><span>מקלדת המחשב עובדת גם היא</span></div>
+  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">יאללה, כותבים!</button></section>`;
+ document.getElementById('go').onclick=()=>{sfx.win();document.getElementById('trail').classList.add('on');show()};
+ scrollTo(0,0);
+}
+
+/* question */
+const KEYS=['fn','fd','mw','mn','md'];
+function show(){
+ sheetHost.innerHTML='';const q=Q[qi];st={v:{fn:'',fd:'',mw:'',mn:'',md:''},act:'fn',locked:false};drawTrail();
+ app.innerHTML=`<article class="card enter">
+  <div class="qhead"><span class="tag st">לוח ${qi+1} מתוך ${Q.length}</span><span class="tag">כתבו שבר ומספר מעורב</span></div>
+  <div class="qtop"><h2>איזה שבר הלוח מראה?<small>ספרו כמה חלקים בכל מלבן, וכמה חלקים דולקים בסך הכול.</small></h2></div>
+  ${board(q)}
+  <div class="ans">
+   <div class="grp"><h3>שבר</h3><div class="fbox"><span class="stack"><button class="box" data-k="fn" aria-label="מונה"></button><i></i><button class="box" data-k="fd" aria-label="מכנה"></button></span></div></div>
+   <div class="grp"><h3>מספר מעורב</h3><div class="fbox"><button class="box whole-n" data-k="mw" aria-label="שלמים"></button><span class="stack"><button class="box" data-k="mn" aria-label="מונה של המספר המעורב"></button><i></i><button class="box" data-k="md" aria-label="מכנה של המספר המעורב"></button></span></div></div>
+  </div>
+  <div class="pad" id="pad">${[7,8,9,'del',4,5,6,'nx',1,2,3,0,'chk'].map(k=>k==='del'?`<button class="key del" data-p="del" aria-label="מחיקה">⌫</button>`:k==='nx'?`<button class="key nx" data-p="nx">הבא ←</button>`:k==='chk'?`<button class="key chk" data-p="chk" id="chk" disabled>בדיקה</button>`:`<button class="key" data-p="${k}">${k}</button>`).join('')}</div>
+ </article>`;
+ app.querySelectorAll('.box').forEach(b=>b.onclick=()=>{if(!st.locked){st.act=b.dataset.k;paint()}});
+ app.querySelectorAll('.key').forEach(b=>b.onclick=()=>press(b.dataset.p));
+ paint();scrollTo(0,0);
+}
+function paint(){
+ app.querySelectorAll('.box').forEach(b=>{const k=b.dataset.k;b.textContent=st.v[k];b.classList.toggle('act',!st.locked&&k===st.act)});
+ const c=document.getElementById('chk');if(c)c.disabled=st.locked||KEYS.some(k=>st.v[k]==='');
+}
+function press(p){
+ if(st.locked)return;
+ if(p==='chk'){if(!KEYS.some(k=>st.v[k]===''))check();return}
+ if(p==='nx'){st.act=KEYS[(KEYS.indexOf(st.act)+1)%KEYS.length];sfx.key();paint();return}
+ if(p==='del'){if(st.v[st.act]==='')st.act=KEYS[Math.max(0,KEYS.indexOf(st.act)-1)];else st.v[st.act]=st.v[st.act].slice(0,-1);sfx.key();paint();return}
+ if(st.v[st.act].length>=2)return;
+ st.v[st.act]=(st.v[st.act]+p).replace(/^0(\d)/,'$1');sfx.key();paint();
+}
+addEventListener('keydown',e=>{
+ if(!app.querySelector('#pad')||st.locked){if(e.key==='Enter'&&document.getElementById('nx')){e.preventDefault();document.getElementById('nx').click()}return}
+ if(/^[0-9]$/.test(e.key)){press(e.key);e.preventDefault()}
+ else if(e.key==='Backspace'){press('del');e.preventDefault()}
+ else if(e.key==='Tab'||e.key==='ArrowLeft'||e.key==='ArrowDown'){press('nx');e.preventDefault()}
+ else if(e.key==='Enter'){e.preventDefault();if(!KEYS.some(k=>st.v[k]===''))check();else press('nx')}
+});
+function check(){
+ const q=Q[qi],a=answer(q),v=Object.fromEntries(KEYS.map(k=>[k,+st.v[k]]));
+ const fOk=v.fn===a.fn&&v.fd===a.fd, mOk=v.mw===a.mw&&v.mn===a.mn&&v.md===a.md;
+ st.locked=true;
+ KEYS.forEach(k=>app.querySelector(`.box[data-k="${k}"]`).classList.add(v[k]===a[k]?'ok':'bad'));
+ app.querySelectorAll('.key').forEach(b=>b.disabled=true);paint();
+ const pts=(fOk?5:0)+(mOk?5:0),ok=pts===10;R[qi]={pts,fOk,mOk,v};
+ if(ok){streak++;best=Math.max(best,streak);sfx.win();confetti(streak>=3?100:60)}else{streak=0;pts?sfx.good():sfx.bad()}
+ xp+=pts+(ok&&streak>=3?2:0);bumpXP(xp);setStreak();drawTrail();
+ const last=qi===Q.length-1,PR=['בדיוק ככה!','מבריק!','בול!','אלופי השברים!','מושלם!'];
+ const head=ok?PR[Math.random()*PR.length|0]+(streak>=3?` רצף של ${streak}!`:''):pts?'חצי נכון – כמעט!':'לא נורא, בואו נבדוק';
+ sheetHost.innerHTML=`<div class="sheet ${ok?'good':'low'}" role="dialog" aria-label="משוב"><div class="shh"><h3>${head}</h3><span class="plus">+${pts}</span></div>
+  ${ok?'':`<div class="cmp"><div><span class="lab">השבר הנכון ${fOk?'✓':''}</span>${fr(a.fn,a.fd,'mid')}</div><div><span class="lab">המספר המעורב הנכון ${mOk?'✓':''}</span>${mixed(a.mw,a.mn,a.md,'mid')}</div></div>`}
+  <div class="why">${explain(q)}</div>
+  <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn wide" id="nx">${last?'לסיכום':'ללוח הבא'}</button></div></div>`;
+ const nx=document.getElementById('nx');nx.focus({preventScroll:true});nx.onclick=()=>{if(last)summary();else{qi++;show()}};
+}
+
+/* summary */
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#ffcf3a':'#1c4675'}" stroke="#0d1b33" stroke-width="1.4"/></svg>`;
+function summary(){
+ sheetHost.innerHTML='';qi=Q.length;drawTrail();
+ const pts=R.reduce((s,r)=>s+r.pts,0),total=Math.round(pts/(Q.length*10)*100),stars=total>=90?3:total>=70?2:total>=50?1:0;
+ const msg=total>=90?'כל הלוחות פוענחו – אתם אלופי השברים!':total>=70?'עבודה מצוינת! עוד מבט על הטעויות וזה בכיס.':total>=50?'התחלה טובה! קראו את התיקונים ונסו שוב.':'שווה לחזור על החזרה למטה ולנסות שוב – אתם תצליחו!';
+ app.innerHTML=`<section class="res enter"><span class="kicker">סוף הסיבוב</span><h1>${total>=70?'פוענח!':'סיימתם!'}</h1>
+  <div class="ring" style="--p:0" id="ring"><div><span><span id="cnt">0</span><small>מתוך 100</small></span></div></div>
+  <div class="stars">${[0,1,2].map(k=>STAR(k<stars).replace('<svg',`<svg style="animation-delay:${.6+k*.35}s"`)).join('')}</div>
+  <p style="font-size:19px;margin:4px 0 10px">${msg}</p>
+  <p><span class="pill">${R.filter(r=>r.pts===10).length} מתוך 12 מושלמים</span> <span class="pill">נקודות: ${xp}</span> <span class="pill">רצף ארוך: ${best}</span></p></section>
+ <section class="sec"><h2>תיקון טעויות</h2>${Q.map((q,k)=>{const r=R[k],a=answer(q);return `<div class="rv"><span class="res-ic ${r.pts===10?'g':'r'}">${r.pts===10?'✓':'✗'}</span>${fr(a.fn,a.fd,'sm')}<span style="color:var(--mute)">=</span>${mixed(a.mw,a.mn,a.md)}<div class="txt">${r.pts===10?'שבר ומספר מעורב – שניהם נכונים!':`${r.fOk?'השבר נכון ✓':`בשבר כתבתם ${r.v.fn}/${r.v.fd}`} · ${r.mOk?'המספר המעורב נכון ✓':`במספר המעורב כתבתם ${r.v.mw} ו-${r.v.mn}/${r.v.md}`}`}</div></div>`}).join('')}</section>
+ <section class="sec"><h2>חזרה סופית על השברים</h2><div class="recap">
+  <div class="rc"><h3>המכנה</h3><p>כמה חלקים <b>שווים</b> יש בכל מלבן. סופרים את החלקים במלבן אחד בלבד.</p></div>
+  <div class="rc"><h3>המונה</h3><p>כמה חלקים דולקים <b>בכל המלבנים יחד</b>. כשיש כמה מלבנים, ממשיכים לספור מהמלבן הקודם.</p></div>
+  <div class="rc"><h3>שבר גדול משלם</h3><p>אם המונה גדול מהמכנה, השבר גדול משלם: 7/4, 12/5, 13/6.</p></div>
+  <div class="rc"><h3>מספר מעורב</h3><p>מספר שלם ועוד שבר: כמה מלבנים מלאים, ועוד החלקים שדולקים במלבן האחרון. 7/4 = 1 ו-3/4.</p></div>
+  <div class="rc"><h3>איך עוברים משבר למעורב</h3><p>מחלקים את המונה במכנה: 13 : 4 = 3 ושארית 1, לכן 13/4 = 3 ו-1/4. המכנה לא משתנה.</p></div>
+  <div class="rc"><h3>בדיקה מהירה</h3><p>שלמים × מכנה + המונה הקטן = המונה הגדול: 3 × 4 + 1 = 13 ✓</p></div></div></section>
+ <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב</button><a class="btn white" href="./">לדף הבית</a></div>`;
+ document.getElementById('again').onclick=()=>{qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();show()};
+ const ring=document.getElementById('ring'),cnt=document.getElementById('cnt');
+ if(RM){ring.style.setProperty('--p',total);cnt.textContent=total}else{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);ring.style.setProperty('--p',total*e);cnt.textContent=Math.round(total*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(stars>=2)setTimeout(()=>{confetti(140);sfx.win()},900);
+ scrollTo(0,0);
+}
+document.getElementById('restart').onclick=home;
+home();
+}
+</script>
+</body>
+</html>
