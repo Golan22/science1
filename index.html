@@ -53,6 +53,29 @@ a.folder:hover .p4,a.folder:focus-visible .p4{transition-delay:.12s}
 a.folder.opening .ffront{transform:perspective(900px) rotateX(-70deg);transition-duration:.45s}
 a.folder.opening .paper{transform:translateY(-70px) scale(1.05);transition-duration:.45s}
 .hint{margin-top:16px;color:#cfe6da;font-size:15px}
+.pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ttbtn{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font:700 15px/1.55 Rubik,Arial,sans-serif;cursor:pointer;box-shadow:3px 3px 0 #000;transform:rotate(1.5deg);transition:transform .15s,box-shadow .15s}
+.ttbtn:hover{transform:rotate(0) translateY(-2px);box-shadow:4px 5px 0 #000}
+.ttbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+dialog#tt{width:min(60vw,1000px);height:60vh;padding:0;border:0;background:transparent;overflow:visible;color:var(--ink)}
+dialog#tt::backdrop{background:rgba(5,20,14,.72)}
+dialog#tt[open]{animation:ttpop .4s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ttpop{from{transform:translateY(30px) scale(.92) rotate(-1.5deg);opacity:0}}
+.ttfold{position:relative;height:100%;margin-top:34px;background:#fff;border:4px solid var(--ink);border-radius:0 22px 22px 22px;box-shadow:8px 8px 0 var(--ink);display:flex;flex-direction:column}
+.tttab{position:absolute;top:-38px;right:-4px;background:#fff;border:4px solid var(--ink);border-bottom:0;border-radius:16px 16px 0 0;padding:4px 20px 2px;font-family:"Secular One",Rubik,sans-serif;font-size:20px;line-height:1.4}
+.ttclose{position:absolute;top:-20px;left:-16px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:3px 3px 0 var(--ink);z-index:2}
+.ttwrap{flex:1;overflow:auto;padding:18px}
+.ttable{width:100%;height:100%;border-collapse:separate;border-spacing:6px;table-layout:fixed}
+.ttable th{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(14px,1.6vw,20px);background:#111;color:#fff;border-radius:12px 12px 4px 4px;padding:6px 4px}
+.ttable th.n{background:transparent;color:var(--ink);width:2.2em}
+.ttable td{border:2px solid #111;color:#111;border-radius:10px;padding:4px;text-align:center;font-weight:500;font-size:clamp(12px,1.4vw,17px);line-height:1.25}
+.ttable td.n{border:0;font-family:"Secular One",Rubik,sans-serif;color:#7a8a82}
+.ttable td.e{border-style:dashed;border-color:#c6cfca}
+.ttable .today{background:#f1f1f1}
+.ttable th.today{background:#000;outline:3px solid var(--sun);outline-offset:2px}
+.ttable th small{display:block;font-family:Rubik,sans-serif;font-size:11px;color:var(--sun)}
+@media(max-width:700px){dialog#tt{width:96vw;height:74vh}.ttwrap{padding:8px 6px}.ttable{border-spacing:2px}.ttable .n{display:none}.ttable th{font-size:13px;padding:4px 1px}.ttable td{font-size:11px;padding:2px 1px;border-width:1.5px;border-radius:7px;overflow-wrap:anywhere;letter-spacing:-.2px}.tttab{font-size:17px}}
+
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
 .logo{height:clamp(58px,8vw,86px);width:auto}
 .shelf{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))!important}
@@ -117,10 +140,18 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
 </style>
 </head>
 <body>
+
+<dialog id="tt" aria-labelledby="ttTitle">
+  <div class="ttfold">
+    <div class="tttab" id="ttTitle">מערכת שעות · ד׳2</div>
+    <button class="ttclose" id="ttClose" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="ttwrap"><table class="ttable" id="ttTable"></table></div>
+  </div>
+</dialog>
 <main>
   <!-- all folders -->
   <section id="v-home">
-    <div class="toprow"><span class="kicker">כיתה ד׳2 · נגבה</span><img class="logo" src="logo.png?v=2" width="720" height="331" alt="Golan Tofman Design"></div>
+    <div class="toprow"><div class="pills"><span class="kicker">כיתה ד׳2 · נגבה</span><button class="ttbtn" id="ttOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>מערכת שעות</button></div><img class="logo" src="logo.png?v=2" width="720" height="331" alt="Golan Tofman Design"></div>
     <h1>חזרות למבחנים <em>כיתה ד׳2 נגבה</em></h1>
     <p class="lead">כל החזרות במקום אחד. בוחרים תיקייה, פותחים, ומתחילים לשחק וללמוד.</p>
     <div class="shelf">
@@ -336,6 +367,28 @@ document.querySelectorAll('button.folder').forEach(f=>f.addEventListener('click'
 document.querySelectorAll('.back').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();history.pushState(null,'',location.pathname);route()}));
 addEventListener('hashchange',route);addEventListener('popstate',route);
 route();
+}
+
+/* timetable popup */
+{
+const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי'];
+const ROWS=[
+ ['גיאומטריה','שפה','מתמטיקה','מתמטיקה','שפה','מדעים'],
+ ['מתמטיקה','שפה','מתמטיקה','מתמטיקה','שפה','מולדת'],
+ ['תנ״ך','אנגלית','אנגלית','בית ספר מנגן','מפתח soul','כישורי חיים'],
+ ['שבילי מורשת','אנגלית','אנגלית','תזמורת','מוסיקה','חנ״ג'],
+ ['שפה','שפה','מדעים','עמלנות, חקר וניסוי','חנ״ג',''],
+ ['תרבות יהודית','','','עמלנות וספריה/קר','','']];
+const dlg=document.getElementById('tt'),tbl=document.getElementById('ttTable');
+const today=new Date().getDay(); /* 0 = Sunday */
+const tcls=d=>d===today?' class="today"':'';
+tbl.innerHTML='<thead><tr><th class="n" aria-label="שיעור"></th>'+DAYS.map((d,i)=>`<th${tcls(i)}>${d}${i===today?'<small>היום</small>':''}</th>`).join('')+'</tr></thead><tbody>'+
+ ROWS.map((r,k)=>`<tr><td class="n">${k+1}</td>`+r.map((c,i)=>c?`<td${tcls(i)}>${c}</td>`:`<td class="e${i===today?' today':''}" aria-label="אין שיעור"></td>`).join('')+'</tr>').join('')+'</tbody>';
+const open=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
+document.getElementById('ttOpen').addEventListener('click',open);
+document.getElementById('ttClose').addEventListener('click',close);
+dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
 }
 </script>
 </body>
