@@ -58,10 +58,11 @@ a.folder.opening .paper{transform:translateY(-70px) scale(1.05);transition-durat
 .ttbtn:hover{transform:rotate(0) translateY(-2px);box-shadow:4px 5px 0 #000}
 .ttbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
 .extable{width:100%;border-collapse:separate;border-spacing:0 6px}
-.extable th{position:sticky;top:0;z-index:1;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(14px,1.6vw,19px);background:#111;color:#fff;padding:6px 10px;text-align:right}
+.extable{table-layout:fixed}.exhead{padding:18px 18px 0;flex:none}.exhead .extable{border-spacing:0}.exwrap{padding-top:4px}
+.extable th{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(14px,1.6vw,19px);background:#111;color:#fff;padding:6px 10px;text-align:right}
 .extable th:first-child{border-radius:0 12px 12px 0}.extable th:last-child{border-radius:12px 0 0 12px}
 .extable td{border-top:2px solid #111;border-bottom:2px solid #111;padding:8px 10px;font-size:clamp(13px,1.4vw,17px);font-weight:500;color:#111;vertical-align:middle}
-.extable td:first-child{border-right:2px solid #111;border-radius:0 10px 10px 0;white-space:nowrap}.extable td:last-child{border-left:2px solid #111;border-radius:10px 0 0 10px}
+.extable td:first-child{border-right:2px solid #111;border-radius:0 10px 10px 0}.extable td:last-child{border-left:2px solid #111;border-radius:10px 0 0 10px}
 .extable .d b{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:1.15em}
 .extable .d small{display:block}
 .subj{display:inline-block;border:2px solid #111;border-radius:99px;padding:0 12px;font-weight:700;background:var(--c)}
@@ -73,7 +74,7 @@ a.folder.opening .paper{transform:translateY(-70px) scale(1.05);transition-durat
 .moved{display:inline-block;background:#ffe1dc;color:#b3261e;border:1.5px solid #b3261e;border-radius:6px;padding:0 6px;font-size:11.5px;font-weight:700;margin-top:3px}
 .exnotes{display:grid;gap:8px;margin-top:10px}
 .exnotes p{margin:0;border:2px dashed #b9c2bd;border-radius:12px;padding:8px 12px;font-size:14px;color:#33413b}
-@media(max-width:700px){.extable td{padding:6px 6px;font-size:13px}.extable th{font-size:13px;padding:5px 6px}.subj{padding:0 8px;font-size:12px}.exnotes p{font-size:12.5px}}
+@media(max-width:700px){.exhead{padding:8px 6px 4px}.moved{font-size:10px;padding:0 4px;white-space:nowrap}.extable td{padding:6px 6px;font-size:13px}.extable th{font-size:13px;padding:5px 6px}.subj{padding:0 8px;font-size:12px}.exnotes p{font-size:12.5px}}
 dialog.pop{width:min(60vw,1000px);height:60vh;padding:0;border:0;background:transparent;overflow:visible;color:var(--ink)}
 dialog.pop::backdrop{background:rgba(5,20,14,.72)}
 dialog.pop[open]{animation:ttpop .4s cubic-bezier(.2,1.4,.4,1)}
@@ -174,7 +175,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
   <div class="ttfold">
     <div class="tttab" id="exTitle">לוח מבחנים · ד׳2</div>
     <button class="ttclose" id="exClose" type="button" aria-label="סגירה"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    <div class="ttwrap"><div id="exBody"></div></div>
+    <div class="exhead" id="exHead"></div><div class="ttwrap exwrap"><div id="exBody"></div></div>
   </div>
 </dialog>
 <main>
@@ -454,7 +455,8 @@ const nextI=EX.findIndex(e=>day(e[0])>=t0);
 const rows=EX.map((e,i)=>{const d=day(e[0]),past=d<t0,nx=i===nextI,diff=Math.round((d-t0)/864e5);
  const when=nx?`<span class="nextb">${diff===0?'היום!':diff===1?'מחר':'בעוד '+diff+' ימים'}</span>`:'';
  return `<tr class="${past?'past':''}${nx?' next':''}"><td class="d">יום ${WD[d.getDay()]} <b>${d.getDate()}/${d.getMonth()+1}</b>${e[3]?`<small><span class="moved">${e[3]}</span></small>`:''}</td><td><span class="subj" style="--c:${C[e[1]]}">${e[1]}</span></td><td class="k">${e[2]}${when}</td></tr>`}).join('');
-document.getElementById('exBody').innerHTML=`<table class="extable"><thead><tr><th>תאריך</th><th>מקצוע</th><th>סוג הערכה</th></tr></thead><tbody>${rows}</tbody></table>
+document.getElementById('exHead').innerHTML=`<table class="extable"><colgroup><col style="width:30%"><col style="width:28%"><col></colgroup><thead><tr><th>תאריך</th><th>מקצוע</th><th>סוג הערכה</th></tr></thead></table>`;
+document.getElementById('exBody').innerHTML=`<table class="extable"><colgroup><col style="width:30%"><col style="width:28%"><col></colgroup><tbody>${rows}</tbody></table>
  <div class="exnotes"><p><span class="subj" style="--c:${C['שפה']}">שפה</span> לאורך המחצית יתקיימו משימות הערכה קצרות (הכתבות) בהתאם למיומנויות הנלמדות.</p>
  <p><span class="subj" style="--c:${C['מתמטיקה']}">מתמטיקה</span> לאורך המחצית ייערכו משימות "שומרים על כושר" לתרגול מיומנויות נלמדות.</p>
  <p><b>דגשים:</b> רשימת נושאים מפורטת תישלח כשבועיים לפני המבחן, ומשימות תרגול כשבוע לפני.</p></div>`;
