@@ -53,6 +53,7 @@ main{max-width:860px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .frac{display:inline-flex;flex-direction:column;align-items:center;font-family:"Secular One",Rubik,sans-serif;line-height:1;direction:ltr}
 .frac b{font-weight:400}.frac i{display:block;height:6px;width:100%;min-width:1.2em;background:currentColor;border-radius:3px;margin:6px 0}
 .frac.big{font-size:clamp(54px,11vw,84px);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:22px;padding:10px 22px;box-shadow:4px 4px 0 var(--ink)}
+.frac.big b:last-of-type{background:var(--sky);border:2.5px solid var(--ink);border-radius:14px;padding:0 12px}
 .frac.mid{font-size:30px}.frac.sm{font-size:19px}.frac.sm i{height:3px;margin:3px 0}
 /* card */
 .card{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:clamp(16px,3vw,26px)}
@@ -77,6 +78,18 @@ main{max-width:860px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .cell:hover:not(:disabled){filter:brightness(1.25)}
 .cell:disabled{cursor:default}
 .board.locked .cell.on.bad{background:radial-gradient(circle,#ffd0c8,var(--coral))}
+.key{flex:1;min-width:220px}.key h2{margin:0 0 10px;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.key p{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:16.5px;font-weight:600;color:#33476a}
+.kn,.kd{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border:2.5px solid var(--ink);border-radius:10px;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:20px;flex:none}
+.kn{background:var(--sun);color:var(--ink)}.kd{background:var(--sky);color:var(--ink)}
+.how .kn,.how .kd{display:inline;min-width:0;height:auto;padding:0 6px;font-size:inherit;border-width:2px;border-radius:6px}
+.tapme{margin:4px 0 8px;font-weight:700;color:var(--ink)}
+.whole .lbl{top:5px;inset-inline-start:6px;font-size:11.5px;font-weight:700;color:#fff;background:rgba(13,27,51,.82);border-radius:99px;padding:1px 8px;z-index:2}
+.bulbs{display:inline-flex;flex-wrap:wrap;gap:3px;max-width:340px}
+.bulbs svg{width:20px;height:24px;fill:#d9e2ee;stroke:#0d1b33;stroke-width:1.4}
+.bulbs svg.on{fill:var(--sun);filter:drop-shadow(0 0 4px rgba(255,207,58,.9))}
+.bulbs svg.over{fill:var(--coral)}
+.cntt{color:var(--ink);font-size:18px}.cntt .bad{font-style:normal;color:#c8372b}
 .live{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
 .count{display:flex;align-items:center;gap:12px;font-weight:700;color:var(--mute)}
 .count .frac{color:var(--ink)}
@@ -142,7 +155,7 @@ main{max-width:860px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 {
 /* the 12 fractions from the worksheet, in order: [numerator, denominator] */
 const Q=[[2,3],[5,6],[7,4],[4,4],[8,5],[1,2],[5,2],[7,7],[3,8],[10,4],[6,5],[9,3]];
-const WHOLES=3;
+const WH=(a,b)=>Math.max(1,Math.ceil(a/b)); /* only as many rectangles as the fraction needs */
 const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let qi=0,R=[],xp=0,streak=0,best=0,muted=false,st={};
@@ -186,9 +199,9 @@ function home(){
  app.innerHTML=`<section class="hero">
   <span class="kicker">מתמטיקה · שברים א</span>
   <h1>הדליקו את <em>השברים!</em></h1>
-  <p>לפניכם לוח מתגים של 3 מלבנים. בכל שאלה מופיע שבר – הקישו על החלקים כדי להדליק בדיוק את הכמות של השבר. 12 שברים, וכל אחד מדליק משהו אחר.</p>
+  <p>כל מלבן הוא <b>שלם אחד</b>, חתוך לחלקים שווים. בכל שאלה מופיע שבר – והמשימה שלכם: להדליק בדיוק את מספר החלקים שהשבר מבקש. 12 שברים.</p>
   <div class="demo">${fr(5,2,'big')}<div><div class="board" style="pointer-events:none" aria-hidden="true">${[2,2,1].map(n=>`<div class="whole">${[0,1].map(k=>`<span class="cell ${k<n?'on':''}"></span>`).join('')}</div>`).join('')}</div><p style="margin:10px 0 0;color:#d6e8fb">לדוגמה: <b>5/2</b> – כל מלבן מחולק ל-2 חלקים, ומדליקים 5 חלקים: שני מלבנים שלמים וחצי.</p></div></div>
-  <div class="how"><span>המכנה = לכמה חלקים מחלקים כל מלבן</span><span>המונה = כמה חלקים מדליקים</span><span>הקשה נוספת מכבה</span></div>
+  <div class="how"><span><b class="kn">מונה</b> (למעלה) = כמה חלקים מדליקים</span><span><b class="kd">מכנה</b> (למטה) = לכמה חלקים חתוך כל מלבן</span><span>הקשה על חלק דולק מכבה אותו</span></div>
   <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">מדליקים את האורות!</button></section>`;
  document.getElementById('go').onclick=()=>{sfx.win();document.getElementById('trail').classList.add('on');show()};
  scrollTo(0,0);
@@ -196,15 +209,23 @@ function home(){
 
 /* question */
 function show(){
- sheetHost.innerHTML='';const [a,b]=Q[qi];st={lit:new Set(),locked:false};drawTrail();
+ sheetHost.innerHTML='';const [a,b]=Q[qi],wh=WH(a,b);st={lit:new Set(),locked:false};drawTrail();
  app.innerHTML=`<article class="card enter">
   <div class="qhead"><span class="tag st">שבר ${qi+1} מתוך ${Q.length}</span><span class="tag">ציירו את השבר</span></div>
-  <div class="qtop">${fr(a,b,'big')}<h2>הדליקו ${a} חלקים מתוך ${b}<small>כל מלבן מחולק ל-${b} חלקים. הקישו על חלק כדי להדליק אותו.</small></h2></div>
-  <div class="board" id="board">${Array.from({length:WHOLES},(_,w)=>`<div class="whole" role="group" aria-label="מלבן ${w+1}">${Array.from({length:b},(_,k)=>`<button class="cell" data-i="${w*b+k}" aria-pressed="false" aria-label="מלבן ${w+1}, חלק ${k+1}"></button>`).join('')}</div>`).join('')}</div>
-  <div class="live"><div class="count">דלוקים עכשיו: <span id="cnt">${fr(0,b,'mid')}</span></div>
+  <div class="qtop">${fr(a,b,'big')}<div class="key"><h2>הדליקו ${a} ${a===1?'חלק':'חלקים'}</h2>
+   <p><b class="kn">${a}</b> <span>המונה – כמה חלקים צריך להדליק</span></p>
+   <p><b class="kd">${b}</b> <span>המכנה – כל מלבן חתוך ל-${b} חלקים</span></p></div></div>
+  <p class="tapme">הקישו על החלקים במלבנים כדי להדליק אותם:</p>
+  <div class="board" id="board">${Array.from({length:wh},(_,w)=>`<div class="whole" role="group" aria-label="מלבן ${w+1}">${wh>1?`<span class="lbl">שלם ${w+1}</span>`:''}${Array.from({length:b},(_,k)=>`<button class="cell" data-i="${w*b+k}" aria-pressed="false" aria-label="מלבן ${w+1}, חלק ${k+1}"></button>`).join('')}</div>`).join('')}</div>
+  <div class="live"><div class="count" aria-live="polite"><span>הדלקתם:</span><span class="bulbs" id="bulbs"></span><span id="cnt" class="cntt"></span></div>
    <div class="act"><button class="btn white" id="clear">לכבות הכול</button><button class="btn sun" id="chk" disabled>בדיקה</button></div></div>
  </article>`;
- const upd=()=>{document.getElementById('cnt').innerHTML=fr(st.lit.size,b,'mid');document.getElementById('chk').disabled=st.lit.size===0};
+ const BULB=on=>`<svg viewBox="0 0 20 24" class="${on}"><path d="M10 2a7 7 0 0 0-4 12.7V18h8v-3.3A7 7 0 0 0 10 2z"/><rect x="6.5" y="19" width="7" height="3" rx="1"/></svg>`;
+ const upd=()=>{const n=st.lit.size;
+  document.getElementById('bulbs').innerHTML=Array.from({length:Math.max(a,n)},(_,k)=>BULB(k<Math.min(n,a)?'on':k<a?'':'over')).join('');
+  document.getElementById('cnt').innerHTML=n>a?`<em class="bad">${n} – יותר מדי! כבו ${n-a}</em>`:`${n} מתוך ${a}`;
+  document.getElementById('chk').disabled=n===0};
+ upd();
  app.querySelectorAll('.cell').forEach(c=>c.onclick=()=>{if(st.locked)return;const i=+c.dataset.i;
   if(st.lit.has(i)){st.lit.delete(i);c.classList.remove('on');c.setAttribute('aria-pressed','false');sfx.off()}
   else{st.lit.add(i);c.classList.add('on');c.setAttribute('aria-pressed','true');sfx.on()}
@@ -223,7 +244,7 @@ function check(){
  bumpXP(xp);setStreak();drawTrail();
  const last=qi===Q.length-1,PR=['האור דולק בדיוק!','מבריק!','בול!','איזה חשמלאי!','מושלם!'];
  const head=ok?PR[Math.random()*PR.length|0]+(streak>=3?` רצף של ${streak}!`:''):'כמעט! בואו נבדוק';
- const wrongLine=ok?'':`<p>הדלקתם <b>${n}</b> חלקים, והשבר מבקש <b>${a}</b> חלקים${n<a?` – חסרים עוד ${a-n}`:` – יש ${n-a} יותר מדי`}. ככה נראה ${a}/${b}:</p>${mini(a,b,WHOLES)}`;
+ const wrongLine=ok?'':`<p>הדלקתם <b>${n}</b> חלקים, והשבר מבקש <b>${a}</b> חלקים${n<a?` – חסרים עוד ${a-n}`:` – יש ${n-a} יותר מדי`}. ככה נראה ${a}/${b}:</p>${mini(a,b,WH(a,b))}`;
  sheetHost.innerHTML=`<div class="sheet ${ok?'good':'low'}" role="dialog" aria-label="משוב"><div class="shh"><h3>${head}</h3><span class="plus">+${ok?10+(streak>=3?2:0):0}</span></div>
   ${wrongLine}<div class="why">${explain(a,b)}</div>
   <div style="display:flex;justify-content:center;margin-top:14px"><button class="btn wide" id="nx">${last?'לסיכום':'לשבר הבא'}</button></div></div>`;
@@ -241,7 +262,7 @@ function summary(){
   <div class="stars">${[0,1,2].map(k=>STAR(k<stars).replace('<svg',`<svg style="animation-delay:${.6+k*.35}s"`)).join('')}</div>
   <p style="font-size:19px;margin:4px 0 10px">${msg}</p>
   <p><span class="pill">${right} מתוך 12 נכונים</span> <span class="pill">נקודות: ${xp}</span> <span class="pill">רצף ארוך: ${best}</span></p></section>
- <section class="sec"><h2>תיקון טעויות</h2>${Q.map(([a,b],k)=>{const r=R[k];return `<div class="rv"><span class="res-ic ${r.ok?'g':'r'}">${r.ok?'✓':'✗'}</span>${fr(a,b,'sm')}<div class="txt">${r.ok?`הדלקתם ${a} חלקים – נכון!`:`הדלקתם ${r.n} חלקים במקום ${a}.`}${r.ok?'':mini(a,b,WHOLES)}</div></div>`}).join('')}</section>
+ <section class="sec"><h2>תיקון טעויות</h2>${Q.map(([a,b],k)=>{const r=R[k];return `<div class="rv"><span class="res-ic ${r.ok?'g':'r'}">${r.ok?'✓':'✗'}</span>${fr(a,b,'sm')}<div class="txt">${r.ok?`הדלקתם ${a} חלקים – נכון!`:`הדלקתם ${r.n} חלקים במקום ${a}.`}${r.ok?'':mini(a,b,WH(a,b))}</div></div>`}).join('')}</section>
  <section class="sec"><h2>חזרה סופית על השברים</h2><div class="recap">
   <div class="rc"><h3>מכנה – למטה</h3><p>אומר לכמה חלקים <b>שווים</b> מחלקים את השלם. ב-3/8 מחלקים כל מלבן ל-8.</p></div>
   <div class="rc"><h3>מונה – למעלה</h3><p>אומר כמה חלקים לוקחים (מדליקים). ב-3/8 מדליקים 3 חלקים.</p></div>
