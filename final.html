@@ -201,13 +201,19 @@ details.rv .in{padding:0 14px 14px}
  .qt .badge{width:52px;height:52px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* breadcrumbs */
+.crumb-sep{display:inline-flex;align-items:center;opacity:.75;margin:0 -2px}.crumb-sep svg{width:18px;height:18px}
+a.crumb span{display:inline!important}
+@media(max-width:600px){a.crumb,.crumb-sep{flex:none}a.crumb svg,.hb svg,.home svg{flex:none;width:20px;height:20px}.hb,.home{flex:none}}
+@media(max-width:440px){a.crumb span{display:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="sprite"></defs></svg>
 <header>
   <div class="hrow">
-    <a class="btn white home" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a>
+    <a class="btn white home" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><a class="btn white home crumb" href="./#science-29-11" aria-label="לתיקיית מדעים" title="תיקיית מדעים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>מדעים</span></a>
     <button class="btn sun home" id="homeBtn" aria-label="התחלה מחדש של המבחן" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
     <span class="sp"></span>
     <span class="pill" title="נקודות"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffcf3a" stroke="#10261d" stroke-width="1.6"/></svg><span id="xp">0</span></span>

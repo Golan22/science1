@@ -108,6 +108,8 @@ button.folder.shake .fold{animation:shake .45s}
 .ohead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:8px}
 .back{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;box-shadow:3px 3px 0 #000}
 .back svg{width:20px;height:20px}
+.crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.crumb-sep{display:inline-flex;color:#cfe6da}.crumb-sep svg{width:18px;height:18px}
+.crumbs .here{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border:3px dashed rgba(255,255,255,.55);border-radius:14px;color:#fff;font-weight:700}.crumbs .here svg{width:20px;height:20px}
 .otitle{display:flex;align-items:center;gap:14px;margin:18px 0 6px}
 .otitle svg{width:78px;height:auto;flex:none}
 .otitle h2{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0}
@@ -218,7 +220,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
   <!-- opened folder: science 29.11 -->
   <section id="v-science-29-11" hidden>
     <div class="ohead">
-      <a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>לכל התיקיות</a>
+      <nav class="crumbs" aria-label="ניווט"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="here" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>מדעים</span></nav>
     </div>
     <div class="otitle">
       <svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#10261d" stroke-width="5" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 8-8h30l10 10h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#f0a31a"/><rect x="26" y="18" width="40" height="46" rx="5" fill="#fff" transform="rotate(-6 46 41)"/><rect x="58" y="16" width="40" height="46" rx="5" fill="#cfeeff" transform="rotate(6 78 39)"/><path d="M4 46a6 6 0 0 1 6-7h100a6 6 0 0 1 6 7l-6 38a8 8 0 0 1-8 7H18a8 8 0 0 1-8-7z" fill="#ffc533"/></g></svg>
@@ -260,7 +262,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
   <!-- opened folder: Math -->
   <section id="v-math" hidden>
     <div class="ohead">
-      <a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>לכל התיקיות</a>
+      <nav class="crumbs" aria-label="ניווט"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="here" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>מתמטיקה</span></nav>
     </div>
     <div class="otitle">
       <svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#10261d" stroke-width="5" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 8-8h30l10 10h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#3a9ee0"/><rect x="26" y="18" width="40" height="46" rx="5" fill="#fff6d6" transform="rotate(-6 46 41)"/><rect x="58" y="16" width="40" height="46" rx="5" fill="#e6f3ff" transform="rotate(6 78 39)"/><path d="M4 46a6 6 0 0 1 6-7h100a6 6 0 0 1 6 7l-6 38a8 8 0 0 1-8 7H18a8 8 0 0 1-8-7z" fill="#6ec8ff"/></g></svg>
@@ -302,7 +304,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
   <!-- opened folder: English -->
   <section id="v-english" hidden>
     <div class="ohead">
-      <a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>לכל התיקיות</a>
+      <nav class="crumbs" aria-label="ניווט"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="here" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>English</span></nav>
     </div>
     <div class="otitle">
       <svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#10261d" stroke-width="5" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 8-8h30l10 10h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#e0603f"/><rect x="26" y="18" width="40" height="46" rx="5" fill="#eaf6d8" transform="rotate(-6 46 41)"/><rect x="58" y="16" width="40" height="46" rx="5" fill="#efe3ff" transform="rotate(6 78 39)"/><path d="M4 46a6 6 0 0 1 6-7h100a6 6 0 0 1 6 7l-6 38a8 8 0 0 1-8 7H18a8 8 0 0 1-8-7z" fill="#ff8a6b"/></g></svg>

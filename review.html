@@ -84,6 +84,11 @@ h2{font-size:24px;line-height:1.2;margin:0 0 10px}
 .btns{display:grid;gap:10px;margin-top:18px}
 .perfect{background:var(--sun2);border-radius:18px;padding:16px;font-weight:500}
 @media(max-width:600px){.brand{font-size:15px}.q{font-size:19px}.opt{font-size:17px}.score{flex-direction:column;text-align:center}.stars{justify-content:center}}
+
+/* breadcrumbs */
+.crumb-sep{display:inline-flex;align-items:center;opacity:.75;margin:0 -2px}.crumb-sep svg{width:18px;height:18px}
+a.crumb span{display:inline!important}
+@media(max-width:600px){a.crumb,.crumb-sep{flex:none}a.crumb svg,.hb svg,.home svg{flex:none;width:20px;height:20px}.hb,.home{flex:none}}
 </style>
 </head>
 <body>
@@ -91,7 +96,7 @@ h2{font-size:24px;line-height:1.2;margin:0 0 10px}
   <div class="hrow">
     <div class="brand">מדעים ד׳2 · בעלי חיים</div>
     <div class="hbtns">
-      <a class="home site" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a>
+      <a class="home site" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><a class="home site crumb" href="./#science-29-11" aria-label="לתיקיית מדעים" title="תיקיית מדעים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>מדעים</span></a>
       <button class="home" id="homeBtn" aria-label="התחלה מחדש של החזרה" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
     </div>
   </div>

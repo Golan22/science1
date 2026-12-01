@@ -110,10 +110,17 @@ h2{font-size:clamp(20px,3.2vw,26px);line-height:1.2;margin:0 0 6px;text-wrap:bal
 .sitebar{position:relative;z-index:30;display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px);background:#0a2c20;border-bottom:3px solid #10261d}
 .sitebar a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 14px;border:3px solid #10261d;border-radius:12px;background:#fff;color:#10261d;font:700 15px/1 Rubik,Arial,sans-serif;text-decoration:none;box-shadow:3px 3px 0 #000}
 .sitebar span{color:#cfe6da;font:500 14px Rubik,Arial,sans-serif}
+
+/* breadcrumbs */
+.crumb-sep{display:inline-flex;align-items:center;opacity:.75;margin:0 -2px}.crumb-sep svg{width:18px;height:18px}
+a.crumb span{display:inline!important}
+.sitebar .crumb-sep{color:#cfe6da}
+.sitebar a{white-space:nowrap;flex:none}
+@media(max-width:600px){.sitebar .crumb-sep.cur,.sitebar .crumb-sep.cur+span{display:none}}
 </style>
 </head>
 <body>
-<nav class="sitebar"><a href="./" aria-label="לדף הבית של האתר"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span>English · משימת Legendary 1</span></nav>
+<nav class="sitebar"><a href="./" aria-label="לדף הבית של האתר"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><a href="./#english" aria-label="לתיקיית English"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>English</a><span class="crumb-sep cur" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span>English · משימת Legendary 1</span></nav>
 <header>
   <div class="top">
     <div class="brand">Legendary – Unit 1<small>Family, Numbers, Food and Drinks</small></div>
