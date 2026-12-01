@@ -126,10 +126,6 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
         <div class="fold">
           <div class="fback"></div>
           <div class="papers" aria-hidden="true">
-            <div class="paper p1"><svg viewBox="0 0 100 100"><g stroke="#10261d" stroke-width="4" stroke-linejoin="round"><path d="M68 50L92 32L87 50L92 68Z" fill="#ff6b3d"/><ellipse cx="44" cy="50" rx="28" ry="19" fill="#ff9a3d"/><circle cx="28" cy="46" r="5" fill="#fff"/></g></svg></div>
-            <div class="paper p2"><svg viewBox="0 0 100 100"><g stroke="#10261d" stroke-width="4" stroke-linejoin="round"><ellipse cx="50" cy="62" rx="32" ry="20" fill="#9bb23e"/><circle cx="36" cy="42" r="10" fill="#9bb23e"/><circle cx="64" cy="42" r="10" fill="#9bb23e"/><circle cx="36" cy="42" r="4" fill="#10261d"/><circle cx="64" cy="42" r="4" fill="#10261d"/></g></svg></div>
-            <div class="paper p3"><svg viewBox="0 0 100 100"><g stroke="#10261d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><rect x="20" y="14" width="60" height="74" rx="6" fill="#fff"/><path d="M32 34H68M32 48H68M32 62H56" fill="none" stroke="#7c3aed"/></g></svg></div>
-            <div class="paper p4"><svg viewBox="0 0 200 200"><g stroke="#10261d" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"><rect x="84" y="8" width="32" height="22" rx="6" fill="#ff6b57"/><circle cx="100" cy="112" r="78" fill="#fff"/><circle cx="100" cy="112" r="60" fill="#c6f432"/><path d="M100 112V66M100 112l30 18" fill="none"/></g></svg></div>
           </div>
           <div class="ffront">
             <div class="label"><b>חזרה למבחן במדעים</b></div>
@@ -141,8 +137,6 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
         <div class="fold">
           <div class="fback"></div>
           <div class="papers" aria-hidden="true">
-            <div class="paper p2" style="background:#fff6d6"><svg viewBox="0 0 100 100"><text x="50" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="34" fill="#5b2eff" stroke="#10261d" stroke-width="1.2">7×8</text></svg></div>
-            <div class="paper p3" style="background:#e6f3ff"><svg viewBox="0 0 100 100"><g stroke="#10261d" stroke-width="4" stroke-linejoin="round"><path d="M50 12l12 30H38z" fill="#ff5d73"/><rect x="38" y="42" width="24" height="34" rx="4" fill="#fff"/><circle cx="50" cy="56" r="6" fill="#3aa8ff"/><path d="M38 66l-12 14h12zM62 66l12 14H62z" fill="#ffc93c"/></g></svg></div>
           </div>
           <div class="ffront">
             <div class="label"><b>מתמטיקה</b></div>
@@ -164,8 +158,6 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
         <div class="fold">
           <div class="fback"></div>
           <div class="papers" aria-hidden="true">
-            <div class="paper p2" style="background:#eaf6d8"><svg viewBox="0 0 100 100"><text x="50" y="66" text-anchor="middle" font-family="Arial Rounded MT Bold,Arial,sans-serif" font-weight="700" font-size="40" fill="#4f8f1f" stroke="#10261d" stroke-width="1.5">ABC</text></svg></div>
-            <div class="paper p3" style="background:#efe3ff"><svg viewBox="0 0 100 100"><g stroke="#10261d" stroke-width="4" stroke-linejoin="round"><rect x="30" y="26" width="40" height="56" rx="6" fill="#f39a1e"/><path d="M58 26V12h10" fill="none"/><rect x="38" y="44" width="24" height="18" rx="3" fill="#fff"/></g></svg></div>
           </div>
           <div class="ffront">
             <div class="label"><b class="en">English</b></div>
@@ -302,6 +294,28 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
 </main>
 <script>
 {
+/* folder covers: show the last (up to) 4 games inside each folder, and the real count */
+document.querySelectorAll('a.folder[data-open]').forEach(f=>{
+  const sec=document.getElementById('v-'+f.dataset.open);if(!sec)return;
+  const cards=[...sec.querySelectorAll('a.card')],n=cards.length,last=cards.slice(-4),k=last.length;
+  const span=k>1?Math.min(56,(k-1)*22):0,start=30-span/2,rot=[7,-3,4,-7];
+  f.querySelector('.papers').innerHTML='';
+  last.forEach((c,i)=>{
+    const p=document.createElement('div');p.className='paper';
+    p.style.right=(k>1?start+i*span/(k-1):30)+'%';p.style.left='auto';
+    p.style.transform=`rotate(${rot[i]}deg)`;p.style.transitionDelay=(i*.04)+'s';
+    const tag=c.querySelector('.tag');if(tag)p.style.background=getComputedStyle(tag).backgroundColor;
+    const art=c.querySelector('svg.art'),img=c.querySelector('img.thumb');
+    if(art){const a=art.cloneNode(true);a.removeAttribute('class');a.style.width='62%';a.style.height='auto';p.appendChild(a)}
+    else if(img){const m=document.createElement('img');m.src=img.getAttribute('src');m.alt='';m.style.cssText='width:86%;aspect-ratio:1;object-fit:cover;object-position:top;border:2px solid #10261d;border-radius:6px;background:#fff';p.appendChild(m)}
+    f.querySelector('.papers').appendChild(p);
+  });
+  const word=n===1?'משחק אחד בפנים':`${n} משחקים בפנים`;
+  const cnt=f.querySelector('.count');if(cnt)cnt.textContent=word;
+  const name=f.querySelector('.label b')?.textContent||'';
+  f.setAttribute('aria-label',`תיקייה: ${name} – ${n===1?'משחק אחד':n+' משחקים'}`);
+});
+
 const views=[...document.querySelectorAll('main>section')];
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function route(){
