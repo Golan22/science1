@@ -44,6 +44,8 @@ a.folder{display:block;text-decoration:none;color:var(--ink);max-width:440px}
 .date{position:absolute;z-index:2;top:-30px;left:14px;width:62px;height:62px;border-radius:50%;background:var(--coral);color:#fff;border:3px solid var(--ink);display:grid;place-items:center;font-family:"Secular One",Rubik,sans-serif;font-size:19px;transform:rotate(-12deg);box-shadow:2px 2px 0 var(--ink)}
 .count{position:relative;font-weight:700;font-size:15px;background:var(--ink);color:#fff;border-radius:99px;padding:1px 12px}
 a.folder:hover .ffront,a.folder:focus-visible .ffront{transform:perspective(900px) rotateX(-22deg)}
+.papers .paper{transform:rotate(var(--r,0deg))}
+a.folder:hover .paper,a.folder:focus-visible .paper{transition-delay:var(--d,0s)}
 a.folder:hover .paper,a.folder:focus-visible .paper{transform:translateY(-26px) rotate(0)}
 a.folder:hover .p2,a.folder:focus-visible .p2{transition-delay:.04s}
 a.folder:hover .p3,a.folder:focus-visible .p3{transition-delay:.08s}
@@ -303,7 +305,7 @@ document.querySelectorAll('a.folder[data-open]').forEach(f=>{
   last.forEach((c,i)=>{
     const p=document.createElement('div');p.className='paper';
     p.style.right=(k>1?start+i*span/(k-1):30)+'%';p.style.left='auto';
-    p.style.transform=`rotate(${rot[i]}deg)`;p.style.transitionDelay=(i*.04)+'s';
+    p.style.setProperty('--r',rot[i]+'deg');p.style.setProperty('--d',(i*.04)+'s');
     const tag=c.querySelector('.tag');if(tag)p.style.background=getComputedStyle(tag).backgroundColor;
     const art=c.querySelector('svg.art'),img=c.querySelector('img.thumb');
     if(art){const a=art.cloneNode(true);a.removeAttribute('class');a.style.width='62%';a.style.height='auto';p.appendChild(a)}
