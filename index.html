@@ -95,7 +95,16 @@ dialog.pop[open]{animation:ttpop .4s cubic-bezier(.2,1.4,.4,1)}
 @media(max-width:700px){dialog.pop{width:96vw;height:74vh}.ttwrap{padding:8px 6px}.ttable{border-spacing:2px}.ttable .n{display:none}.ttable th{font-size:13px;padding:4px 1px}.ttable td{font-size:11px;padding:2px 1px;border-width:1.5px;border-radius:7px;overflow-wrap:anywhere;letter-spacing:-.2px}.tttab{font-size:17px}}
 
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
-.logo{height:clamp(58px,8vw,86px);width:auto}
+.logo{height:clamp(44px,5vw,60px);width:auto}
+.cdown{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align:right}
+.cdown[hidden]{display:none}
+.watch{width:clamp(64px,8vw,84px);height:auto;flex:none;filter:drop-shadow(4px 4px 0 #0d1b12);transition:transform .25s cubic-bezier(.2,1.4,.4,1)}
+.cdown:hover .watch,.cdown:focus-visible .watch{transform:rotate(-8deg) scale(1.06)}
+.watch text{font-family:"Secular One",Rubik,sans-serif;font-size:44px;fill:#0d1b12}
+.watch text.sm{font-size:24px}
+.cdtxt b{display:block;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(17px,2vw,22px);line-height:1.1}
+.cdtxt small{display:block;margin-top:3px;font-size:13.5px;color:#cfe6da}
+@media (prefers-reduced-motion:reduce){.watch{transition:none}}
 .shelf{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))!important}
 a.folder,.folder{max-width:none!important}
 .folder{--fold:#ffc533;--fold2:#f0a31a}
@@ -157,7 +166,7 @@ svg.art{position:absolute;top:16px;left:18px;width:70px;height:70px}
 .m1 .tag{background:#e6f3ff}.m1 .go{background:#5b2eff;color:#fff}.m1 h2,.m2 h2,.m3 h2,.m4 h2{margin-left:76px}.m3 .tag{background:#cfeeff}.m3 .go{background:#ffcf3a}.m4 .tag{background:#cfeeff}.m4 .go{background:#3a9ee0;color:#fff}.m2 .tag{background:#efe3ff}.m2 .go{background:#ffc93c}
 .grid.one{max-width:620px}
 .thumb{display:block;width:100%;height:auto;aspect-ratio:600/230;object-fit:cover;object-position:top;border:3px solid var(--ink);border-radius:16px;margin:10px 0 4px;background:#fffdf7}
-footer{margin-top:40px;color:#a9c9b8;font-size:14px}
+footer{margin-top:40px;color:#a9c9b8;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:600px){.date{left:10px;width:54px;height:54px;font-size:17px}.fback::before{top:-32px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -181,7 +190,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
 <main>
   <!-- all folders -->
   <section id="v-home">
-    <div class="toprow"><div class="pills"><span class="kicker">כיתה ד׳2 · נגבה</span><button class="ttbtn" id="ttOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>מערכת שעות</button><button class="ttbtn" id="exOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>לוח מבחנים</button></div><img class="logo" src="logo.png?v=2" width="720" height="331" alt="Golan Tofman Design"></div>
+    <div class="toprow"><div class="pills"><span class="kicker">כיתה ד׳2 · נגבה</span><button class="ttbtn" id="ttOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>מערכת שעות</button><button class="ttbtn" id="exOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>לוח מבחנים</button></div><button class="cdown" id="cdown" type="button" hidden aria-haspopup="dialog"><svg class="watch" viewBox="0 0 100 112" aria-hidden="true"><rect x="40" y="2" width="20" height="12" rx="4" fill="#ff6b5a" stroke="#0d1b12" stroke-width="4"/><path d="M78 26l8-8" stroke="#0d1b12" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="64" r="44" fill="#fff" stroke="#0d1b12" stroke-width="6"/><circle cx="50" cy="64" r="36" fill="none" stroke="#ffcf3a" stroke-width="5" stroke-dasharray="4 8.6"/><text id="cdNum" x="50" y="64" text-anchor="middle" dominant-baseline="central">0</text></svg><span class="cdtxt"><b id="cdLbl">ימים למבחן הבא</b><small id="cdSub"></small></span></button></div>
     <h1>חזרות למבחנים <em>כיתה ד׳2 נגבה</em></h1>
     <p class="lead">כל החזרות במקום אחד. בוחרים תיקייה, פותחים, ומתחילים לשחק וללמוד.</p>
     <div class="shelf">
@@ -353,7 +362,7 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px}
       </a>
     </div>
       </section>
-  <footer>חזרות למבחנים · כיתה ד׳2 נגבה</footer>
+  <footer><span>חזרות למבחנים · כיתה ד׳2 נגבה</span><img class="logo" loading="lazy" src="logo.png?v=2" width="720" height="331" alt="Golan Tofman Design"></footer>
 </main>
 <script>
 {
@@ -452,6 +461,12 @@ const WD=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
 const t0=new Date();t0.setHours(0,0,0,0);
 const day=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const nextI=EX.findIndex(e=>day(e[0])>=t0);
+if(nextI>=0){const e=EX[nextI],d=day(e[0]),n=Math.round((d-t0)/864e5),num=document.getElementById('cdNum');
+ if(n===0){num.textContent='היום';num.classList.add('sm');document.getElementById('cdLbl').textContent='יש מבחן היום!'}
+ else{num.textContent=n;if(n>99)num.classList.add('sm');document.getElementById('cdLbl').textContent=n===1?'יום אחד למבחן הבא':'ימים למבחן הבא'}
+ document.getElementById('cdSub').textContent=`${e[1]} · ${e[2]} · יום ${WD[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
+ const b=document.getElementById('cdown');b.hidden=false;b.setAttribute('aria-label',(n===0?'היום מבחן':`${n} ימים למבחן הבא`)+` – ${e[1]}. פתיחת לוח המבחנים`);
+ b.addEventListener('click',()=>document.getElementById('exOpen').click());}
 const rows=EX.map((e,i)=>{const d=day(e[0]),past=d<t0,nx=i===nextI,diff=Math.round((d-t0)/864e5);
  const when=nx?`<span class="nextb">${diff===0?'היום!':diff===1?'מחר':'בעוד '+diff+' ימים'}</span>`:'';
  return `<tr class="${past?'past':''}${nx?' next':''}"><td class="d">יום ${WD[d.getDay()]} <b>${d.getDate()}/${d.getMonth()+1}</b>${e[3]?`<small><span class="moved">${e[3]}</span></small>`:''}</td><td><span class="subj" style="--c:${C[e[1]]}">${e[1]}</span></td><td class="k">${e[2]}${when}</td></tr>`}).join('');
