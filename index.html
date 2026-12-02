@@ -16,6 +16,20 @@
 :root{--bg:#0f3d2c;--ink:#10261d;--lime:#c6f432;--sun:#ffcf3a;--coral:#ff6b57;--fold:#ffc533;--fold2:#f0a31a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(198,244,50,.09) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+.wx{background:#0a1610;border-bottom:3px solid #000;color:#e8f3ec;font-size:14px}
+.wx[hidden]{display:none}
+.wxin{max-width:1160px;margin:0 auto;padding:6px max(4vw,16px);display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.wxcity{font-weight:700;color:#c6f432}
+.wxday{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wxday b{font-weight:700;color:#fff}
+.wxday .ic{font-size:17px;line-height:1}
+.wxday .t{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.wxday .t small{color:#9fb8aa;font-size:12.5px}
+.wxtip{display:inline-flex;align-items:center;gap:6px;background:var(--wxc,#ffcf3a);color:#0d1b12;border:2px solid #000;border-radius:99px;padding:1px 12px;font-weight:700;font-size:13.5px;box-shadow:2px 2px 0 #000}
+.wxtip:empty{display:none}
+.wxsrc{margin-inline-start:auto;color:#7f9a8b;font-size:11px;text-decoration:none}
+.wxsrc:hover{text-decoration:underline}
+@media(max-width:600px){.wx{font-size:13px}.wxin{gap:4px 10px;padding:6px 12px}.wxtip{font-size:12.5px;padding:1px 10px;order:5;width:100%;justify-content:center;border-radius:12px;white-space:normal;text-align:center}.wxsrc{order:4}}
 main{max-width:1160px;margin:0 auto;padding:clamp(28px,6vw,64px) max(4vw,16px)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 .kicker{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:700;font-size:15px;transform:rotate(-2deg)}
@@ -187,6 +201,15 @@ footer{margin-top:40px;color:#a9c9b8;font-size:14px;display:flex;align-items:cen
     <div class="exhead" id="exHead"></div><div class="ttwrap exwrap"><div id="exBody"></div></div>
   </div>
 </dialog>
+<div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון">
+  <div class="wxin">
+    <span class="wxcity">ראשון לציון</span>
+    <span class="wxday" id="wxToday"></span>
+    <span class="wxday" id="wxTom"></span>
+    <span class="wxtip" id="wxTip"></span>
+    <a class="wxsrc" href="https://open-meteo.com/" target="_blank" rel="noopener">נתונים: Open-Meteo</a>
+  </div>
+</div>
 <main>
   <!-- all folders -->
   <section id="v-home">
@@ -480,6 +503,42 @@ const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
 document.getElementById('exOpen').addEventListener('click',()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');const n=dlg.querySelector('tr.next');if(n)n.scrollIntoView({block:'nearest'})});
 document.getElementById('exClose').addEventListener('click',close);
 dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+}
+/* weather strip — Open-Meteo (free, no key), Rishon LeZion, rule-based tips, cached 1h */
+{
+const URL='https://api.open-meteo.com/v1/forecast?latitude=31.964&longitude=34.804&timezone=Asia%2FJerusalem&forecast_days=2'+
+ '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,uv_index_max';
+const KEY='negba-wx-v1';
+const ICON=c=>c===0?'☀️':c<=2?'🌤️':c===3?'☁️':c<=48?'🌫️':c<=57?'🌦️':c<=67?'🌧️':c<=77?'🌨️':c<=82?'🌧️':c<=86?'🌨️':'⛈️';
+const DESC=c=>c===0?'שמשי':c<=2?'מעונן חלקית':c===3?'מעונן':c<=48?'ערפל':c<=57?'טפטוף':c<=67?'גשם':c<=77?'שלג':c<=82?'ממטרים':c<=86?'שלג':'סופת רעמים';
+function tip(d,i,when){
+ const mx=d.temperature_2m_max[i],mn=d.temperature_2m_min[i],pp=d.precipitation_probability_max[i]??0,
+  rs=d.precipitation_sum[i]??0,c=d.weather_code[i],w=d.wind_speed_10m_max[i]??0,uv=d.uv_index_max[i]??0;
+ const storm=c>=95, rain=pp>=50||rs>=1||(c>=51&&c<=82);
+ if(storm) return ['⛈️ '+when+' סופת רעמים – מעיל גשם, מטרייה ונעליים סגורות','#ffb4a8'];
+ if(rain) return ['☔ '+when+' גשם'+(pp?` (${pp}%)`:'')+' – מעיל גשם ומטרייה'+(mn<12?', ובגדים חמים':''),'#8fd3ff'];
+ if(mx>=34) return ['🥵 '+when+' חום כבד – כובע, בקבוק מים גדול, בגדים קלים וקרם הגנה','#ff9b7a'];
+ if(mn<=8) return ['🥶 '+when+' קר מאוד – מעיל חם, כובע צמר וצעיף','#c9b6ff'];
+ if(w>=40) return ['💨 '+when+' רוח חזקה – מעיל שסוגר טוב','#d9e2ee'];
+ if(mx>=29) return ['🧢 '+when+' חם – כובע, בקבוק מים ובגדים קצרים'+(uv>=8?', וקרם הגנה':''),'#ffcf3a'];
+ if(mx<15) return ['🧥 '+when+' קריר – מעיל וסוודר','#c9b6ff'];
+ if(mx<20) return ['🧶 '+when+' נעים וקריר – סווטשירט או מעיל קל','#c6f432'];
+ if(mn<15) return ['👕 '+when+' נעים – חולצה קצרה, וסווטשירט לבוקר','#c6f432'];
+ return ['😎 '+when+' מזג אוויר נעים – בגדים קלים','#c6f432'];
+}
+const dayHTML=(lbl,d,i)=>`<b>${lbl}</b><span class="ic" aria-hidden="true">${ICON(d.weather_code[i])}</span><span class="t">${Math.round(d.temperature_2m_max[i])}°<small>/${Math.round(d.temperature_2m_min[i])}°</small></span><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${DESC(d.weather_code[i])}</span>`;
+function render(j){
+ const d=j.daily;if(!d||!d.time||d.time.length<2)return;
+ const hr=new Date().getHours(),i=hr>=15?1:0;
+ document.getElementById('wxToday').innerHTML=dayHTML('היום',d,0);
+ document.getElementById('wxTom').innerHTML=dayHTML('מחר',d,1);
+ const [t,c]=tip(d,i,i?'מחר':'היום');const el=document.getElementById('wxTip');el.textContent=t;el.style.setProperty('--wxc',c);
+ document.getElementById('wx').hidden=false;
+}
+let cached=null;try{cached=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'});
+if(cached&&Date.now()-cached.at<36e5&&cached.j.daily&&cached.j.daily.time[0]===today)render(cached.j);
+else fetch(URL).then(r=>r.ok?r.json():Promise.reject()).then(j=>{render(j);try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),j}))}catch(e){}}).catch(()=>{if(cached)render(cached.j)});
 }
 </script>
 </body>
