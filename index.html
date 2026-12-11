@@ -188,6 +188,17 @@ svg.art{position:absolute;top:16px;left:18px;width:70px;height:70px}
 footer{margin-top:40px;color:#a9c9b8;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:600px){.date{left:10px;width:54px;height:54px;font-size:17px}.fback::before{top:-32px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* timetable: size to its content, never scroll inside */
+dialog#tt{width:min(80vw,1100px);height:fit-content;max-height:none;margin:auto}
+dialog#tt .ttfold{margin-bottom:8px}
+dialog#tt .ttfold{height:auto}
+dialog#tt .ttwrap{overflow:visible;padding:14px 16px 16px}
+dialog#tt .ttable{height:auto;border-spacing:5px}
+dialog#tt .ttable th{font-size:clamp(13px,min(1.5vw,2.4vh),19px);padding:5px 4px}
+dialog#tt .ttable td{font-size:clamp(11px,min(1.25vw,2vh),16px);padding:3px 4px;line-height:1.18}
+dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
+@media(max-width:700px){dialog#tt{width:96vw}dialog#tt .ttwrap{padding:8px 5px 10px}dialog#tt .ttable{border-spacing:2px}dialog#tt .ttable th{font-size:12.5px;padding:4px 1px}dialog#tt .ttable td{font-size:10.5px;padding:2px 1px}dialog#tt .ttable td .tch{font-size:9px}}
 </style>
 </head>
 <body>
