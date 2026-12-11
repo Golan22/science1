@@ -105,6 +105,9 @@ dialog.pop[open]{animation:ttpop .4s cubic-bezier(.2,1.4,.4,1)}
 .ttable td{border:2px solid #111;color:#111;border-radius:10px;padding:4px;text-align:center;font-weight:500;font-size:clamp(12px,1.4vw,17px);line-height:1.25}
 .ttable td.n{border:0;font-family:"Secular One",Rubik,sans-serif;color:#7a8a82}
 .ttable td.e{border-style:dashed;border-color:#c6cfca}
+.ttable td .tch{display:block;margin-top:2px;font-size:.78em;font-weight:400;color:#5d6e66;line-height:1.2}
+.ttable td.today .tch{color:#3d4a44}
+@media(max-width:700px){.ttable td .tch{font-size:9.5px}}
 .ttable .today{background:#f1f1f1}
 .ttable th.today{background:#000;outline:3px solid var(--sun);outline-offset:2px}
 .ttable th small{display:block;font-family:Rubik,sans-serif;font-size:11px;color:var(--sun)}
@@ -452,18 +455,19 @@ route();
 /* timetable popup */
 {
 const DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי'];
-const ROWS=[
- ['גיאומטריה','אנגלית','מתמטיקה','מתמטיקה','שפה','מדעים'],
- ['מתמטיקה','שפה','מתמטיקה','מתמטיקה','חנ״ג','תרבות יהודית ישראל'],
- ['שפה','אנגלית','מדעים','בית ספר מנגן','מפתח soul','חנ״ג'],
- ['אנגלית','שפה','תנ״ך','תזמורת','מוסיקה','מולדת'],
- ['אנגלית','שפה','כישורי חיים','עמלנות, חקר וניסוי','שפה',''],
- ['','','שבילי מורשת','עמלנות וספריה/קר','','']];
+const ROWS=[ /* each cell: subject|teacher */
+ ['גיאומטריה|איריס טומשין','אנגלית|קארין ברוכים','מתמטיקה|איריס טומשין','מתמטיקה|איריס טומשין','שפה|לאה שקלים','מדעים|נדב'],
+ ['מתמטיקה|איריס טומשין','שפה|לאה שקלים','מתמטיקה|איריס טומשין','מתמטיקה|איריס טומשין','חנ״ג|צחי פליקר','תרבות יהודית ישראל|נדב'],
+ ['שפה|לאה שקלים','אנגלית|קארין ברוכים','מדעים|נדב','בית ספר מנגן|מורה לבית ספר מנגן','מפתח soul|הדר אוריון','חנ״ג|צחי פליקר'],
+ ['אנגלית|קארין ברוכים','שפה|לאה שקלים','תנ״ך|נדב','תזמורת','מוסיקה|ליאורה כהן','מולדת|נדב'],
+ ['אנגלית|קארין ברוכים','שפה|לאה שקלים','כישורי חיים|נדב','עמלנות ומ׳, חקר וניסוי|מרוות, מאיה עוזיאלי','שפה|לאה שקלים',''],
+ ['','','שבילי מורשת, אמירים|נדב, קורל ביני','עמלנות וספריה/קר|מרוות, סיון לביא','',''],
+ ['','','אמירים|קורל ביני','','','']];
 const dlg=document.getElementById('tt'),tbl=document.getElementById('ttTable');
 const today=new Date().getDay(); /* 0 = Sunday */
 const tcls=d=>d===today?' class="today"':'';
 tbl.innerHTML='<thead><tr><th class="n" aria-label="שיעור"></th>'+DAYS.map((d,i)=>`<th${tcls(i)}>${d}${i===today?'<small>היום</small>':''}</th>`).join('')+'</tr></thead><tbody>'+
- ROWS.map((r,k)=>`<tr><td class="n">${k+1}</td>`+r.map((c,i)=>c?`<td${tcls(i)}>${c}</td>`:`<td class="e${i===today?' today':''}" aria-label="אין שיעור"></td>`).join('')+'</tr>').join('')+'</tbody>';
+ ROWS.map((r,k)=>`<tr><td class="n">${k+1}</td>`+r.map((c,i)=>c?`<td${tcls(i)}>${c.split('|')[0]}${c.split('|')[1]?`<span class="tch">${c.split('|')[1]}</span>`:''}</td>`:`<td class="e${i===today?' today':''}" aria-label="אין שיעור"></td>`).join('')+'</tr>').join('')+'</tbody>';
 const open=()=>{if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
 const close=()=>{if(dlg.close)dlg.close();else dlg.removeAttribute('open')};
 document.getElementById('ttOpen').addEventListener('click',open);
