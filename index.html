@@ -121,7 +121,9 @@ dialog.pop[open]{animation:ttpop .4s cubic-bezier(.2,1.4,.4,1)}
  .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
  .pills .kicker{grid-column:1/-1;justify-self:start}
  .ext-t{display:none}
- .pills .ttbtn{flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:8px 4px;border-radius:14px;transform:none;font-size:12px;line-height:1.2;text-align:center;position:relative}
+ .pills{grid-auto-rows:auto}
+ .pills .ttbtn{flex-direction:column;justify-content:center;gap:4px;width:100%;min-width:0;height:72px;min-height:0;padding:6px 3px;border-radius:14px;transform:none;font-size:11.5px;line-height:1.15;text-align:center;position:relative;overflow:hidden;white-space:normal}
+ .pills .ttbtn .lt{display:block;max-width:100%;overflow-wrap:anywhere}
  .pills .ttbtn svg:not(.ext),.pills .ttbtn img{width:22px;height:22px}
  .pills .ttbtn .ext{position:absolute;top:5px;left:5px;width:10px;height:10px}
 }
