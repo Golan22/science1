@@ -70,7 +70,20 @@ main{max-width:980px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .ln{position:relative;padding-inline-start:40px}
 .ln .no{position:absolute;inset-inline-start:0;top:0;width:30px;text-align:center;font-size:12.5px;font-weight:800;color:#b48ba3;font-variant-numeric:tabular-nums}
 .ln .no.five{color:var(--ink);background:var(--pink);border:2px solid var(--ink);border-radius:8px;line-height:1.5;margin-top:3px}
-.ln.hl{background:#fff3b0;border-radius:6px;box-shadow:0 0 0 3px #fff3b0}
+.ln.hl{background:#dcefff;border-radius:6px;box-shadow:0 0 0 3px #dcefff}
+.ln.mk{background:linear-gradient(transparent 12%,#fff06a 12%,#ffe94a 88%,transparent 88%);border-radius:4px}
+.ln.hl.mk{box-shadow:0 0 0 3px #dcefff}
+.marking .ln{cursor:pointer}
+.marking .ln:hover{outline:2px dashed #e8609c;outline-offset:1px;border-radius:4px}
+.mkbar{position:sticky;top:var(--hh,96px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--paper);padding:8px 0 10px;margin-bottom:4px;border-bottom:2.5px dashed #ead7e1}
+.mkbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:15.5px;box-shadow:3px 3px 0 var(--ink)}
+.mkbtn svg{width:20px;height:20px}
+.mkbtn[aria-pressed=true]{background:#fff06a}
+.mkbtn:disabled{opacity:.45;cursor:not-allowed}
+.mkbtn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mkhint{font-size:14px;color:var(--mute)}
+.mkhint b{color:var(--ink)}
+.drawer .ph{flex-wrap:wrap}.drawer .mkbar{position:static;flex-basis:100%;padding:4px 0 0;margin:0;border:0;background:none}
 .sumbox{display:flex;flex-direction:column;gap:8px;background:var(--ice);border:3px solid var(--ink);border-radius:18px;padding:10px;align-self:start;box-shadow:4px 4px 0 var(--ink)}
 .sumbox label{font-weight:800;font-size:14.5px}
 .sumbox textarea{width:100%;min-height:92px;resize:vertical;border:2.5px solid var(--ink);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;line-height:1.45;background:#fff;color:var(--ink)}
@@ -269,14 +282,33 @@ const Q=[
 const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost'),drawerHost=document.getElementById('drawerHost');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=(n,p)=>{try{window.track&&track(n,Object.assign({game:'chelm-reading'},p||{}))}catch(e){}};
-let qi=-1,R=[],xp=0,streak=0,best=0,muted=false,st={},mine=load();
+let qi=-1,R=[],xp=0,streak=0,best=0,muted=false,st={},mine=load(),markOn=false,marks=loadMarks();
+function loadMarks(){try{return new Set(JSON.parse(localStorage.getItem('chelm-marks')||'[]'))}catch(e){return new Set()}}
+function saveMarks(){try{localStorage.setItem('chelm-marks',JSON.stringify([...marks]))}catch(e){}}
+const MK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z" fill="#ffe94a"/><path d="M12.5 6.5l5 5"/><path d="M3 22h8" stroke-linecap="round"/></svg>';
+const mkBar=()=>`<div class="mkbar"><button class="mkbtn mk-toggle" type="button" aria-pressed="${markOn}">${MK_ICON}מרקר</button>
+ <button class="mkbtn mk-clear" type="button" ${marks.size?'':'disabled'}>🧽 מחיקת הסימונים</button>
+ <span class="mkhint">${markOn?'<b>המרקר פעיל:</b> הקישו על שורה כדי לסמן אותה, והקשה נוספת מוחקת.':'רוצים לסמן שורות חשובות? בחרו במרקר.'}</span></div>`;
+function syncMarks(){
+ document.querySelectorAll('.lines').forEach(l=>l.classList.toggle('marking',markOn));
+ document.querySelectorAll('.ln').forEach(li=>li.classList.toggle('mk',marks.has(+li.dataset.n)));
+ document.querySelectorAll('.mk-toggle').forEach(b=>b.setAttribute('aria-pressed',markOn));
+ document.querySelectorAll('.mk-clear').forEach(b=>b.disabled=!marks.size);
+ document.querySelectorAll('.mkhint').forEach(h=>h.innerHTML=markOn?'<b>המרקר פעיל:</b> הקישו על שורה כדי לסמן אותה, והקשה נוספת מוחקת.':'רוצים לסמן שורות חשובות? בחרו במרקר.');
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.mk-toggle')){markOn=!markOn;sfx.tap();syncMarks();T('marker_toggle',{on:markOn});return}
+ if(e.target.closest('.mk-clear')){if(!marks.size)return;marks.clear();saveMarks();sfx.off&&sfx.off();syncMarks();return}
+ const li=markOn&&e.target.closest('.lines .ln');
+ if(li){const n=+li.dataset.n;if(marks.has(n))marks.delete(n);else marks.add(n);saveMarks();sfx.tap();syncMarks()}
+});
 function load(){try{return JSON.parse(localStorage.getItem('chelm-sum')||'{}')}catch(e){return {}}}
 function save(){try{localStorage.setItem('chelm-sum',JSON.stringify(mine))}catch(e){}}
 
 /* sound + confetti */
 let ac=null;
 function tone(f,d,type='triangle',w=0,v=.12){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
-const sfx={tap:()=>tone(700,.05,'square',0,.04),drop:()=>tone(520,.07,'triangle',0,.07),good:()=>[523,659,784].forEach((f,k)=>tone(f,.18,'triangle',k*.1)),bad:()=>{tone(240,.18,'sawtooth',0,.07);tone(180,.25,'sawtooth',.12,.07)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.3,'triangle',k*.12)),ai:()=>[880,1175,1568].forEach((f,k)=>tone(f,.12,'sine',k*.06,.06))};
+const sfx={off:()=>tone(330,.08,'triangle',0,.05),tap:()=>tone(700,.05,'square',0,.04),drop:()=>tone(520,.07,'triangle',0,.07),good:()=>[523,659,784].forEach((f,k)=>tone(f,.18,'triangle',k*.1)),bad:()=>{tone(240,.18,'sawtooth',0,.07);tone(180,.25,'sawtooth',.12,.07)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.3,'triangle',k*.12)),ai:()=>[880,1175,1568].forEach((f,k)=>tone(f,.12,'sine',k*.06,.06))};
 const mb=document.getElementById('mute');
 const drawMute=()=>{mb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;mb.setAttribute('aria-pressed',muted)};
 mb.onclick=()=>{muted=!muted;drawMute()};drawMute();
@@ -293,7 +325,7 @@ function drawTrail(){
 function bumpXP(to){const el=document.getElementById('xp'),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const setStreak=()=>document.getElementById('streak').textContent=streak;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const linesHTML=(a,b,hl)=>`<ol class="lines">${LINES.slice(a-1,b).map((t,k)=>{const n=a+k;return `<li class="ln${hl&&n>=hl[0]&&n<=hl[1]?' hl':''}" data-n="${n}"><span class="no${n%5===0?' five':''}" ${n%5===0?'':'aria-hidden="true"'}>${n%5===0?n:''}</span>${t}</li>`}).join('')}</ol>`;
+const linesHTML=(a,b,hl)=>`<ol class="lines${markOn?' marking':''}">${LINES.slice(a-1,b).map((t,k)=>{const n=a+k;return `<li class="ln${hl&&n>=hl[0]&&n<=hl[1]?' hl':''}${marks.has(n)?' mk':''}" data-n="${n}"><span class="no${n%5===0?' five':''}" ${n%5===0?'':'aria-hidden="true"'}>${n%5===0?n:''}</span>${t}</li>`}).join('')}</ol>`;
 const AI_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
 
 /* ---------- start ---------- */
@@ -321,6 +353,7 @@ function read(){
  app.innerHTML=`<article class="card story enter">
   <svg class="moon" width="74" height="74" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#1f0d1a" stroke-width="4" stroke-linejoin="round"><path d="M18 64h64v22H18z" fill="#c9a26b"/><path d="M14 64l36-26 36 26z" fill="#e8609c"/><rect x="40" y="70" width="20" height="16" fill="#ffcf3a"/><path d="M50 24a12 12 0 1 0 12-12 9 9 0 0 1-12 12z" fill="#ffcf3a"/></g></svg>
   <h2>${TITLE}</h2><p class="by">מעשייה מחלם · 40 שורות · 6 פסקאות</p>
+  ${mkBar()}
   ${PARAS.map((p,i)=>`<section class="para" aria-label="פסקה ${i+1}">
    <div class="ptag"><span>פסקה ${i+1}</span>שורות ${p[0]}–${p[1]}</div>
    ${linesHTML(p[0],p[1])}
@@ -359,7 +392,7 @@ function aiSummary(b){
 /* story drawer */
 function peek(l){
  drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="הסיפור"><div class="pane">
-  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
+  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button>${mkBar()}</div>
   ${PARAS.map((p,i)=>`<p style="margin:12px 0 2px;font-weight:800;color:#e8609c;font-size:14px">פסקה ${i+1}</p>${linesHTML(p[0],p[1],l)}`).join('')}</div></div>`;
  const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
  const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
@@ -491,6 +524,7 @@ function summary(){
  if(stars>=2)setTimeout(()=>{confetti(140);sfx.win()},900);
  scrollTo(0,0);
 }
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');setHH();if(window.ResizeObserver)new ResizeObserver(setHH).observe(document.querySelector('header'));else addEventListener('resize',setHH);
 document.getElementById('restart').onclick=home;
 home();
 }
