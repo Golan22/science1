@@ -113,11 +113,18 @@ dialog.pop[open]{animation:ttpop .4s cubic-bezier(.2,1.4,.4,1)}
 .ttable th small{display:block;font-family:Rubik,sans-serif;font-size:11px;color:var(--sun)}
 @media(max-width:700px){dialog.pop{width:96vw;height:74vh}.ttwrap{padding:8px 6px}.ttable{border-spacing:2px}.ttable .n{display:none}.ttable th{font-size:13px;padding:4px 1px}.ttable td{font-size:11px;padding:2px 1px;border-width:1.5px;border-radius:7px;overflow-wrap:anywhere;letter-spacing:-.2px}.tttab{font-size:17px}}
 
-.links{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 4px}
-.lk-t{font-size:13.5px;font-weight:700;color:#a9c9b8}
-.lk{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.35);border-radius:99px;padding:2px 12px 2px 6px;font-size:14px;font-weight:700;text-decoration:none;transition:background .15s,border-color .15s}
-.lk:hover,.lk:focus-visible{background:rgba(255,255,255,.2);border-color:#fff}
-.lk img{width:20px;height:20px;border-radius:5px;background:#fff;padding:1px;flex:none}
+.ttbtn.lk{text-decoration:none;transform:rotate(-1deg)}
+.ttbtn.lk img{width:18px;height:18px;border-radius:4px;flex:none}
+.ttbtn.lk .ext{opacity:.55;flex:none}
+.ext-t{font-size:13.5px;font-weight:700;color:#a9c9b8;margin-inline-start:6px}
+@media(max-width:600px){
+ .pills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+ .pills .kicker{grid-column:1/-1;justify-self:start}
+ .ext-t{display:none}
+ .pills .ttbtn{flex-direction:column;justify-content:center;gap:4px;min-height:66px;padding:8px 4px;border-radius:14px;transform:none;font-size:12px;line-height:1.2;text-align:center;position:relative}
+ .pills .ttbtn svg:not(.ext),.pills .ttbtn img{width:22px;height:22px}
+ .pills .ttbtn .ext{position:absolute;top:5px;left:5px;width:10px;height:10px}
+}
 .toprow{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:6px}
 .logo{height:clamp(44px,5vw,60px);width:auto}
 .cdown{display:inline-flex;align-items:center;gap:12px;background:none;border:0;padding:0;cursor:pointer;color:#fff;font:inherit;text-align:right}
@@ -236,11 +243,7 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
 <main>
   <!-- all folders -->
   <section id="v-home">
-    <div class="toprow"><div class="pills"><span class="kicker">כיתה ד׳2 · נגבה</span><button class="ttbtn" id="ttOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>מערכת שעות</button><button class="ttbtn" id="exOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>לוח מבחנים</button></div><button class="cdown" id="cdown" type="button" hidden aria-haspopup="dialog"><svg class="watch" viewBox="0 0 100 112" aria-hidden="true"><rect x="40" y="2" width="20" height="12" rx="4" fill="#ff6b5a" stroke="#0d1b12" stroke-width="4"/><path d="M78 26l8-8" stroke="#0d1b12" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="64" r="44" fill="#fff" stroke="#0d1b12" stroke-width="6"/><circle cx="50" cy="64" r="36" fill="none" stroke="#ffcf3a" stroke-width="5" stroke-dasharray="4 8.6"/><text id="cdNum" x="50" y="64" text-anchor="middle" dominant-baseline="central">0</text></svg><span class="cdtxt"><b id="cdLbl">ימים למבחן הבא</b><small id="cdSub"></small></span></button></div>
-    <nav class="links" aria-label="קישורים מועילים"><span class="lk-t">קישורים מועילים:</span>
-      <a class="lk" href="https://classroom.google.com/" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=classroom.google.com&amp;sz=64" width="20" height="20" alt="" loading="lazy" onerror="this.remove()">Google Classroom</a>
-      <a class="lk" href="https://pro.galim.org.il/?lang=he" target="_blank" rel="noopener"><img src="https://www.google.com/s2/favicons?domain=pro.galim.org.il&amp;sz=64" width="20" height="20" alt="" loading="lazy" onerror="this.remove()">אתר גלים פרו</a>
-    </nav>
+    <div class="toprow"><div class="pills"><span class="kicker">כיתה ד׳2 · נגבה</span><button class="ttbtn" id="ttOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>מערכת שעות</button><button class="ttbtn" id="exOpen" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13l2 2 4-4"/></svg>לוח מבחנים</button><span class="ext-t" aria-hidden="true">קישורים חיצוניים:</span><a class="ttbtn lk" href="https://classroom.google.com/" target="_blank" rel="noopener" aria-label="Google Classroom (קישור חיצוני, נפתח בלשונית חדשה)"><img src="https://www.google.com/s2/favicons?domain=classroom.google.com&amp;sz=64" width="18" height="18" alt="" loading="lazy" onerror="this.remove()"><span class="lt">Google Classroom</span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a class="ttbtn lk" href="https://pro.galim.org.il/?lang=he" target="_blank" rel="noopener" aria-label="אתר גלים פרו (קישור חיצוני, נפתח בלשונית חדשה)"><img src="https://www.google.com/s2/favicons?domain=pro.galim.org.il&amp;sz=64" width="18" height="18" alt="" loading="lazy" onerror="this.remove()"><span class="lt">אתר גלים פרו</span><svg class="ext" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><button class="cdown" id="cdown" type="button" hidden aria-haspopup="dialog"><svg class="watch" viewBox="0 0 100 112" aria-hidden="true"><rect x="40" y="2" width="20" height="12" rx="4" fill="#ff6b5a" stroke="#0d1b12" stroke-width="4"/><path d="M78 26l8-8" stroke="#0d1b12" stroke-width="6" stroke-linecap="round"/><circle cx="50" cy="64" r="44" fill="#fff" stroke="#0d1b12" stroke-width="6"/><circle cx="50" cy="64" r="36" fill="none" stroke="#ffcf3a" stroke-width="5" stroke-dasharray="4 8.6"/><text id="cdNum" x="50" y="64" text-anchor="middle" dominant-baseline="central">0</text></svg><span class="cdtxt"><b id="cdLbl">ימים למבחן הבא</b><small id="cdSub"></small></span></button></div>
     <h1>חזרות למבחנים <em>כיתה ד׳2 נגבה</em></h1>
     <p class="lead">כל החזרות במקום אחד. בוחרים תיקייה, פותחים, ומתחילים לשחק וללמוד.</p>
     <div class="shelf">
