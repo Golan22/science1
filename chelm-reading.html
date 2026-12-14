@@ -71,10 +71,12 @@ main{max-width:980px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .ln .no{position:absolute;inset-inline-start:0;top:0;width:30px;text-align:center;font-size:12.5px;font-weight:800;color:#b48ba3;font-variant-numeric:tabular-nums}
 .ln .no.five{color:var(--ink);background:var(--pink);border:2px solid var(--ink);border-radius:8px;line-height:1.5;margin-top:3px}
 .ln.hl{background:#dcefff;border-radius:6px;box-shadow:0 0 0 3px #dcefff}
-.ln.mk{background:linear-gradient(transparent 12%,#fff06a 12%,#ffe94a 88%,transparent 88%);border-radius:4px}
+.w.mk,.sp.mk{background:linear-gradient(transparent 10%,#fff06a 10%,#ffe94a 90%,transparent 90%)}
+.w.mk.s0{border-start-start-radius:5px;border-end-start-radius:5px}.w.mk.s1{border-start-end-radius:5px;border-end-end-radius:5px}
 .ln.hl.mk{box-shadow:0 0 0 3px #dcefff}
-.marking .ln{cursor:pointer}
-.marking .ln:hover{outline:2px dashed #e8609c;outline-offset:1px;border-radius:4px}
+.marking .ln{touch-action:none;-webkit-user-select:none;user-select:none}
+.marking .w{cursor:text}
+.marking .w:hover{box-shadow:inset 0 -3px 0 #e8609c}
 .mkbar{position:sticky;top:var(--hh,96px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--paper);padding:8px 0 10px;margin-bottom:4px;border-bottom:2.5px dashed #ead7e1}
 .mkbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:15.5px;box-shadow:3px 3px 0 var(--ink)}
 .mkbtn svg{width:20px;height:20px}
@@ -282,26 +284,52 @@ const Q=[
 const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost'),drawerHost=document.getElementById('drawerHost');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=(n,p)=>{try{window.track&&track(n,Object.assign({game:'chelm-reading'},p||{}))}catch(e){}};
-let qi=-1,R=[],xp=0,streak=0,best=0,muted=false,st={},mine=load(),markOn=false,marks=loadMarks();
-function loadMarks(){try{return new Set(JSON.parse(localStorage.getItem('chelm-marks')||'[]'))}catch(e){return new Set()}}
-function saveMarks(){try{localStorage.setItem('chelm-marks',JSON.stringify([...marks]))}catch(e){}}
+let qi=-1,R=[],xp=0,streak=0,best=0,muted=false,st={},mine=load(),markOn=false;
+/* marker: every word is a span; marks are word ids (line*100 + word index), kept in the browser */
+const WORDS=LINES.map(t=>t.split(' '));
+const ORDER=[];WORDS.forEach((ws,k)=>ws.forEach((w,i)=>ORDER.push((k+1)*100+i)));
+const POS=new Map(ORDER.map((id,k)=>[id,k]));
+let marks=loadMarks();
+function loadMarks(){try{const v=localStorage.getItem('chelm-marks2');if(v)return new Set(JSON.parse(v));
+  const old=JSON.parse(localStorage.getItem('chelm-marks')||'[]'),m=new Set();old.forEach(n=>WORDS[n-1]&&WORDS[n-1].forEach((w,i)=>m.add(n*100+i)));return m}catch(e){return new Set()}}
+function saveMarks(){try{localStorage.setItem('chelm-marks2',JSON.stringify([...marks]));localStorage.removeItem('chelm-marks')}catch(e){}}
 const MK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z" fill="#ffe94a"/><path d="M12.5 6.5l5 5"/><path d="M3 22h8" stroke-linecap="round"/></svg>';
+const HINT_ON='<b>המרקר פעיל:</b> הקישו על מילה כדי לסמן אותה, או גררו על כמה מילים ברצף. הקשה על מילה מסומנת מוחקת. (כדי לגלול – גוללים מהשוליים)';
+const HINT_OFF='רוצים לסמן מילים חשובות? בחרו במרקר.';
 const mkBar=()=>`<div class="mkbar"><button class="mkbtn mk-toggle" type="button" aria-pressed="${markOn}">${MK_ICON}מרקר</button>
  <button class="mkbtn mk-clear" type="button" ${marks.size?'':'disabled'}>🧽 מחיקת הסימונים</button>
- <span class="mkhint">${markOn?'<b>המרקר פעיל:</b> הקישו על שורה כדי לסמן אותה, והקשה נוספת מוחקת.':'רוצים לסמן שורות חשובות? בחרו במרקר.'}</span></div>`;
+ <span class="mkhint">${markOn?HINT_ON:HINT_OFF}</span></div>`;
+function paintMarks(){
+ document.querySelectorAll('.w').forEach(w=>{const id=+w.dataset.w,on=marks.has(id);w.classList.toggle('mk',on);
+  w.classList.toggle('s0',on&&!marks.has(id-1));w.classList.toggle('s1',on&&!marks.has(id+1))});
+ document.querySelectorAll('.sp').forEach(sp=>{const id=+sp.dataset.s;sp.classList.toggle('mk',marks.has(id)&&marks.has(id+1))});
+}
 function syncMarks(){
  document.querySelectorAll('.lines').forEach(l=>l.classList.toggle('marking',markOn));
- document.querySelectorAll('.ln').forEach(li=>li.classList.toggle('mk',marks.has(+li.dataset.n)));
+ paintMarks();
  document.querySelectorAll('.mk-toggle').forEach(b=>b.setAttribute('aria-pressed',markOn));
  document.querySelectorAll('.mk-clear').forEach(b=>b.disabled=!marks.size);
- document.querySelectorAll('.mkhint').forEach(h=>h.innerHTML=markOn?'<b>המרקר פעיל:</b> הקישו על שורה כדי לסמן אותה, והקשה נוספת מוחקת.':'רוצים לסמן שורות חשובות? בחרו במרקר.');
+ document.querySelectorAll('.mkhint').forEach(h=>h.innerHTML=markOn?HINT_ON:HINT_OFF);
 }
 document.addEventListener('click',e=>{
  if(e.target.closest('.mk-toggle')){markOn=!markOn;sfx.tap();syncMarks();T('marker_toggle',{on:markOn});return}
- if(e.target.closest('.mk-clear')){if(!marks.size)return;marks.clear();saveMarks();sfx.off&&sfx.off();syncMarks();return}
- const li=markOn&&e.target.closest('.lines .ln');
- if(li){const n=+li.dataset.n;if(marks.has(n))marks.delete(n);else marks.add(n);saveMarks();sfx.tap();syncMarks()}
+ if(e.target.closest('.mk-clear')){if(!marks.size)return;marks.clear();saveMarks();sfx.off();syncMarks();return}
 });
+/* press on a word, drag across words: everything between the first and the current word is marked (or erased, if the first word was already marked) */
+let mkDrag=null;
+document.addEventListener('pointerdown',e=>{
+ if(!markOn||e.button>0)return;const w=e.target.closest('.lines .w');if(!w)return;
+ e.preventDefault();const id=+w.dataset.w;
+ mkDrag={a:id,last:id,add:!marks.has(id),base:new Set(marks),root:w.closest('.pane')||document};
+ applyRange(id);sfx.tap();
+});
+function applyRange(id){const d=mkDrag;let i=POS.get(d.a),j=POS.get(id);if(i>j)[i,j]=[j,i];
+ marks=new Set(d.base);for(let k=i;k<=j;k++){if(d.add)marks.add(ORDER[k]);else marks.delete(ORDER[k])}paintMarks()}
+document.addEventListener('pointermove',e=>{if(!mkDrag)return;
+ const el=document.elementFromPoint(e.clientX,e.clientY),w=el&&el.closest('.lines .w');
+ if(w&&mkDrag.root.contains(w)){const id=+w.dataset.w;if(id!==mkDrag.last){mkDrag.last=id;applyRange(id)}}});
+const mkEnd=()=>{if(!mkDrag)return;mkDrag=null;saveMarks();syncMarks()};
+document.addEventListener('pointerup',mkEnd);document.addEventListener('pointercancel',mkEnd);
 function load(){try{return JSON.parse(localStorage.getItem('chelm-sum')||'{}')}catch(e){return {}}}
 function save(){try{localStorage.setItem('chelm-sum',JSON.stringify(mine))}catch(e){}}
 
@@ -325,7 +353,8 @@ function drawTrail(){
 function bumpXP(to){const el=document.getElementById('xp'),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const setStreak=()=>document.getElementById('streak').textContent=streak;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const linesHTML=(a,b,hl)=>`<ol class="lines${markOn?' marking':''}">${LINES.slice(a-1,b).map((t,k)=>{const n=a+k;return `<li class="ln${hl&&n>=hl[0]&&n<=hl[1]?' hl':''}${marks.has(n)?' mk':''}" data-n="${n}"><span class="no${n%5===0?' five':''}" ${n%5===0?'':'aria-hidden="true"'}>${n%5===0?n:''}</span>${t}</li>`}).join('')}</ol>`;
+const wordsHTML=n=>WORDS[n-1].map((w,i,arr)=>{const id=n*100+i;return `<span class="w" data-w="${id}">${w}</span>`+(i<arr.length-1?`<span class="sp" data-s="${id}"> </span>`:'')}).join('');
+const linesHTML=(a,b,hl)=>`<ol class="lines${markOn?' marking':''}">${LINES.slice(a-1,b).map((t,k)=>{const n=a+k;return `<li class="ln${hl&&n>=hl[0]&&n<=hl[1]?' hl':''}" data-n="${n}"><span class="no${n%5===0?' five':''}" ${n%5===0?'':'aria-hidden="true"'}>${n%5===0?n:''}</span>${wordsHTML(n)}</li>`}).join('')}</ol>`;
 const AI_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
 
 /* ---------- start ---------- */
@@ -369,6 +398,7 @@ function read(){
  app.querySelectorAll('.aibtn').forEach(b=>b.onclick=()=>aiSummary(b));
  document.getElementById('toq').onclick=()=>{qi=0;show()};
  fitLines();if(document.fonts)document.fonts.ready.then(fitLines);
+ paintMarks();
  scrollTo(0,0);
 }
 /* desktop: shrink the story font a little if any line would overflow, so every line stays one line */
@@ -394,6 +424,7 @@ function peek(l){
  drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="הסיפור"><div class="pane">
   <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button>${mkBar()}</div>
   ${PARAS.map((p,i)=>`<p style="margin:12px 0 2px;font-weight:800;color:#e8609c;font-size:14px">פסקה ${i+1}</p>${linesHTML(p[0],p[1],l)}`).join('')}</div></div>`;
+ paintMarks();
  const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
  const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
  d.onclick=e=>{if(e.target===d)close()};document.getElementById('dclose').onclick=close;document.getElementById('dclose').focus();
