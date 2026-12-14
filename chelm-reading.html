@@ -402,6 +402,8 @@ function peek(l){
 
 /* ---------- questions ---------- */
 const LET=['א','ב','ג','ד'];
+/* answer order is shuffled every time a question is shown, so the right answer is never in a fixed place */
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
 function show(){
  app.classList.remove('wide');clearDrags();sheetHost.innerHTML='';drawTrail();
  const q=Q[qi];st={locked:false};
@@ -409,7 +411,7 @@ function show(){
  let body='';
  if(q.t==='mc'){
   st.sel=null;
-  body=`${q.quote?`<p class="quote">${q.quote}</p>`:''}<div class="opts" role="radiogroup">${q.o.map((o,k)=>`<button class="opt" role="radio" aria-checked="false" data-k="${k}"><span class="let">${LET[k]}</span><span>${o}</span></button>`).join('')}</div>`;
+  body=`${q.quote?`<p class="quote">${q.quote}</p>`:''}<div class="opts" role="radiogroup">${shuffle(q.o.map((o,k)=>k)).map((k,pos)=>`<button class="opt" role="radio" aria-checked="false" data-k="${k}"><span class="let">${LET[pos]}</span><span>${q.o[k]}</span></button>`).join('')}</div>`;
  }else{
   st.place={};const ans=q.pairs.map((p,k)=>({k,txt:p[1]}));for(let k=ans.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[ans[k],ans[j]]=[ans[j],ans[k]]}
   if(ans.every((a,k)=>a.k===k)&&ans.length>1)ans.push(ans.shift());
