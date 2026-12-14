@@ -179,6 +179,7 @@ svg.art{position:absolute;top:16px;left:18px;width:70px;height:70px}
 .b .tag{background:var(--sun)}.b .go{background:var(--lime)}
 .c .tag{background:#efe3ff}.c .go{background:#fff}
 .d .tag{background:#ffd9d2}.d .go{background:var(--coral);color:#fff}
+.l1 .tag{background:#ffe0ee}.l1 .go{background:#ff9ec4}.l1 h2{margin-left:76px}
 .e1 .tag{background:#eaf6d8}.e1 .go{background:#7cc142}
 .e2 .tag{background:#efe3ff}.e2 .go{background:#7a4cc0;color:#fff}
 .e1 h2,.e2 h2{margin-left:76px}
@@ -255,16 +256,17 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
           </div>
         </div>
       </a>
-      <button class="folder f-lang" type="button" aria-label="תיקייה: שפה – ריקה בינתיים">
+      <a class="folder f-lang" href="#lang" data-open="lang" aria-label="תיקייה: שפה – משחק אחד">
         <div class="fold">
           <div class="fback"></div>
-          <div class="empty-in" aria-hidden="true"><span>ריקה בינתיים…</span></div>
+          <div class="papers" aria-hidden="true">
+          </div>
           <div class="ffront">
             <div class="label"><b>שפה</b></div>
-            <span class="soon">בקרוב</span>
+            <span class="count">משחק אחד בפנים</span>
           </div>
         </div>
-      </button>
+      </a>
       <a class="folder f-eng" href="#english" data-open="english" aria-label="תיקייה: English – 2 משחקים">
         <div class="fold">
           <div class="fback"></div>
@@ -398,6 +400,25 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
         <h2>משימת <bdi>Legendary</bdi> 2</h2>
         <p>אותו חומר עם דוגמאות חדשות, ודגש על <bdi>Yes, I do</bdi> מול <bdi>Yes, we are</bdi>, ועל <bdi>There is</bdi> מול <bdi>There are</bdi>.</p>
         <span class="go">לסיבוב השני</span>
+      </a>
+    </div>
+      </section>
+  <section id="v-lang" hidden>
+    <div class="ohead">
+      <nav class="crumbs" aria-label="ניווט"><a class="back" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>דף הבית</a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><span class="here" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>שפה</span></nav>
+    </div>
+    <div class="otitle">
+      <svg viewBox="0 0 120 96" aria-hidden="true"><g stroke="#10261d" stroke-width="5" stroke-linejoin="round"><path d="M8 22a8 8 0 0 1 8-8h30l10 10h48a8 8 0 0 1 8 8v52a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z" fill="#e86f9f"/><rect x="26" y="18" width="40" height="46" rx="5" fill="#fffaf3" transform="rotate(-6 46 41)"/><rect x="58" y="16" width="40" height="46" rx="5" fill="#fff0f6" transform="rotate(6 78 39)"/><path d="M4 46a6 6 0 0 1 6-7h100a6 6 0 0 1 6 7l-6 38a8 8 0 0 1-8 7H18a8 8 0 0 1-8-7z" fill="#ff9ec4"/></g></svg>
+      <h2>שפה</h2>
+    </div>
+    <p class="lead" style="margin-bottom:0">הבנת הנקרא: קוראים, מסכמים כל פסקה ועונים על שאלות.</p>
+    <div class="grid">
+      <a class="card l1" href="chelm-reading.html" data-date="2026-12-14T15:30">
+        <svg class="art" viewBox="0 0 100 100" aria-hidden="true"><g stroke="#10261d" stroke-width="3" stroke-linejoin="round"><path d="M18 62h64v24H18z" fill="#c9a26b"/><path d="M12 62l38-28 38 28z" fill="#e8609c"/><rect x="40" y="68" width="20" height="18" fill="#ffcf3a"/><path d="M28 30l8-14 8 14z" fill="#d9c7a6"/><path d="M26 30h20v6H26z" fill="#c9a26b"/><path d="M70 22a9 9 0 1 0 9-9 7 7 0 0 1-9 9z" fill="#ffcf3a"/></g></svg>
+        <span class="tag">40 שורות · 15 שאלות</span>
+        <h2>חכמי חלם ואור השמש</h2>
+        <p>מעשייה מצחיקה מחלם: מסכמים כל פסקה (עם כפתור סיכום AI לבדיקה), ואז שאלות אמריקאיות, גרירה, פירוש מילים, "למי הכוונה?" ומוסר השכל.</p>
+        <span class="go">לקרוא ולהבין</span>
       </a>
     </div>
       </section>
