@@ -277,7 +277,7 @@ function hud(){
  ctx.fillStyle='rgba(11,15,26,.7)';ctx.fillRect(0,0,W,12);
  for(let k=0;k<3;k++)ICON.heart(4+k*9,3,k<S.hearts);
  ICON.coin(34,2,0);ctx.font='bold 8px Rubik, Arial';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('×'+S.coins,42,9);
- const m=Math.floor(S.cam/8);ctx.textAlign='left';ctx.direction='rtl';ctx.fillText(m+' מ׳',W-4,9);ctx.direction='ltr';ctx.textAlign='left';
+ const m=Math.floor(S.cam/8);ctx.textAlign='right';ctx.direction='rtl';ctx.fillText(m+' מ׳',W-4,9);ctx.direction='ltr';ctx.textAlign='left';
  let ix=72;const bar=(v,max,col)=>{ctx.fillStyle='#3a3f55';ctx.fillRect(ix+12,5,14,3);ctx.fillStyle=col;ctx.fillRect(ix+12,5,Math.round(14*v/max),3)};
  if(S.umb){ctx.save();ctx.translate(ix,1);ctx.scale(.9,.9);ICON.umbrella(0,0);ctx.restore();bar(S.umb,8,'#e8609c');ix+=30}
  if(S.coat){ctx.save();ctx.translate(ix,1);ctx.scale(.9,.9);ICON.coat(0,0);ctx.restore();ix+=14}
