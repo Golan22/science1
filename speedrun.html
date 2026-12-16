@@ -5,7 +5,7 @@
 <script src="ga.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ספידראן של רון</title>
+<title>Speedrun מדעים</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +117,7 @@ a.crumb span{display:inline!important}
 <header><div class="hrow">
   <a class="btn white hb" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><a class="btn white hb crumb" href="./#science-29-11" aria-label="לתיקיית מדעים" title="תיקיית מדעים"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>מדעים</span></a>
   <button class="btn sun hb" id="restart" aria-label="התחלה מחדש" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
-  <span class="ttl">ספידראן של רון</span>
+  <span class="ttl">Speedrun מדעים</span>
   <button class="mute" id="mute" aria-pressed="false" aria-label="השתקת צלילים"></button>
 </div></header>
 <main id="app"></main>
@@ -143,7 +143,7 @@ const S=[
 ];
 const PEN=5000;
 const GR=[[97,"A+","#c6f432"],[93,"A","#c6f432"],[90,"A-","#c6f432"],[87,"B+","#9be7ff"],[83,"B","#9be7ff"],[80,"B-","#9be7ff"],[77,"C+","#ffcf3a"],[73,"C","#ffcf3a"],[70,"C-","#ffcf3a"],[60,"D","#ffa16b"],[0,"F","#ff6b57"]];
-const MSG={A:"וואו רון! אלוף הספידראן – אתה מוכן למבחן!",B:"יפה מאוד רון! עוד סיבוב קטן ואתה ב-A.",C:"לא רע! תעבור על הטעויות ונסה לשבור את השיא.",D:"כדאי לחזור על הטעויות ולנסות שוב – אתה תשתפר!",F:"זה רק אימון! תקרא את ההסברים ונסה שוב."};
+const MSG={A:"וואו! אלופי הספידראן – אתם מוכנים למבחן!",B:"יפה מאוד! עוד סיבוב קטן ואתם ב-A.",C:"לא רע! עברו על הטעויות ונסו לשבור את השיא.",D:"כדאי לחזור על הטעויות ולנסות שוב – אתם תשתפרו!",F:"זה רק אימון! קראו את ההסברים ונסו שוב."};
 const app=document.getElementById('app'),fx=document.getElementById('fx');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let deck=[],i=0,res=[],t0=0,pen=0,raf=0,running=false,busy=false,muted=false,timers=[];
@@ -151,7 +151,7 @@ const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.random(
 const fmt=ms=>{const s=ms/1000,m=Math.floor(s/60);return (m?m+':'+String(Math.floor(s%60)).padStart(2,'0'):Math.floor(s))+'.'+Math.floor((ms%1000)/100)};
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 const clearAll=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);running=false;busy=false;document.querySelector('.cd')?.remove()};
-const store={get(){try{return JSON.parse(localStorage.getItem('ron-speedrun')||'null')}catch(e){return null}},set(v){try{localStorage.setItem('ron-speedrun',JSON.stringify(v))}catch(e){}}};
+const store={get(){try{return JSON.parse((localStorage.getItem('science-speedrun')||localStorage.getItem('ron-speedrun'))||'null')}catch(e){return null}},set(v){try{localStorage.setItem('science-speedrun',JSON.stringify(v))}catch(e){}}};
 
 /* sound */
 let ac=null;
