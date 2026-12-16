@@ -20,6 +20,8 @@
 body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(198,244,50,.09) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
 .wx{background:#0a1610;border-bottom:3px solid #000;color:#e8f3ec;font-size:14px}
 .wx[hidden]{display:none}
+.wx{cursor:pointer;transition:background .2s}.wx:hover{background:#0f2018}
+.wx .egg{display:inline-block;font-size:12px;opacity:.35;transition:opacity .2s,transform .2s}.wx:hover .egg{opacity:1;transform:scale(1.25) rotate(-10deg)}
 .wxin{max-width:1160px;margin:0 auto;padding:6px max(4vw,16px);display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .wxcity{font-weight:700;color:#c6f432}
 .wxday{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -236,12 +238,13 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
     <div class="exhead" id="exHead"></div><div class="ttwrap exwrap"><div id="exBody"></div></div>
   </div>
 </dialog>
-<div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון">
+<div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון" title="רגע… מה קורה אם לוחצים כאן? 🎮">
   <div class="wxin">
     <span class="wxcity">ראשון לציון</span>
     <span class="wxday" id="wxToday"></span>
     <span class="wxday" id="wxTom"></span>
     <span class="wxtip" id="wxTip"></span>
+    <span class="egg" aria-hidden="true">🎮</span>
     <a class="wxsrc" href="https://open-meteo.com/" target="_blank" rel="noopener">נתונים: Open-Meteo</a>
   </div>
 </div>
@@ -624,6 +627,10 @@ const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Jerusalem'});
 if(cached&&Date.now()-cached.at<36e5&&cached.j.daily&&cached.j.daily.time[0]===today)render(cached.j);
 else fetch(URL).then(r=>r.ok?r.json():Promise.reject()).then(j=>{render(j);try{localStorage.setItem(KEY,JSON.stringify({at:Date.now(),j}))}catch(e){}}).catch(()=>{if(cached)render(cached.j)});
 }
+/* easter egg: the weather strip opens a secret rain game */
+{const wx=document.getElementById('wx');wx.setAttribute('role','link');wx.tabIndex=0;
+ const go=e=>{if(e.target.closest('a'))return;try{window.track&&track('easter_egg',{from:'weather'})}catch(_){}location.href='weather.html'};
+ wx.addEventListener('click',go);wx.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});}
 </script>
 </body>
 </html>
