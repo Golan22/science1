@@ -197,12 +197,14 @@ main{max-width:980px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .bookcall b{display:block;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(19px,2.6vw,24px);line-height:1.15}
 .bookcall span{font-size:14.5px;color:#4d3a47}
 .sechead{margin:18px 0 0;font-size:22px;color:#b2306d}
-.para.book{grid-template-columns:1fr}
+.para.book{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.ptext{margin:0;font-size:clamp(16.5px,1.9vw,18.5px);line-height:1.8}
+@media(max-width:760px){.para.book{grid-template-columns:1fr}}
 .para.book .sumbox{max-width:none}
 .opt .let.box{border-radius:8px;font-size:20px;background:#fff}
 .psum{border:2.5px solid #ead7e1;border-radius:14px;padding:8px 12px;margin:8px 0;background:#fff}
 .psum.on{border-color:var(--ink);background:#fff7d1;box-shadow:3px 3px 0 var(--ink)}
-.psum small{color:var(--mute)}.psum p{margin:4px 0 0;font-size:15.5px}
+.psum small{color:var(--mute)}.psum p{margin:4px 0 0;font-size:16.5px;line-height:1.7}
 /* breadcrumbs */
 .crumb-sep{display:inline-flex;align-items:center;opacity:.75;margin:0 -2px}.crumb-sep svg{width:18px;height:18px}
 a.crumb span{display:inline!important}
@@ -251,7 +253,7 @@ const Q=[
  {t:'mc',q:'בפסקה 2 כתוב: "לכן, הם החליטו להוביל מיזם". למי הכוונה במילה "הם"?',l:[2,2],o:['לאנשים עם מוגבלויות','לתלמידי כיתה ד׳','למורים','לאורן'],a:1,why:'המשפט שלפניו מדבר על <b>התלמידים</b> שגילו שהתשובה שלילית – הם אלה שהחליטו להוביל את המיזם.'},
  {t:'drag',q:'גררו כל מושג מהכתבה אל ההסבר שלו.',sub:'אפשר גם להקיש על כרטיס ואחר כך על המקום שלו.',l:[2,6],pairs:[['פרויקט שיוזמים כדי לשנות או לשפר משהו','מיזם'],['כתב של נקודות בולטות, שקוראים אותו במגע','כתב ברייל'],['קושי בגוף או בחושים שמקשה לעשות דברים','מוגבלות'],['הסברים מוקלטים שאפשר לשמוע','הנגשה קולית']],why:'<b>מיזם</b> = פרויקט ליוזמה. <b>כתב ברייל</b> = נקודות בולטות שקוראים במגע. <b>מוגבלות</b> = קושי בגוף או בחושים. <b>הנגשה קולית</b> = הסברים שאפשר לשמוע.'},
  {t:'mc',q:'מה היה הרעיון הראשון של התלמידים?',l:[3,3],o:['לבנות שביל אופניים','להציב בחורשה שלטים בכתב ברייל','לשתול עוד עצי פרי','לצלם סרט על החורשה'],a:1,why:'בפסקה 3 התלמידים החליטו <b>להציב שלטים עם מידע בכתב ברייל</b>, ואפילו הכינו שלט.'},
- {t:'mc',q:'מי הוא אורן בליצבלאו?',l:[4,4],o:['המורה למדעים','עיוור, נכה צה״ל ואלוף עולם בתחרויות איש־הברזל לנכים','הגנן של החורשה','ראש העירייה'],a:1,why:'בפסקה 4 אחת התלמידות מסבירה שאורן הוא <b>עיוור, נכה צה״ל ואלוף העולם באיש־הברזל לנכים</b>.'},
+ {t:'mc',q:'מי הוא אורן בליצבלאו?',l:[4,4],o:['המורה למדעים','עיוור, נכה צה״ל ואלוף עולם בתחרויות איש־הברזל לנכים','הגנן של החורשה','ראש העירייה'],a:1,why:'בפסקה 4 כתוב שאורן הוא <b>עיוור, נכה צה״ל ואלוף העולם באיש־הברזל לנכים</b>.'},
  {t:'mc',q:'איזו טעות גילו התלמידים בשיחה עם אורן?',l:[4,4],o:['שהחורשה סגורה בשבת','שרוב האנשים עם מוגבלות ראייה לא משתמשים בכתב ברייל, אלא באפליקציות שמקריאות בקול','שהשלט היה כתוב בשגיאות','שאורן לא אוהב חורשות'],a:1,why:'אורן סיפר ש<b>רוב האנשים עם מוגבלות ראייה לא משתמשים בברייל</b> – הם משתמשים באפליקציות שמקריאות טקסטים בקול.'},
  {t:'multi',q:'סמנו את כל המשפטים הנכונים לפי הכתבה.',sub:'יכולה להיות יותר מתשובה נכונה אחת.',l:[3,6],o:['התלמידים למדו כתב ברייל והכינו שלט','אורן התאמן בפארק ליד בית הספר','אחרי הטעות התלמידים ויתרו על המיזם','בסוף נוצרו בחורשה שלטים קוליים','החורשה נמצאת בירושלים'],a:[0,1,3],why:'התלמידים <b>למדו ברייל והכינו שלט</b> (פסקה 3), אורן <b>התאמן בפארק ליד בית הספר</b> (פסקה 4), ובסוף נוצרו <b>שלטים קוליים</b> (פסקה 6). הם לא ויתרו, והחורשה נמצאת בהרצליה.'},
  {t:'mc',q:'התלמידים אמרו שהתאכזבו, אבל "לא התייאשו". מה זה מלמד עליהם?',l:[4,5],o:['שהם כועסים על אורן','שהם ממשיכים לנסות גם אחרי אכזבה','שהם רוצים לעזוב את המיזם','שהם לא הבינו את אורן'],a:1,why:'<b>לא להתייאש</b> = להמשיך לנסות. התלמידים לא ויתרו – הם חיפשו פתרון חדש.'},
@@ -261,6 +263,8 @@ const Q=[
  {t:'mc',q:'מה המסר החשוב של הכתבה?',l:[5,6],o:['כתב ברייל הוא הכתב הכי חשוב','כשרוצים לעזור למישהו, כדאי לשאול אותו ולשתף אותו בתכנון','לא כדאי לצאת מבית הספר','כל חורשה צריכה עצי רימון'],a:1,why:'התלמידים אומרים שכשרוצים לסייע למישהו <b>כדאי להתייעץ איתו קודם</b>, לשתף אותו ולשמוע מה הוא צריך.'}];
 
 const LINES=[];
+/* the text, retold in our own words (paragraph by paragraph, like the book) */
+const PTEXT=["הכול התחיל בשיעור מדעים. תלמידי שכבת ד׳ בבית הספר \"יצחק שמיר\" בהרצליה קיבלו משימה: לצאת ולחקור את הסביבה הקרובה. הסיור הביא אותם לחורשת טנא, בפארק שליד בית הספר. זו לא חורשה רגילה – זו חורשת מאכל. יש בה עצי פרי כמו רימון, שקד, אפרסמון ודובדבן, וגם צמחי תבלין ריחניים. הילדים טעמו מהפירות, נהנו מהשקט ולמדו על הצמחים ועל בעלי החיים שחיים שם.", "באותם ימים למדו בכיתה על הזכויות של אנשים עם צרכים מיוחדים, למשל אנשים עיוורים או כבדי ראייה. אחד התלמידים שאל: \"האם גם אנשים עם מוגבלות יכולים לבקר בחורשה וליהנות ממנה?\" הם בדקו וגילו שהתשובה היא לא. החורשה ציבורית, כלומר שייכת לכולם – אז לא הוגן שרק חלק מהאנשים יוכלו ליהנות ממנה. לכן, הם החליטו להוביל מיזם: להנגיש את החורשה לכל האנשים, ובמיוחד לאנשים עם מוגבלות ראייה.", "כל מיזם מתחיל בסיעור מוחות. התלמידים ישבו יחד וחשבו איך אפשר להסביר למבקרים על הצמחים שבחורשה. הרעיון שנבחר: שלטי הסבר בכתב ברייל, כדי שגם כבדי ראייה יוכלו \"לקרוא\" אותם. הם למדו את כתב הברייל, התאמנו, ואפילו הכינו שלט אמיתי. אבל אז קרה משהו שהפך את כל התוכניות.", "התלמידים נפגשו עם אורן בליצבלאו, שמתאמן בפארק ליד בית הספר. אורן הוא עיוור, נכה צה״ל ואלוף העולם בתחרויות איש־הברזל לנכים. הם הזמינו אותו להצטרף למיזם וסיפרו לו על השלטים. ואז הוא הפתיע אותם: רוב האנשים עם מוגבלות ראייה בכלל לא קוראים ברייל! הם משתמשים באפליקציות בטלפון, שמקריאות להם טקסטים בקול. התלמידים התאכזבו – אחרי כל כך הרבה עבודה... אבל הם לא התייאשו.", "מהטעות הזאת למדו התלמידים שיעור חשוב: כשרוצים לעזור למישהו, צריך קודם לשאול אותו. אם מתכננים מיזם בשביל אנשים עם צרכים מיוחדים, כדאי לשתף אותם בתכנון ולשמוע מהם מה באמת מתאים להם – ולא להחליט בשבילם לפי מה שנראה לנו.", "אחרי שהבינו שברייל הוא לא הפתרון, התלמידים המשיכו לעבוד – והפעם יחד עם אורן. הם בחרו בהנגשה קולית: הכינו מפה מפורטת של החורשה, כתבו הסברים על הצמחים והקליטו אותם. את השלטים הקוליים יציבו לאורך השבילים, והם יתחברו לאפליקציה לכבדי ראייה. כך מבקרים עיוורים יוכלו לשמוע הסברים בזמן שהם מטיילים בחורשה."];
 
 const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost'),drawerHost=document.getElementById('drawerHost');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -353,14 +357,14 @@ function home(){
  app.innerHTML=`<section class="hero">
   <span class="kicker">שפה · הבנת הנקרא</span>
   <h1>חורשת טנא – <em>עכשיו כבר לכולם!</em></h1>
-  <p class="rule">פותחים את הספר בעמודים 128–129, מסכמים ועונים על ${Q.length} שאלות</p>
-  <p>כתבה מהספר על תלמידי כיתה ד׳ שרצו להפוך חורשה לנגישה לאנשים עם מוגבלות ראייה – טעו, למדו מהטעות, ולא התייאשו. הטקסט נמצא בספר, בעמודים 128–129, ו־6 הפסקאות ממוספרות שם.</p>
+  <p class="rule">קוראים, מסכמים ועונים על ${Q.length} שאלות</p>
+  <p>כתבה מהספר על תלמידי כיתה ד׳ שרצו להפוך חורשה לנגישה לאנשים עם מוגבלות ראייה – טעו, למדו מהטעות, ולא התייאשו. הטקסט כאן בגרסה מעובדת, ב־6 פסקאות ממוספרות – בדיוק כמו בספר (עמודים 128–129).</p>
   <div class="steps">
-   <div class="stepc"><h3><b class="n">1</b>קוראים בספר</h3><p>פותחים את ספר השפה בעמודים 128–129 וקוראים פסקה אחרי פסקה. הפסקאות ממוספרות בספר.</p></div>
+   <div class="stepc"><h3><b class="n">1</b>קוראים</h3><p>קוראים את הטקסט פסקה אחרי פסקה. ליד כל פסקה כתוב באיזה עמוד היא נמצאת בספר.</p></div>
    <div class="stepc"><h3><b class="n">2</b>מסכמים</h3><p>ליד כל פסקה כותבים במשפט אחד מה קרה בה. אחר כך לוחצים על <b>✨ סיכום AI</b> ובודקים אם הבנו נכון.</p></div>
-   <div class="stepc"><h3><b class="n">3</b>עונים</h3><p>${Q.length} שאלות: אמריקאיות, גרירה, סימון, פירוש מילים, "למי הכוונה?" ומסר. כל שאלה אומרת לאיזו פסקה לחזור בספר.</p></div>
+   <div class="stepc"><h3><b class="n">3</b>עונים</h3><p>${Q.length} שאלות: אמריקאיות, גרירה, סימון, פירוש מילים, "למי הכוונה?" ומסר. בכל שאלה אפשר לחזור לטקסט.</p></div>
   </div>
-  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">פתחתי את הספר – מתחילים</button></section>`;
+  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">מתחילים לקרוא</button></section>`;
  document.getElementById('go').onclick=()=>{sfx.win();T('game_start');document.getElementById('trail').classList.add('on');read()};
  scrollTo(0,0);
 }
@@ -370,17 +374,19 @@ function read(){
  clearDrags();sheetHost.innerHTML='';qi=-1;drawTrail();app.classList.remove('wide');
  let lastHead=null;
  app.innerHTML=`<article class="card story enter">
-  <div class="bookcall"><span class="bk">📘</span><div><b>פתחו את ספר השפה ${PAGES.includes('–')?'בעמודים':'בעמוד'} ${PAGES}</b><span>"${TITLE}"${BYLINE?` · ${BYLINE}`:''}</span></div></div>
-  <p class="by">קראו בספר כל פסקה (המספר שלה כתוב בצד העמוד), וכתבו כאן במשפט אחד מה למדתם ממנה.</p>
+  <h2>${TITLE}</h2>
+  <p class="by">גרסה מעובדת של הטקסט מספר השפה (${PAGES.includes('–')?'עמודים':'עמוד'} ${PAGES}) · ${PARAS.length} פסקאות</p>
+  <p class="by">קראו כל פסקה, וכתבו לידה במשפט אחד מה למדתם ממנה.</p>
   ${PARAS.map((p,i)=>{const h=p[1]&&p[1]!==lastHead?`<h3 class="sechead">${p[1]}</h3>`:'';lastHead=p[1];return `${h}<section class="para book" aria-label="פסקה ${i+1}">
    <div class="ptag"><span>פסקה ${i+1}</span>עמוד ${p[0]} בספר</div>
+   <p class="ptext">${PTEXT[i]}</p>
    <div class="sumbox"><label for="s${i}">מה למדנו מפסקה ${i+1}? סכמו במשפט אחד</label>
     <textarea id="s${i}" data-i="${i}" placeholder="בפסקה הזאת…">${esc(mine[i]||'')}</textarea>
     <button class="aibtn" type="button" data-i="${i}" aria-expanded="false" aria-controls="ai${i}">${AI_ICON}סיכום AI</button>
     <div class="ai" id="ai${i}" hidden aria-live="polite"></div></div>
   </section>`}).join('')}
  </article>
- <div class="readend"><p>סיימתם לקרוא ולסכם? עכשיו ${Q.length} שאלות. בכל שאלה כתוב לאיזו פסקה לחזור בספר.</p>
+ <div class="readend"><p>סיימתם לקרוא ולסכם? עכשיו ${Q.length} שאלות. בכל שאלה אפשר לחזור לטקסט.</p>
   <button class="btn wide sun" id="toq" style="min-height:60px;font-size:22px">לשאלות!</button></div>`;
  app.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{mine[t.dataset.i]=t.value;save()});
  app.querySelectorAll('.aibtn').forEach(b=>b.onclick=()=>aiSummary(b));
@@ -422,11 +428,9 @@ function aiSummary(b){
 
 /* story drawer */
 function peek(l){
- drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="איפה זה בספר"><div class="pane">
-  <div class="ph"><h3>איפה זה בספר?</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
-  <div class="bookcall" style="margin-top:10px"><span class="bk">📘</span><div><b>${l[0]===l[1]?`פסקה ${l[0]}`:`פסקאות ${l[0]}–${l[1]}`}</b><span>עמוד ${[...new Set(PARAS.slice(l[0]-1,l[1]).map(p=>p[0]))].join('–')} בספר · "${TITLE}"</span></div></div>
-  <p style="margin:14px 0 6px;font-weight:800">הסיכומים שלכם:</p>
-  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]}</small><p>${mine[i]&&mine[i].trim()?esc(mine[i]):'<i>עוד לא כתבתם סיכום לפסקה הזאת.</i>'}</p></div>`).join('')}
+ drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="הטקסט"><div class="pane">
+  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
+  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]} בספר</small><p>${PTEXT[i]}</p></div>`).join('')}
  </div></div>`;
  const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
  const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
@@ -457,7 +461,7 @@ function show(){
  }
  app.innerHTML=`<article class="card enter">
   <div class="qhead"><span class="tag st">שאלה ${qi+1} מתוך ${Q.length}</span><span class="tag ref">${ref}</span>
-   <button class="btn white peek" id="peek">📘 איפה בספר?</button></div>
+   <button class="btn white peek" id="peek">📖 לטקסט</button></div>
   <h2 class="q">${q.q}</h2>${q.sub?`<p class="qsub">${q.sub}</p>`:''}
   ${body}
   <div class="act"><button class="btn sun" id="chk" disabled>בדיקה</button></div></article>`;
@@ -538,7 +542,7 @@ function check(){
  if(!ok&&q.t==='drag')wrongLine=`<p>${st.good} מתוך ${q.pairs.length} במקום. הסידור הנכון:</p><ul style="margin:4px 0 8px;padding-inline-start:20px">${q.pairs.map(p=>`<li><b>${p[0]}</b> ← ${p[1]}</li>`).join('')}</ul>`;
  sheetHost.innerHTML=`<div class="sheet ${ok?'good':'low'}" role="dialog" aria-label="משוב"><div class="shh"><h3>${head}</h3><span class="plus">+${pts}</span></div>
   ${wrongLine}<div class="why">${q.why}</div>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn white" id="look">📘 איפה בספר?</button><button class="btn" id="nx" style="flex:1">${last?'לסיכום':'לשאלה הבאה'}</button></div></div>`;
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn white" id="look">📖 לטקסט</button><button class="btn" id="nx" style="flex:1">${last?'לסיכום':'לשאלה הבאה'}</button></div></div>`;
  document.getElementById('look').onclick=()=>peek(q.l);
  const nx=document.getElementById('nx');nx.focus({preventScroll:true});nx.onclick=()=>{if(last)summary();else{qi++;show()}};
 }
@@ -561,7 +565,7 @@ function summary(){
  <section class="sec"><h2>חזרה סופית: מבנה הטקסט</h2><div class="recap">
   ${PARAS.map((p,i)=>`<div class="rc"><h3>${p[2]}</h3><p><b>פסקה ${i+1} · עמ' ${p[0]}.</b> ${p[3]}</p>${mine[i]&&mine[i].trim()?`<p class="mine">הסיכום שלכם: ${esc(mine[i])}</p>`:''}</div>`).join('')}</div>
   <p class="moral" style="margin-top:16px">${MORAL_LABEL}: ${MORAL}</p></section>
- <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב שאלות</button><button class="btn white" id="reread">לחזור לסיכומי הפסקאות</button><a class="btn white" href="./#lang">לתיקיית שפה</a></div>`;
+ <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב שאלות</button><button class="btn white" id="reread">לקרוא שוב את הטקסט</button><a class="btn white" href="./#lang">לתיקיית שפה</a></div>`;
  document.getElementById('again').onclick=()=>{qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();show()};
  document.getElementById('reread').onclick=()=>{R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();read()};
  const ring=document.getElementById('ring'),cnt=document.getElementById('cnt');

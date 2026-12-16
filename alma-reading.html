@@ -197,12 +197,14 @@ main{max-width:980px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .bookcall b{display:block;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(19px,2.6vw,24px);line-height:1.15}
 .bookcall span{font-size:14.5px;color:#4d3a47}
 .sechead{margin:18px 0 0;font-size:22px;color:#b2306d}
-.para.book{grid-template-columns:1fr}
+.para.book{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.ptext{margin:0;font-size:clamp(16.5px,1.9vw,18.5px);line-height:1.8}
+@media(max-width:760px){.para.book{grid-template-columns:1fr}}
 .para.book .sumbox{max-width:none}
 .opt .let.box{border-radius:8px;font-size:20px;background:#fff}
 .psum{border:2.5px solid #ead7e1;border-radius:14px;padding:8px 12px;margin:8px 0;background:#fff}
 .psum.on{border-color:var(--ink);background:#fff7d1;box-shadow:3px 3px 0 var(--ink)}
-.psum small{color:var(--mute)}.psum p{margin:4px 0 0;font-size:15.5px}
+.psum small{color:var(--mute)}.psum p{margin:4px 0 0;font-size:16.5px;line-height:1.7}
 /* breadcrumbs */
 .crumb-sep{display:inline-flex;align-items:center;opacity:.75;margin:0 -2px}.crumb-sep svg{width:18px;height:18px}
 a.crumb span{display:inline!important}
@@ -242,12 +244,12 @@ const MORAL='כשמשהו נראה לא הוגן, אפשר לפעול כדי ל�
 /* l = [first paragraph, last paragraph] */
 const Q=[
  {t:'mc',q:'מהי גלי צה״ל?',l:[1,1],o:['ערוץ טלוויזיה של ילדים','תחנת רדיו שפועלת במסגרת הצבא','שם של מבצע צבאי','להקה של חיילים'],a:1,why:'בפסקה 1 כתוב שתחנת הרדיו <b>גלי צה״ל פועלת במסגרת הצבא</b>.'},
- {t:'mc',q:'מה זה ג׳ינגל (זמריר)?',l:[1,1],o:['שיר ארוך מאוד','קטע פרסומת מוזיקלי קצר שמשודר ברדיו','כלי נגינה','תוכנית חדשות'],a:1,why:'בהסבר שליד הטקסט כתוב: <b>ג׳ינגל (זמריר)</b> הוא קטע פרסומת מוזיקלי קצר, שבדרך כלל משודר ברדיו.'},
- {t:'mc',q:'מה הודיעה תחנת הרדיו בזמן מלחמת חרבות ברזל?',l:[1,1],o:['שהתחנה נסגרת','שמעכשיו גם החיילות יקבלו מקום ברור בג׳ינגל','שהג׳ינגל יהיה ארוך יותר','שיש מגיש חדש'],a:1,why:'התחנה הודיעה שמהיום <b>גם חיילות צה״ל יקבלו ביטוי ברור</b> בג׳ינגל האהוב.'},
+ {t:'mc',q:'מה זה ג׳ינגל (זמריר)?',l:[1,1],o:['שיר ארוך מאוד','קטע פרסומת מוזיקלי קצר שמשודר ברדיו','כלי נגינה','תוכנית חדשות'],a:1,why:'<b>ג׳ינגל (זמריר)</b> הוא קטע מוזיקלי קצר – בפסקה 1 התחנה מציגה את עצמה בעזרתו בין התוכניות.'},
+ {t:'mc',q:'מה הודיעה תחנת הרדיו בזמן מלחמת חרבות ברזל?',l:[1,1],o:['שהתחנה נסגרת','שמעכשיו גם החיילות יקבלו מקום ברור בג׳ינגל','שהג׳ינגל יהיה ארוך יותר','שיש מגיש חדש'],a:1,why:'התחנה הודיעה שמהיום <b>גם החיילות יקבלו מקום ברור</b> בג׳ינגל.'},
  {t:'mc',q:'מה הפריע לעלמה בשידורי הרדיו?',l:[2,2],o:['שהמוזיקה חזקה מדי','שהג׳ינגל פונה רק לחיילים, אף שבצבא יש גם חיילות','שאין שירים בשבילה','שהרדיו לא נקלט ברכב'],a:1,why:'עלמה אמרה שבצבא יש <b>לא רק חיילים אלא גם הרבה חיילות</b>, ולא הגיוני שהשיר פונה רק לבנים.'},
- {t:'mc',q:'בפסקה 2 עלמה מספרת: "אבל לא ענו". מי לא ענה?',l:[2,2],o:['אבא של עלמה','תחנת הרדיו','החיילות','המורה של עלמה'],a:1,why:'אבא כתב את הבקשה בהודעה <b>לתחנת הרדיו</b> – והתחנה היא שלא ענתה.'},
+ {t:'mc',q:'בפסקה 2 עלמה מספרת: "אבל לא ענו". מי לא ענה?',l:[2,2],o:['אבא של עלמה','תחנת הרדיו','החיילות','המורה של עלמה'],a:1,why:'אבא שלח את ההודעה <b>לתחנת הרדיו</b> – והתחנה היא שלא ענתה.'},
  {t:'mc',q:'מה עשו עלמה ואבא כשלא ענו להם?',l:[2,2],o:['ויתרו','אבא הקליט את עלמה ושלח את ההקלטה לתחנה','הפסיקו להאזין לרדיו','כתבו לעיתון'],a:1,why:'כשלא ענו, <b>אבא הקליט את עלמה ושלח לתחנה</b> – הם לא ויתרו.'},
- {t:'drag',q:'גררו כל מילה מהטקסט אל הפירוש שלה.',sub:'כל המילים מפסקה 1. אפשר גם להקיש על כרטיס ואחר כך על המקום שלו.',l:[1,1],pairs:[['עידוד ותמיכה','חיזוק'],['מה שנותנים ועושים למען אחרים','תרומה'],['מזכירים אותך ונותנים לך מקום','לקבל ביטוי'],['שומעים ורואים הרבה','חשופים']],why:'<b>חיזוק</b> = עידוד ותמיכה. <b>תרומה</b> = מה שנותנים למען אחרים. <b>לקבל ביטוי</b> = שמזכירים אותך ונותנים לך מקום. <b>חשופים</b> (לסיפורים) = שומעים ורואים הרבה.'},
+ {t:'drag',q:'גררו כל מילה מהטקסט אל הפירוש שלה.',sub:'אפשר גם להקיש על כרטיס ואחר כך על המקום שלו.',l:[1,2],pairs:[['לעודד ולתמוך','לחזק'],['נותנות ועושות למען אחרים','תורמות'],['אומץ במצבים קשים ומסוכנים','גבורה'],['אנשים ששומעים רדיו','מאזינים']],why:'<b>לחזק</b> = לעודד ולתמוך. <b>תורמות</b> = נותנות ועושות למען אחרים. <b>גבורה</b> = אומץ במצבים קשים. <b>מאזינים</b> = מי ששומע רדיו.'},
  {t:'multi',q:'סמנו את כל המשפטים הנכונים לפי הטקסט.',sub:'יכולה להיות יותר מתשובה נכונה אחת.',l:[2,3],o:['עלמה גרה במושב כפר חיים','האחראי בתחנה סירב לבקשה','הופק ג׳ינגל חדש','עלמה רוצה לתקן עוד דברים','עלמה כתבה בעצמה מכתב ארוך לתחנה'],a:[0,2,3],why:'עלמה מ<b>כפר חיים</b>, הופק <b>ג׳ינגל חדש</b>, והיא <b>רוצה לתקן עוד דברים</b>. האחראי לא סירב – הוא הסכים, ואבא הוא שכתב את ההודעה.'},
  {t:'mc',q:'מה הקשר של פסקה 3 לפסקה 2?',l:[2,3],o:['פסקה 3 מביאה דוגמה למה שתואר בפסקה 2','פסקה 3 מספרת מה קרה אחרי מה שתואר בפסקה 2','פסקה 3 מסבירה למה קרה מה שתואר בפסקה 2','אין קשר'],a:1,why:'בפסקה 2 עלמה שולחת את הבקשה, ובפסקה 3 מסופר <b>מה קרה אחר כך</b>: התחנה הסכימה והפיקה ג׳ינגל חדש.'},
  {t:'drag',q:'סדרו את האירועים לפי הסדר שבו קרו.',sub:'גררו כל אירוע למספר שלו (1 = ראשון).',numbered:true,l:[1,3],pairs:[['1','עלמה שומעת ברדיו "הבית של החיילים"'],['2','אבא כותב לתחנה, ולא עונים'],['3','אבא מקליט את עלמה ושולח'],['4','האחראי בתחנה מסכים'],['5','מופק ג׳ינגל חדש']],why:'הסדר: עלמה שומעת את הג׳ינגל ← אבא כותב ולא עונים ← שולחים הקלטה ← האחראי מסכים ← ג׳ינגל חדש.'},
@@ -256,6 +258,8 @@ const Q=[
  {t:'mc',q:'מה המסר של הטקסט?',l:[2,3],o:['ילדים לא יכולים לשנות שום דבר','כשמשהו לא הוגן, אפשר לפעול כדי לשנות אותו – ולא לוותר כשלא עונים בפעם הראשונה','צריך להאזין לרדיו כל יום','רק מבוגרים יכולים לכתוב לתחנות רדיו'],a:1,why:'עלמה – ילדה – הצליחה לשנות שידור ארצי, כי <b>פעלה ולא ויתרה</b> גם כשלא ענו לה בהתחלה.'}];
 
 const LINES=[];
+/* the text, retold in our own words (paragraph by paragraph, like the book) */
+const PTEXT=["יוצא לכם לשמוע רדיו בדרך לבית הספר או בנסיעה ארוכה? אם כן, אולי שמעתם את גלי צה״ל – תחנת הרדיו של הצבא. במשך שנים רבות השמיעה התחנה בין התוכניות ג׳ינגל קצר, שבו היא מציגה את עצמה כ\"הבית של החיילים\". ואז, בימי מלחמת חרבות ברזל, פרסמה התחנה הודעה: מהיום גם החיילות יקבלו מקום ברור בג׳ינגל. בתקופה שבה שומעים כל יום על הגבורה של לוחמות ושל כל חיילות צה״ל, רצו בתחנה לחזק אותן ולהודות להן על מה שהן תורמות לצבא ולמדינה.", "מה שהרבה מאזינים לא ידעו, הוא שמאחורי השינוי עומדת ילדה: עלמה כנפו, בת שבע, מהמושב כפר חיים. עלמה מספרת שהיא שומעת את הג׳ינגל כמעט בכל נסיעה באוטו. \"בצבא יש גם המון חיילות,\" היא אומרת, \"אז למה השיר פונה רק לחיילים בנים? גם לנו מגיע מקום בו!\" אבא של עלמה שלח לתחנה הודעה עם הבקשה שלה, אבל לא ענו. אז הוא הקליט את עלמה מסבירה בעצמה, ושלח את ההקלטה.", "האחראי על התחנה הקשיב לבקשה וקיבל אותה. הוא אפילו תהה איך זה שאף אחד לא חשב על זה קודם – ותוך זמן קצר הוקלט ג׳ינגל חדש. עלמה שמחה מאוד כששמעה שהבקשה שלה התקבלה. אבל היא לא מתכוונת לעצור כאן: לדעתה יש עוד הרבה דברים שכדאי לתקן, כדי שגם בנות ירגישו שיש להן מקום. למשל – שימו לב כמה רחובות נקראים על שם גברים, ורק מעטים על שם נשים."];
 
 const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost'),drawerHost=document.getElementById('drawerHost');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -348,14 +352,14 @@ function home(){
  app.innerHTML=`<section class="hero">
   <span class="kicker">שפה · הבנת הנקרא</span>
   <h1>עלמה משנה את <em>שידורי הרדיו</em></h1>
-  <p class="rule">פותחים את הספר בעמוד 138, מסכמים ועונים על ${Q.length} שאלות</p>
-  <p>טקסט מהספר על עלמה, ילדה שהצליחה לשנות ג׳ינגל של תחנת רדיו כדי שיפנה גם לחיילות. הטקסט נמצא בספר בעמוד 138, ו־3 הפסקאות ממוספרות שם. חלק מהשאלות עוסקות בנימוקים משכנעים (עמוד 139).</p>
+  <p class="rule">קוראים, מסכמים ועונים על ${Q.length} שאלות</p>
+  <p>טקסט מהספר על עלמה, ילדה שהצליחה לשנות ג׳ינגל של תחנת רדיו כדי שיפנה גם לחיילות. הטקסט כאן בגרסה מעובדת, ב־3 פסקאות ממוספרות – כמו בספר (עמוד 138). חלק מהשאלות עוסקות בנימוקים משכנעים (עמוד 139).</p>
   <div class="steps">
-   <div class="stepc"><h3><b class="n">1</b>קוראים בספר</h3><p>פותחים את ספר השפה בעמוד 138 וקוראים פסקה אחרי פסקה. הפסקאות ממוספרות בספר.</p></div>
+   <div class="stepc"><h3><b class="n">1</b>קוראים</h3><p>קוראים את הטקסט פסקה אחרי פסקה. ליד כל פסקה כתוב באיזה עמוד היא נמצאת בספר.</p></div>
    <div class="stepc"><h3><b class="n">2</b>מסכמים</h3><p>ליד כל פסקה כותבים במשפט אחד מה קרה בה. אחר כך לוחצים על <b>✨ סיכום AI</b> ובודקים אם הבנו נכון.</p></div>
-   <div class="stepc"><h3><b class="n">3</b>עונים</h3><p>${Q.length} שאלות: אמריקאיות, גרירה, סימון, פירוש מילים, "למי הכוונה?" ומסר. כל שאלה אומרת לאיזו פסקה לחזור בספר.</p></div>
+   <div class="stepc"><h3><b class="n">3</b>עונים</h3><p>${Q.length} שאלות: אמריקאיות, גרירה, סימון, פירוש מילים, "למי הכוונה?" ומסר. בכל שאלה אפשר לחזור לטקסט.</p></div>
   </div>
-  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">פתחתי את הספר – מתחילים</button></section>`;
+  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">מתחילים לקרוא</button></section>`;
  document.getElementById('go').onclick=()=>{sfx.win();T('game_start');document.getElementById('trail').classList.add('on');read()};
  scrollTo(0,0);
 }
@@ -365,17 +369,19 @@ function read(){
  clearDrags();sheetHost.innerHTML='';qi=-1;drawTrail();app.classList.remove('wide');
  let lastHead=null;
  app.innerHTML=`<article class="card story enter">
-  <div class="bookcall"><span class="bk">📘</span><div><b>פתחו את ספר השפה ${PAGES.includes('–')?'בעמודים':'בעמוד'} ${PAGES}</b><span>"${TITLE}"${BYLINE?` · ${BYLINE}`:''}</span></div></div>
-  <p class="by">קראו בספר כל פסקה (המספר שלה כתוב בצד העמוד), וכתבו כאן במשפט אחד מה למדתם ממנה.</p>
+  <h2>${TITLE}</h2>
+  <p class="by">גרסה מעובדת של הטקסט מספר השפה (${PAGES.includes('–')?'עמודים':'עמוד'} ${PAGES}) · ${PARAS.length} פסקאות</p>
+  <p class="by">קראו כל פסקה, וכתבו לידה במשפט אחד מה למדתם ממנה.</p>
   ${PARAS.map((p,i)=>{const h=p[1]&&p[1]!==lastHead?`<h3 class="sechead">${p[1]}</h3>`:'';lastHead=p[1];return `${h}<section class="para book" aria-label="פסקה ${i+1}">
    <div class="ptag"><span>פסקה ${i+1}</span>עמוד ${p[0]} בספר</div>
+   <p class="ptext">${PTEXT[i]}</p>
    <div class="sumbox"><label for="s${i}">מה למדנו מפסקה ${i+1}? סכמו במשפט אחד</label>
     <textarea id="s${i}" data-i="${i}" placeholder="בפסקה הזאת…">${esc(mine[i]||'')}</textarea>
     <button class="aibtn" type="button" data-i="${i}" aria-expanded="false" aria-controls="ai${i}">${AI_ICON}סיכום AI</button>
     <div class="ai" id="ai${i}" hidden aria-live="polite"></div></div>
   </section>`}).join('')}
  </article>
- <div class="readend"><p>סיימתם לקרוא ולסכם? עכשיו ${Q.length} שאלות. בכל שאלה כתוב לאיזו פסקה לחזור בספר.</p>
+ <div class="readend"><p>סיימתם לקרוא ולסכם? עכשיו ${Q.length} שאלות. בכל שאלה אפשר לחזור לטקסט.</p>
   <button class="btn wide sun" id="toq" style="min-height:60px;font-size:22px">לשאלות!</button></div>`;
  app.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{mine[t.dataset.i]=t.value;save()});
  app.querySelectorAll('.aibtn').forEach(b=>b.onclick=()=>aiSummary(b));
@@ -417,11 +423,9 @@ function aiSummary(b){
 
 /* story drawer */
 function peek(l){
- drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="איפה זה בספר"><div class="pane">
-  <div class="ph"><h3>איפה זה בספר?</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
-  <div class="bookcall" style="margin-top:10px"><span class="bk">📘</span><div><b>${l[0]===l[1]?`פסקה ${l[0]}`:`פסקאות ${l[0]}–${l[1]}`}</b><span>עמוד ${[...new Set(PARAS.slice(l[0]-1,l[1]).map(p=>p[0]))].join('–')} בספר · "${TITLE}"</span></div></div>
-  <p style="margin:14px 0 6px;font-weight:800">הסיכומים שלכם:</p>
-  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]}</small><p>${mine[i]&&mine[i].trim()?esc(mine[i]):'<i>עוד לא כתבתם סיכום לפסקה הזאת.</i>'}</p></div>`).join('')}
+ drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="הטקסט"><div class="pane">
+  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
+  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]} בספר</small><p>${PTEXT[i]}</p></div>`).join('')}
  </div></div>`;
  const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
  const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
@@ -452,7 +456,7 @@ function show(){
  }
  app.innerHTML=`<article class="card enter">
   <div class="qhead"><span class="tag st">שאלה ${qi+1} מתוך ${Q.length}</span><span class="tag ref">${ref}</span>
-   <button class="btn white peek" id="peek">📘 איפה בספר?</button></div>
+   <button class="btn white peek" id="peek">📖 לטקסט</button></div>
   <h2 class="q">${q.q}</h2>${q.sub?`<p class="qsub">${q.sub}</p>`:''}
   ${body}
   <div class="act"><button class="btn sun" id="chk" disabled>בדיקה</button></div></article>`;
@@ -533,7 +537,7 @@ function check(){
  if(!ok&&q.t==='drag')wrongLine=`<p>${st.good} מתוך ${q.pairs.length} במקום. הסידור הנכון:</p><ul style="margin:4px 0 8px;padding-inline-start:20px">${q.pairs.map(p=>`<li><b>${p[0]}</b> ← ${p[1]}</li>`).join('')}</ul>`;
  sheetHost.innerHTML=`<div class="sheet ${ok?'good':'low'}" role="dialog" aria-label="משוב"><div class="shh"><h3>${head}</h3><span class="plus">+${pts}</span></div>
   ${wrongLine}<div class="why">${q.why}</div>
-  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn white" id="look">📘 איפה בספר?</button><button class="btn" id="nx" style="flex:1">${last?'לסיכום':'לשאלה הבאה'}</button></div></div>`;
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn white" id="look">📖 לטקסט</button><button class="btn" id="nx" style="flex:1">${last?'לסיכום':'לשאלה הבאה'}</button></div></div>`;
  document.getElementById('look').onclick=()=>peek(q.l);
  const nx=document.getElementById('nx');nx.focus({preventScroll:true});nx.onclick=()=>{if(last)summary();else{qi++;show()}};
 }
@@ -556,7 +560,7 @@ function summary(){
  <section class="sec"><h2>חזרה סופית: מבנה הטקסט</h2><div class="recap">
   ${PARAS.map((p,i)=>`<div class="rc"><h3>${p[2]}</h3><p><b>פסקה ${i+1} · עמ' ${p[0]}.</b> ${p[3]}</p>${mine[i]&&mine[i].trim()?`<p class="mine">הסיכום שלכם: ${esc(mine[i])}</p>`:''}</div>`).join('')}</div>
   <p class="moral" style="margin-top:16px">${MORAL_LABEL}: ${MORAL}</p></section>
- <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב שאלות</button><button class="btn white" id="reread">לחזור לסיכומי הפסקאות</button><a class="btn white" href="./#lang">לתיקיית שפה</a></div>`;
+ <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב שאלות</button><button class="btn white" id="reread">לקרוא שוב את הטקסט</button><a class="btn white" href="./#lang">לתיקיית שפה</a></div>`;
  document.getElementById('again').onclick=()=>{qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();show()};
  document.getElementById('reread').onclick=()=>{R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();read()};
  const ring=document.getElementById('ring'),cnt=document.getElementById('cnt');
