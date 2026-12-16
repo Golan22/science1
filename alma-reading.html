@@ -280,6 +280,8 @@ function saveMarks(){try{localStorage.setItem('alma-marks2',JSON.stringify([...m
 const MK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z" fill="#ffe94a"/><path d="M12.5 6.5l5 5"/><path d="M3 22h8" stroke-linecap="round"/></svg>';
 const HINT_ON='<b>המרקר פעיל:</b> הקישו על מילה כדי לסמן אותה, או גררו על כמה מילים ברצף. הקשה על מילה מסומנת מוחקת. (כדי לגלול – גוללים מהשוליים)';
 const HINT_OFF='רוצים לסמן מילים חשובות? בחרו במרקר.';
+const viewBar=()=>`<div class="mkbar"><span class="tgrp" role="group" aria-label="גודל הכתב"><button type="button" class="t-minus" aria-label="הקטנת הכתב" ${view.z===0?'disabled':''}>−</button><span class="tsz" aria-live="polite">${Math.round(SIZES[view.z]*100)}%</span><button type="button" class="t-plus" aria-label="הגדלת הכתב" ${view.z===SIZES.length-1?'disabled':''}>+</button></span>
+ <button class="mkbtn bbtn" type="button" aria-pressed="${view.b}" aria-label="הדגשת כל הטקסט"><b>B</b></button><span class="mkhint">אפשר להגדיל או להדגיש את הטקסט.</span></div>`;
 const mkBar=()=>`<div class="mkbar"><span class="tgrp" role="group" aria-label="גודל הכתב"><button type="button" class="t-minus" aria-label="הקטנת הכתב" ${view.z===0?'disabled':''}>−</button><span class="tsz" aria-live="polite">${Math.round(SIZES[view.z]*100)}%</span><button type="button" class="t-plus" aria-label="הגדלת הכתב" ${view.z===SIZES.length-1?'disabled':''}>+</button></span>
  <button class="mkbtn bbtn" type="button" aria-pressed="${view.b}" aria-label="הדגשת כל הטקסט"><b>B</b></button>
  <button class="mkbtn mk-toggle" type="button" aria-pressed="${markOn}">${MK_ICON}מרקר</button>
@@ -372,6 +374,7 @@ function read(){
   <h2>${TITLE}</h2>
   <p class="by">גרסה מעובדת של הטקסט מספר השפה (${PAGES.includes('–')?'עמודים':'עמוד'} ${PAGES}) · ${PARAS.length} פסקאות</p>
   <p class="by">קראו כל פסקה, וכתבו לידה במשפט אחד מה למדתם ממנה.</p>
+  ${viewBar()}
   ${PARAS.map((p,i)=>{const h=p[1]&&p[1]!==lastHead?`<h3 class="sechead">${p[1]}</h3>`:'';lastHead=p[1];return `${h}<section class="para book" aria-label="פסקה ${i+1}">
    <div class="ptag"><span>פסקה ${i+1}</span>עמוד ${p[0]} בספר</div>
    <p class="ptext">${PTEXT[i]}</p>
@@ -386,6 +389,7 @@ function read(){
  app.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{mine[t.dataset.i]=t.value;save()});
  app.querySelectorAll('.aibtn').forEach(b=>b.onclick=()=>aiSummary(b));
  document.getElementById('toq').onclick=()=>{qi=0;show()};
+ applyView();
  scrollTo(0,0);
 }
 const refOf=q=>(q.l[0]===q.l[1]?`פסקה ${q.l[0]}`:`פסקאות ${q.l[0]}–${q.l[1]}`)+` · עמ' ${[...new Set(PARAS.slice(q.l[0]-1,q.l[1]).map(p=>p[0]))].join('–')}`;
@@ -393,6 +397,8 @@ const refOf=q=>(q.l[0]===q.l[1]?`פסקה ${q.l[0]}`:`פסקאות ${q.l[0]}–$
 function applyView(){
  const all=[...document.querySelectorAll('.lines')],z=SIZES[view.z];
  app.classList.toggle('bigtext',z>1);
+ /* text paragraphs (book-mode games) */
+ document.querySelectorAll('.ptext,.psum p').forEach(t=>{t.style.fontSize=((innerWidth<600?16:17.5)*z)+'px';t.style.fontWeight=view.b?700:''});
  document.querySelectorAll('.tsz').forEach(t=>t.textContent=Math.round(z*100)+'%');
  document.querySelectorAll('.t-minus').forEach(b=>b.disabled=view.z===0);document.querySelectorAll('.t-plus').forEach(b=>b.disabled=view.z===SIZES.length-1);
  document.querySelectorAll('.bbtn').forEach(b=>b.setAttribute('aria-pressed',view.b));
@@ -424,12 +430,13 @@ function aiSummary(b){
 /* story drawer */
 function peek(l){
  drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="הטקסט"><div class="pane">
-  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
+  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button>${viewBar()}</div>
   ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]} בספר</small><p>${PTEXT[i]}</p></div>`).join('')}
  </div></div>`;
  const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
  const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
  d.onclick=e=>{if(e.target===d)close()};document.getElementById('dclose').onclick=close;document.getElementById('dclose').focus();
+ applyView();
  const h=d.querySelector('.psum.on');if(h)h.scrollIntoView({block:'center'});
 }
 
