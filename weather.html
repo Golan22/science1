@@ -40,12 +40,17 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 .pad{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));inset-inline:0;display:none;justify-content:space-between;padding:0 14px;pointer-events:none;direction:ltr}
 .pad .g{display:flex;gap:12px;pointer-events:auto}
 .pad button{width:74px;height:74px;border-radius:50%;border:4px solid var(--ink);background:#fff;color:var(--ink);font-size:30px;font-weight:800;box-shadow:4px 4px 0 #000;touch-action:none}
-.pad button.j{width:96px;height:96px;background:var(--sun);font-size:19px;font-family:"Secular One"}
+.pad button.j{width:112px;height:112px;align-self:center;background:var(--sun);font-size:19px;font-family:"Secular One"}
+.joy{position:relative;width:128px;height:128px;border-radius:50%;border:4px solid var(--ink);background:rgba(255,255,255,.92);box-shadow:4px 4px 0 #000;touch-action:none}
+.joy .arw{position:absolute;top:50%;transform:translateY(-50%);font-size:20px;color:#9aa3bd;font-weight:800}.joy .arw.l{left:12px}.joy .arw.r{right:12px}
+.knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--sun);border:4px solid var(--ink);box-shadow:2px 2px 0 #000;transition:transform .08s}
+.joy.on .knob{transition:none}
 .pad button.on{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
 @media (pointer:coarse){.pad{display:flex}}
 .rot{display:none;position:fixed;inset-inline:0;top:64px;text-align:center;margin:0;font-size:13px;color:#a9b8d6}
-@media (pointer:coarse) and (orientation:portrait){.rot{display:block}}
+
 @media (pointer:fine){.stage{padding-bottom:40px}}
+@media (pointer:coarse){.portrait .stage{place-items:start center;padding-top:66px}}
 </style>
 </head>
 <body>
@@ -73,23 +78,26 @@ canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges}
   </div></div>
   <div class="ov" id="ovPause" hidden><div class="box"><h1>הפסקה</h1><p>לוקחים נשימה מתחת לגגון…</p><button class="btn sun" id="resumeB">ממשיכים</button></div></div>
 </div></div>
-<p class="rot" aria-hidden="true">📱↻ טיפ: סובבו את הטלפון לרוחב – המשחק גדול יותר</p>
 <div class="pad" id="pad">
-  <div class="g"><button id="padL" aria-label="שמאלה">◀</button><button id="padR" aria-label="ימינה">▶</button></div>
+  <div class="g"><div class="joy" id="joy" role="group" aria-label="ג׳ויסטיק: גררו ימינה או שמאלה"><span class="arw l">◀</span><span class="arw r">▶</span><div class="knob" id="knob"></div></div></div>
   <div class="g"><button class="j" id="padJ" aria-label="קפיצה">קפיצה</button></div>
 </div>
 <script>
 {
-const W=256,H=144,GROUND=124;
-const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;
+/* 16:9 on computers and landscape screens, 9:16 on a phone held upright */
+let W=256,H=144,GROUND=124,CY=8,SPD=1,PORTRAIT=false;
+function setMode(){PORTRAIT=innerHeight>innerWidth*1.1;W=PORTRAIT?144:256;H=PORTRAIT?256:144;GROUND=H-20;CY=PORTRAIT?44:8;SPD=PORTRAIT?.8:1;
+ const c=document.getElementById('cv');c.width=W;c.height=H;ctx.imageSmoothingEnabled=false;document.body.classList.toggle('portrait',PORTRAIT)}
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=false;setMode();
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T=(n,p)=>{try{window.track&&track(n,Object.assign({game:'weather-egg'},p||{}))}catch(e){}};
 
 /* ---------- fit the canvas to the screen with whole-number scaling ---------- */
-function fit(){const fw=innerWidth-16,fh=innerHeight-(matchMedia('(pointer:coarse)').matches?200:110);
+function fit(){const coarse=matchMedia('(pointer:coarse)').matches,fw=innerWidth-16,fh=innerHeight-(coarse?(PORTRAIT?230:150):110);
  const raw=Math.min(fw/W,fh/H);let s=raw>=2?Math.floor(raw):Math.max(1,raw); /* whole-number scale on big screens, fill the width on phones */
  cv.style.width=W*s+'px';cv.style.height=H*s+'px'}
-addEventListener('resize',fit);fit();
+let lastPortrait=PORTRAIT;
+addEventListener('resize',()=>{setMode();if(PORTRAIT!==lastPortrait){lastPortrait=PORTRAIT;if(running)start();else{reset();draw()}}fit()});fit();
 
 /* ---------- 8-bit sound ---------- */
 let ac=null,muted=false;
@@ -144,7 +152,7 @@ function say(txt,x,y,col='#fff'){S.texts.push({txt,x,y,t:1.4,col})}
 /* ---------- physics ---------- */
 function solidAt(x,y,w,h){for(const s of S.solids){if(s.kind==='plat')continue;if(x<s.x+s.w&&x+w>s.x&&y<s.y+s.h&&y+h>s.y)return s}return null}
 function update(dt){
- S.t+=dt;S.speed=Math.min(96,34+S.t*1.6);S.cam+=S.speed*dt;
+ S.t+=dt;S.speed=Math.min(96,34+S.t*1.6)*SPD;S.cam+=S.speed*dt;
  const p=S.p,inPuddle=S.puddles.some(d=>p.x+8>d.x&&p.x+2<d.x+d.w)&&p.on&&p.y>=GROUND-14.5;
  const slow=inPuddle&&!S.boots?.55:1;
  const target=(keys.r?1:0)-(keys.l?1:0);
@@ -174,11 +182,11 @@ function update(dt){
  // items
  for(const it of S.items){if(it.got)continue;if(p.x<it.x+10&&p.x+10>it.x&&p.y<it.y+10&&p.y+14>it.y){it.got=true;collect(it)}}
  // clouds
- S.cloudT-=dt;if(S.cloudT<=0){S.cloudT=rnd(Math.max(.7,2.2-S.t*.02),Math.max(1.4,3.6-S.t*.03));S.clouds.push({x:S.cam+W+rnd(0,40),y:rnd(8,26),vx:-rnd(10,28),drop:rnd(.2,.6),w:Math.round(rnd(22,36)),angry:Math.random()<.4})}
+ S.cloudT-=dt;if(S.cloudT<=0){S.cloudT=rnd(Math.max(.7,2.2-S.t*.02),Math.max(1.4,3.6-S.t*.03));S.clouds.push({x:S.cam+W+rnd(0,40),y:rnd(CY,CY+18),vx:-rnd(10,28),drop:rnd(.2,.6),w:Math.round(rnd(22,36)),angry:Math.random()<.4})}
  for(const c of S.clouds){c.x+=c.vx*dt;c.drop-=dt;if(c.drop<=0&&c.x>S.cam-20&&c.x<S.cam+W){c.drop=rnd(.18,.45)-Math.min(.12,S.t*.002);S.drops.push({x:c.x+rnd(2,c.w-2),y:c.y+8,vy:rnd(120,160)})}}
  S.clouds=S.clouds.filter(c=>c.x>S.cam-60);
  // the storm at the left edge
- if(Math.random()<dt*14)S.drops.push({x:S.cam+rnd(0,30),y:20,vy:rnd(150,190),storm:true});
+ if(Math.random()<dt*14)S.drops.push({x:S.cam+rnd(0,30),y:CY+14,vy:rnd(150,190),storm:true});
  S.thunderT-=dt;if(S.thunderT<=0){S.thunderT=rnd(7,13);S.flash=RM?0:.12;SND.thunder()}
  S.flash=Math.max(0,S.flash-dt);
  // drops
@@ -214,7 +222,8 @@ function collect(it){const p=S.p;
 /* ---------- drawing ---------- */
 function bg(){
  // rainy sky bands
- const sky=['#5f7fa6','#6a8bb2','#7898bd','#86a5c8','#95b2d2'];for(let i=0;i<5;i++){ctx.fillStyle=sky[i];ctx.fillRect(0,i*18,W,18)}
+ const sky=['#5f7fa6','#6a8bb2','#7898bd','#86a5c8','#95b2d2'],dy=GROUND-124,bh=Math.ceil((90+dy)/5);for(let i=0;i<5;i++){ctx.fillStyle=sky[i];ctx.fillRect(0,i*bh,W,bh)}
+ ctx.save();ctx.translate(0,dy);
  ctx.fillStyle='#a5bfda';ctx.fillRect(0,90,W,34);
  // far buildings (parallax .25)
  const off=-(S.cam*.25)%96;
@@ -227,7 +236,8 @@ function bg(){
   ctx.fillStyle='#2b2f3a';ctx.fillRect(tx+44,92,2,32);ctx.fillRect(tx+42,90,6,3);ctx.fillStyle='#ffe58a';ctx.fillRect(tx+43,93,4,2)}
  // school sign at the very start
  const sx=Math.round(10-S.cam);if(sx>-80){ctx.fillStyle='#e8609c';ctx.fillRect(sx,70,64,26);ctx.fillStyle='#fff';ctx.fillRect(sx+3,73,58,20);ctx.fillStyle='#e8609c';ctx.fillRect(sx+29,96,6,28);
-  ctx.fillStyle='#1d2235';ctx.font='bold 9px Rubik, Arial';ctx.textAlign='center';ctx.fillText('בית הספר',sx+32,86);ctx.textAlign='start'}
+  ctx.fillStyle='#1d2235';ctx.font='bold 9px Rubik, Arial';ctx.textAlign='center';ctx.direction='rtl';ctx.fillText('בית הספר',sx+32,86);ctx.direction='ltr';ctx.textAlign='start'}
+ ctx.restore();
 }
 function ground(){
  ctx.fillStyle='#3f8a3a';ctx.fillRect(0,GROUND,W,3);ctx.fillStyle='#7a5230';ctx.fillRect(0,GROUND+3,W,H-GROUND);
@@ -246,7 +256,7 @@ function draw(){
  bg();
  for(const c of S.clouds)cloud(c.x-S.cam,c.y,c.w,false,c.angry);
  // storm wall on the left
- for(let k=0;k<4;k++)cloud(-18+k*9+Math.sin(S.t*2+k)*2,6+k*5,40,true,k===1);
+ for(let k=0;k<4;k++)cloud(-18+k*9+Math.sin(S.t*2+k)*2,CY-2+k*5,40,true,k===1);
  ctx.fillStyle='rgba(40,50,80,.25)';ctx.fillRect(0,0,26,GROUND);
  ground();solids();items();
  // drops
@@ -259,7 +269,7 @@ function draw(){
   drawSprite(fr,p.x-S.cam,p.y,p.face<0,swap)}
  if(S.umb){const ux=Math.round(p.x-S.cam)-3,uy=Math.round(p.y)-8;ctx.fillStyle=S.umb<2&&Math.floor(S.t*8)%2?'#ffb3d1':'#e8609c';ctx.fillRect(ux+2,uy,12,2);ctx.fillRect(ux,uy+2,16,3);ctx.fillStyle='#ffb3d1';ctx.fillRect(ux+5,uy-1,6,1);ctx.fillStyle='#333';ctx.fillRect(ux+8,uy+5,1,4)}
  // floating texts
- ctx.font='bold 8px Rubik, Arial';ctx.textAlign='center';for(const tx of S.texts){const x=Math.round(Math.min(Math.max(tx.x-S.cam+20,40),W-40));ctx.fillStyle='#0b0f1a';ctx.fillText(tx.txt,x+1,Math.round(tx.y)+1);ctx.fillStyle=tx.col;ctx.fillText(tx.txt,x,Math.round(tx.y))}ctx.textAlign='start';
+ ctx.font='bold 8px Rubik, Arial';ctx.textAlign='center';ctx.direction='rtl';for(const tx of S.texts){const x=Math.round(Math.min(Math.max(tx.x-S.cam+20,40),W-40));ctx.fillStyle='#0b0f1a';ctx.fillText(tx.txt,x+1,Math.round(tx.y)+1);ctx.fillStyle=tx.col;ctx.fillText(tx.txt,x,Math.round(tx.y))}ctx.textAlign='start';ctx.direction='ltr';
  if(S.flash){ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(0,0,W,H)}
  hud();
 }
@@ -267,7 +277,7 @@ function hud(){
  ctx.fillStyle='rgba(11,15,26,.7)';ctx.fillRect(0,0,W,12);
  for(let k=0;k<3;k++)ICON.heart(4+k*9,3,k<S.hearts);
  ICON.coin(34,2,0);ctx.font='bold 8px Rubik, Arial';ctx.fillStyle='#fff';ctx.textAlign='left';ctx.fillText('×'+S.coins,42,9);
- const m=Math.floor(S.cam/8);ctx.textAlign='right';ctx.fillText(m+' מ׳',W-4,9);ctx.textAlign='left';
+ const m=Math.floor(S.cam/8);ctx.textAlign='left';ctx.direction='rtl';ctx.fillText(m+' מ׳',W-4,9);ctx.direction='ltr';ctx.textAlign='left';
  let ix=72;const bar=(v,max,col)=>{ctx.fillStyle='#3a3f55';ctx.fillRect(ix+12,5,14,3);ctx.fillStyle=col;ctx.fillRect(ix+12,5,Math.round(14*v/max),3)};
  if(S.umb){ctx.save();ctx.translate(ix,1);ctx.scale(.9,.9);ICON.umbrella(0,0);ctx.restore();bar(S.umb,8,'#e8609c');ix+=30}
  if(S.coat){ctx.save();ctx.translate(ix,1);ctx.scale(.9,.9);ICON.coat(0,0);ctx.restore();ix+=14}
@@ -300,7 +310,14 @@ const KMAP={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',
 addEventListener('keydown',e=>{const k=KMAP[e.code];if(k){keys[k]=true;e.preventDefault()}if(e.code==='KeyP'||e.code==='Escape')pause(!paused);if(e.code==='Enter'&&!running){start()}});
 addEventListener('keyup',e=>{const k=KMAP[e.code];if(k){keys[k]=false;e.preventDefault()}});
 addEventListener('blur',()=>{keys.l=keys.r=keys.j=false});
-[['padL','l'],['padR','r'],['padJ','j']].forEach(([id,k])=>{const b=document.getElementById(id);
+/* joystick: drag the knob left or right */
+{const joy=document.getElementById('joy'),knob=document.getElementById('knob');let id=null,cx=0;
+ const move=e=>{const dx=Math.max(-40,Math.min(40,e.clientX-cx));knob.style.transform=`translateX(${dx}px)`;keys.l=dx<-10;keys.r=dx>10};
+ joy.addEventListener('pointerdown',e=>{e.preventDefault();id=e.pointerId;joy.setPointerCapture(id);const r=joy.getBoundingClientRect();cx=r.left+r.width/2;joy.classList.add('on');move(e);if(ac&&ac.state==='suspended')ac.resume()});
+ joy.addEventListener('pointermove',e=>{if(e.pointerId===id)move(e)});
+ const end=e=>{if(e.pointerId!==id)return;id=null;joy.classList.remove('on');knob.style.transform='';keys.l=keys.r=false};
+ joy.addEventListener('pointerup',end);joy.addEventListener('pointercancel',end);}
+[['padJ','j']].forEach(([id,k])=>{const b=document.getElementById(id);
  const on=e=>{e.preventDefault();keys[k]=true;b.classList.add('on');if(ac&&ac.state==='suspended')ac.resume()},off=e=>{e.preventDefault();keys[k]=false;b.classList.remove('on')};
  b.addEventListener('pointerdown',on);b.addEventListener('pointerup',off);b.addEventListener('pointercancel',off);b.addEventListener('pointerleave',off)});
 
