@@ -21,7 +21,6 @@ body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(198,244
 .wx{background:#0a1610;border-bottom:3px solid #000;color:#e8f3ec;font-size:14px}
 .wx[hidden]{display:none}
 .wx{cursor:pointer;transition:background .2s}.wx:hover{background:#0f2018}
-.wx .egg{display:inline-block;font-size:12px;opacity:.35;transition:opacity .2s,transform .2s}.wx:hover .egg{opacity:1;transform:scale(1.25) rotate(-10deg)}
 .wxin{max-width:1160px;margin:0 auto;padding:6px max(4vw,16px);display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap}
 .wxcity{font-weight:700;color:#c6f432}
 .wxday{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -238,13 +237,12 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
     <div class="exhead" id="exHead"></div><div class="ttwrap exwrap"><div id="exBody"></div></div>
   </div>
 </dialog>
-<div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון" title="רגע… מה קורה אם לוחצים כאן? 🎮">
+<div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון">
   <div class="wxin">
     <span class="wxcity">ראשון לציון</span>
     <span class="wxday" id="wxToday"></span>
     <span class="wxday" id="wxTom"></span>
     <span class="wxtip" id="wxTip"></span>
-    <span class="egg" aria-hidden="true">🎮</span>
     <a class="wxsrc" href="https://open-meteo.com/" target="_blank" rel="noopener">נתונים: Open-Meteo</a>
   </div>
 </div>
