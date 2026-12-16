@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-21EHFQPCTL"></script>
+<script src="ga.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הבנת הנקרא – חורשת טנא – עכשיו כבר לכולם!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&family=Secular+One&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful arcade for 9-year-olds, same cartoon language as the science final test
+   IDEA: read a funny Chelm tale paragraph by paragraph, summarise each one, then 15 stations of questions
+   COLOUR and TYPE: language = pinks (deep plum ground, pink accents), sun-yellow highlights, coral mistakes; Secular One + Rubik
+   LAYOUT: sticky header (home › שפה, restart, points, streak, trail), reading card, question cards, feedback sheet, summary */
+:root{color-scheme:light;--bg:#2e0f2c;--bg2:#220a21;--ink:#1f0d1a;--pink:#ff9ec4;--rose:#e8609c;--ice:#fff0f6;--sun:#ffcf3a;--coral:#ff6b57;--ok:#1fb85a;--okbg:#dcfce7;--badbg:#ffe1dc;--mute:#6d5466;--paper:#fffaf3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,158,196,.12) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border:3px solid var(--ink);border-radius:16px;background:var(--pink);color:var(--ink);font-weight:800;font-size:19px;box-shadow:4px 4px 0 var(--ink);text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:active:not(:disabled){transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sun{background:var(--sun)}.btn.white{background:#fff}.btn.wide{width:100%}
+.btn svg{width:20px;height:20px}
+header{position:sticky;top:0;z-index:20;background:var(--bg2);border-bottom:3px solid var(--ink);padding:8px max(3vw,12px) 10px}
+.hrow{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:8px}
+.hb{min-height:44px;padding:0 14px;font-size:16px;border-radius:14px;box-shadow:3px 3px 0 #000}
+.pill{display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:3px 11px;font-weight:800;font-size:16px;white-space:nowrap}
+.pill svg{width:20px;height:20px}
+.sp{flex:1}
+.mute{width:44px;height:44px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center}
+.mute svg{width:22px;height:22px}
+.trail{max-width:980px;margin:8px auto 0;position:relative;display:none}
+.trail.on{display:block}
+.tline{position:absolute;inset-inline:12px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 8px,transparent 8px 14px)}
+.tfill{position:absolute;inset-inline-start:12px;top:50%;height:4px;margin-top:-2px;background:var(--pink);border-radius:4px;transition:width .6s cubic-bezier(.3,1.4,.5,1)}
+.stops{position:relative;display:flex;justify-content:space-between}
+.stop{width:26px;height:26px;border-radius:50%;background:var(--bg2);border:3px solid rgba(255,255,255,.45);display:grid;place-items:center;font-size:12px;font-weight:800;color:rgba(255,255,255,.75);transition:.3s}
+.stop.book{width:auto;padding:0 8px;border-radius:99px}
+.stop.cur{background:var(--sun);border-color:var(--ink);color:var(--ink);transform:scale(1.2);animation:pulse 1.4s infinite}
+.stop.g{background:var(--ok);border-color:var(--ink);color:#fff}.stop.r{background:var(--coral);border-color:var(--ink);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(255,207,58,.3)}}
+main{max-width:980px;margin:0 auto;padding:22px max(3vw,12px) 140px}
+/* start */
+.kicker{display:inline-block;background:var(--sun);color:var(--ink);border:2px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:15px;transform:rotate(-2deg)}
+.hero h1{font-size:clamp(36px,7.5vw,60px);line-height:1.02;margin:14px 0 8px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--pink);text-shadow:0 0 22px rgba(255,158,196,.5)}
+.hero p{margin:0 0 6px;color:#f6dbe8;max-width:62ch}
+.hero .rule{display:inline-block;font-family:"Secular One",Rubik,sans-serif;font-size:clamp(20px,3.2vw,27px);color:var(--ink);background:var(--sun);border:3px solid var(--ink);border-radius:16px;padding:6px 18px;box-shadow:4px 4px 0 var(--ink);margin:6px 0 12px;max-width:none}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:18px 0 22px}
+.stepc{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:12px 14px;box-shadow:5px 5px 0 var(--ink)}
+.stepc b.n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--pink);border:2.5px solid var(--ink);font-family:"Secular One";font-weight:400;margin-inline-end:8px}
+.stepc h3{margin:6px 0 2px;font-size:20px;display:flex;align-items:center}
+.stepc p{margin:0;font-size:15px;color:#4d3a47}
+.moon{float:left;margin:0 0 0 10px}
+/* reading */
+.card{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink);padding:clamp(14px,3vw,26px)}
+.enter{animation:enter .55s cubic-bezier(.2,1.5,.4,1)}
+@keyframes enter{from{opacity:0;transform:translateY(40px) rotate(-2deg) scale(.95)}}
+.story{background:var(--paper)}
+.story>h2{margin:0;font-size:clamp(26px,4.4vw,36px);line-height:1.1}
+.story .by{margin:2px 0 14px;color:var(--mute);font-size:15px}
+.para{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;padding:14px 0;border-top:2.5px dashed #ead7e1}
+.para:first-of-type{border-top:0}
+.ptag{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--rose)}
+.ptag span{background:var(--ice);border:2px solid var(--ink);color:var(--ink);border-radius:99px;padding:0 10px}
+.lines{margin:0;padding:0;list-style:none;font-size:clamp(16px,1.9vw,18.5px);line-height:1.75}
+.ln{position:relative;padding-inline-start:40px}
+.ln .no{position:absolute;inset-inline-start:0;top:0;width:30px;text-align:center;font-size:12.5px;font-weight:800;color:#b48ba3;font-variant-numeric:tabular-nums}
+.ln .no.five{color:var(--ink);background:var(--pink);border:2px solid var(--ink);border-radius:8px;line-height:1.5;margin-top:3px}
+.ln.hl{background:#dcefff;border-radius:6px;box-shadow:0 0 0 3px #dcefff}
+.w.mk,.sp.mk{background:linear-gradient(transparent 10%,#fff06a 10%,#ffe94a 90%,transparent 90%)}
+.w.mk.s0{border-start-start-radius:5px;border-end-start-radius:5px}.w.mk.s1{border-start-end-radius:5px;border-end-end-radius:5px}
+.ln.hl.mk{box-shadow:0 0 0 3px #dcefff}
+.marking .ln{touch-action:none;-webkit-user-select:none;user-select:none}
+.marking .w{cursor:text}
+.marking .w:hover{box-shadow:inset 0 -3px 0 #e8609c}
+.mkbar{position:sticky;top:var(--hh,96px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--paper);padding:8px 0 10px;margin-bottom:4px;border-bottom:2.5px dashed #ead7e1}
+.mkbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:15.5px;box-shadow:3px 3px 0 var(--ink)}
+.mkbtn svg{width:20px;height:20px}
+.mkbtn[aria-pressed=true]{background:#fff06a}
+.mkbtn:disabled{opacity:.45;cursor:not-allowed}
+.mkbtn:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.mkhint{font-size:14px;color:var(--mute)}
+.mkhint b{color:var(--ink)}
+.drawer .ph{flex-wrap:wrap}.drawer .mkbar{position:static;flex-basis:100%;padding:4px 0 0;margin:0;border:0;background:none}
+.sumbox{display:flex;flex-direction:column;gap:8px;background:var(--ice);border:3px solid var(--ink);border-radius:18px;padding:10px;align-self:start;box-shadow:4px 4px 0 var(--ink)}
+.sumbox label{font-weight:800;font-size:14.5px}
+.sumbox textarea{width:100%;min-height:92px;resize:vertical;border:2.5px solid var(--ink);border-radius:12px;padding:8px 10px;font:inherit;font-size:16px;line-height:1.45;background:#fff;color:var(--ink)}
+.sumbox textarea::placeholder{color:#a4899a}
+.aibtn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:2.5px solid var(--ink);border-radius:99px;background:linear-gradient(90deg,#ffd6e8,#e9d5ff);font-weight:800;font-size:15px;box-shadow:3px 3px 0 var(--ink)}
+.aibtn svg{width:18px;height:18px}
+.aibtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.aibtn[aria-expanded=true]{background:#fff}
+.ai{background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:8px 10px;font-size:15.5px;line-height:1.5}
+.ai .role{display:inline-block;background:var(--sun);border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-size:13px;font-weight:800;margin-bottom:4px}
+.ai .cur{display:inline-block;width:8px;height:1em;background:var(--rose);vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.readend{display:flex;flex-direction:column;gap:10px;margin-top:18px}
+.readend p{margin:0;color:#f6dbe8;text-align:center}
+/* questions */
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tag{border:2px solid var(--ink);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;background:var(--ice)}
+.tag.st{background:var(--ink);color:#fff}
+.tag.ref{background:var(--sun)}
+.peek{margin-inline-start:auto;min-height:40px;padding:0 14px;font-size:15px;border-radius:12px;box-shadow:3px 3px 0 var(--ink)}
+.q{font-size:clamp(21px,3.4vw,27px);line-height:1.3;margin:4px 0 6px}
+.qsub{margin:0 0 14px;color:var(--mute);font-size:16px}
+.quote{background:var(--paper);border-inline-start:6px solid var(--pink);border-radius:10px;padding:8px 12px;margin:0 0 14px;font-size:17px}
+.quote mark{background:#fff3b0;padding:0 2px;border-radius:4px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:start;min-height:56px;padding:10px 14px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);font-size:17.5px;font-weight:500;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,background .15s}
+.opt .let{flex:none;width:32px;height:32px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font-weight:800;background:var(--ice)}
+.opt:hover:not(:disabled){background:#fff5fa;transform:translateY(-2px)}
+.opt.sel{background:#ffe0ee}
+.opt.right{background:var(--okbg)}.opt.wrong{background:var(--badbg)}
+.opt:disabled{cursor:default}
+/* drag */
+.dz{display:grid;gap:10px}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:10px;align-items:stretch}
+.slot .lab{display:flex;align-items:center;gap:8px;background:var(--ice);border:2.5px solid var(--ink);border-radius:14px;padding:8px 12px;font-weight:600;font-size:16px}
+.slot .lab .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pink);border:2px solid var(--ink);display:grid;place-items:center;font-family:"Secular One"}
+.drop{min-height:54px;border:3px dashed #c49ab2;border-radius:14px;display:flex;align-items:center;padding:4px;transition:background .15s,border-color .15s}
+.drop.over,.drop.ready{background:#fff7d1;border-color:var(--ink)}
+.drop.right{border-style:solid;border-color:var(--ok);background:var(--okbg)}.drop.wrong{border-style:solid;border-color:var(--coral);background:var(--badbg)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;margin-top:14px;padding:10px;border:3px solid var(--ink);border-radius:16px;background:#fdf0f6}
+.bank:empty::before{content:"כל הכרטיסים במקום – לבדיקה!";color:var(--mute);font-weight:700;margin:auto}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;box-shadow:3px 3px 0 var(--ink);touch-action:none;user-select:none;cursor:grab;text-align:start}
+.drop .chip{width:100%;box-shadow:none}
+.chip.picked{background:var(--sun);transform:translateY(-3px)}
+.chip.ghost{position:fixed;z-index:60;pointer-events:none;box-shadow:6px 6px 0 var(--ink);transform:rotate(-3deg) scale(1.04);opacity:.95}
+.chip.dragging{opacity:.3}
+.act{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+/* story drawer */
+.drawer{position:fixed;z-index:40;inset:0;background:rgba(20,5,18,.55);display:flex;justify-content:flex-start}
+.drawer .pane{width:min(560px,94vw);height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-inline-end:4px solid var(--ink);padding:16px 18px 40px;animation:slide .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes slide{from{transform:translateX(100%)}}
+.drawer .ph{display:flex;align-items:center;gap:10px;position:sticky;top:-16px;background:var(--paper);padding:6px 0 10px;margin-bottom:4px;border-bottom:2.5px dashed #ead7e1}
+.drawer .ph h3{margin:0;font-size:22px;flex:1}
+/* feedback sheet */
+.sheet{position:fixed;z-index:30;inset-inline:0;bottom:0;margin:0 auto;max-width:860px;max-height:74vh;overflow:auto;background:#fff;color:var(--ink);border:3px solid var(--ink);border-bottom:0;border-radius:28px 28px 0 0;padding:18px clamp(16px,3vw,26px) 22px;box-shadow:0 -8px 0 rgba(0,0,0,.25);animation:up .45s cubic-bezier(.2,1.3,.4,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet.good{border-top:10px solid var(--ok)}.sheet.low{border-top:10px solid var(--coral)}
+.shh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.shh h3{margin:0;font-size:28px;line-height:1.05}
+.plus{margin-inline-start:auto;background:var(--pink);border:3px solid var(--ink);border-radius:99px;padding:2px 14px;font-weight:800;font-size:20px;animation:pop .5s .2s both}
+@keyframes pop{from{transform:scale(.4)}}
+.sheet p{margin:6px 0}
+.why{background:var(--ice);border-radius:14px;padding:10px 14px}
+.why b{color:#b2306d}
+/* summary */
+.res{text-align:center}
+.res h1{font-size:clamp(34px,7vw,54px);margin:6px 0 4px;line-height:1.05}
+.ring{width:190px;height:190px;margin:14px auto 6px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;background:conic-gradient(var(--pink) calc(var(--p)*1%),#5a2552 0);box-shadow:6px 6px 0 var(--ink)}
+.ring div{width:140px;height:140px;border-radius:50%;background:var(--bg2);border:4px solid var(--ink);display:grid;place-items:center;font-family:"Secular One";font-size:48px;line-height:1}
+.ring small{display:block;font-size:16px;font-family:Rubik;color:#f3d3e2}
+.stars{display:flex;justify-content:center;gap:8px;margin:10px 0}
+.stars svg{width:64px;height:64px;animation:starpop .6s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes starpop{from{transform:scale(0) rotate(-120deg)}}
+.sec{margin-top:26px;text-align:start}
+.sec>h2{font-size:30px;margin:0 0 12px}
+.rv{display:flex;align-items:flex-start;gap:14px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin-bottom:10px;box-shadow:4px 4px 0 var(--ink)}
+.rv .res-ic{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--ink);font-weight:800}
+.rv .res-ic.g{background:var(--okbg)}.rv .res-ic.r{background:var(--badbg)}
+.rv .txt{flex:1;font-size:15.5px}
+.rv .txt b.qq{display:block;font-size:16px;margin-bottom:2px}
+.recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rc{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink)}
+.rc h3{margin:0 0 4px;font-size:20px}
+.rc .mine{margin-top:6px;font-size:14.5px;color:var(--mute);border-top:2px dashed #ead7e1;padding-top:6px}
+.rc p{margin:0;font-size:15.5px}
+.moral{background:var(--sun);color:var(--ink);border:3px solid var(--ink);border-radius:20px;padding:14px 18px;box-shadow:5px 5px 0 var(--ink);font-size:19px;font-weight:700;text-align:center}
+.endbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:22px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+#fx i{position:absolute;width:10px;height:14px;border-radius:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.para{grid-template-columns:1fr}.slot{grid-template-columns:1fr}.moon{display:none}}
+@media(max-width:600px){.sheet .btn{font-size:16.5px;padding:0 12px;white-space:nowrap}.hb span{display:none}.stop{width:18px;height:18px;font-size:0;border-width:2px}.stop.book{font-size:0;padding:0}.pill{font-size:14px;padding:2px 8px}.ln{padding-inline-start:34px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* keep each story line on one visual line where there is room, so line numbers stay exact */
+@media(min-width:1000px){main.wide{max-width:1080px}.para{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)}}
+.lines.nw .ln{white-space:nowrap}
+.lines:not(.nw) .ln{padding-inline-start:52px;text-indent:-12px}.lines .ln .no{text-indent:0}
+.lines.bold{font-weight:700}
+@media(min-width:760px){.bigtext .para{grid-template-columns:1fr}.bigtext .sumbox{max-width:620px}}
+.tgrp{display:inline-flex;align-items:center;border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:3px 3px 0 var(--ink);overflow:hidden}
+.tgrp button{min-width:42px;min-height:38px;border:0;background:#fff;color:var(--ink);font-weight:800;font-size:18px;display:grid;place-items:center}
+.tgrp button:disabled{opacity:.35;cursor:not-allowed}
+.tgrp .tsz{font-size:13px;font-weight:700;padding:0 6px;color:var(--mute);border-inline:2px solid #ead7e1;min-height:38px;display:grid;place-items:center;min-width:46px;font-variant-numeric:tabular-nums}
+.mkbtn.bbtn{font-family:Georgia,serif;font-size:18px;padding:0 12px}
+.mkbtn.bbtn[aria-pressed=true]{background:var(--ink);color:#fff}
+.bookcall{display:flex;align-items:center;gap:12px;background:#e8f1ff;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;box-shadow:4px 4px 0 var(--ink);color:var(--ink)}
+.bookcall .bk{font-size:34px;line-height:1}
+.bookcall b{display:block;font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:clamp(19px,2.6vw,24px);line-height:1.15}
+.bookcall span{font-size:14.5px;color:#4d3a47}
+.sechead{margin:18px 0 0;font-size:22px;color:#b2306d}
+.para.book{grid-template-columns:1fr}
+.para.book .sumbox{max-width:none}
+.opt .let.box{border-radius:8px;font-size:20px;background:#fff}
+.psum{border:2.5px solid #ead7e1;border-radius:14px;padding:8px 12px;margin:8px 0;background:#fff}
+.psum.on{border-color:var(--ink);background:#fff7d1;box-shadow:3px 3px 0 var(--ink)}
+.psum small{color:var(--mute)}.psum p{margin:4px 0 0;font-size:15.5px}
+/* breadcrumbs */
+.crumb-sep{display:inline-flex;align-items:center;opacity:.75;margin:0 -2px}.crumb-sep svg{width:18px;height:18px}
+a.crumb span{display:inline!important}
+@media(max-width:600px){a.crumb,.crumb-sep{flex:none}a.crumb svg,.hb svg{flex:none;width:20px;height:20px}.hb{flex:none}}
+@media(max-width:440px){a.crumb span{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <a class="btn white hb" href="./" aria-label="לדף הבית של האתר" title="דף הבית"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>דף הבית</span></a><span class="crumb-sep" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></span><a class="btn white hb crumb" href="./#lang" aria-label="לתיקיית שפה" title="תיקיית שפה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>שפה</span></a>
+    <button class="btn sun hb" id="restart" aria-label="התחלה מחדש" title="התחלה מחדש"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span>התחלה מחדש</span></button>
+    <span class="sp"></span>
+    <span class="pill" title="נקודות"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="#ffcf3a" stroke="#1f0d1a" stroke-width="1.6"/></svg><span id="xp">0</span></span>
+    <span class="pill" title="רצף"><svg viewBox="0 0 24 24"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#ff6b57" stroke="#1f0d1a" stroke-width="1.6"/></svg><span id="streak">0</span></span>
+    <button class="mute" id="mute" aria-pressed="false" aria-label="השתקת צלילים"></button>
+  </div>
+  <div class="trail" id="trail"><div class="tline"></div><div class="tfill" id="tfill"></div><div class="stops" id="stops"></div></div>
+</header>
+<main id="app"></main>
+<div id="fx"></div>
+<div id="sheetHost"></div>
+<div id="drawerHost"></div>
+<script>
+{
+/* ---------- the story: 40 numbered lines in 6 paragraphs ---------- */
+const TITLE='חורשת טנא – עכשיו כבר לכולם!';
+const PAGES='128–129';
+const BYLINE='כתבה מאת אילנה רון';
+/* paragraphs: [page in the book, section heading, role in the structure, short summary – written in our own words] */
+const PARAS=[
+ ['128','','פתיחה – איך הכול התחיל','תלמידי כיתות ד׳ בבית הספר יצחק שמיר בהרצליה יצאו בשיעור מדעים לחקור את הסביבה, והגיעו לחורשת טנא – חורשת מאכל עם עצי פרי וצמחי תבלין.'],
+ ['128','','הבעיה – החורשה לא נגישה לכולם','בכיתה למדו על זכויות של אנשים עם צרכים מיוחדים, וגילו שאנשים עם מוגבלויות לא יכולים ליהנות מהחורשה. הם החליטו להוביל מיזם שיהפוך אותה לנגישה, במיוחד לאנשים עם מוגבלות ראייה.'],
+ ['128','מעלים רעיונות','הרעיון הראשון – שלטים בברייל','התלמידים העלו רעיונות, והחליטו להציב בחורשה שלטי הסבר בכתב ברייל. הם למדו ברייל והכינו שלט – אבל אז קרה משהו ששינה את התוכניות.'],
+ ['129','מעלים רעיונות','התפנית – הפגישה עם אורן','התלמידים פגשו את אורן בליצבלאו, עיוור, נכה צה״ל ואלוף עולם באיש־הברזל. הוא סיפר שרוב האנשים עם מוגבלות ראייה לא משתמשים בברייל, אלא באפליקציות שמקריאות בקול. התלמידים התאכזבו, אבל לא התייאשו.'],
+ ['129','לא מתייאשים – ממשיכים','הלקח – מה למדו מהטעות','התלמידים הבינו שכשרוצים לעזור למישהו, צריך להתייעץ איתו ולשתף אותו בתכנון – ולשמוע ממנו מה הוא צריך, במקום להחליט בשבילו.'],
+ ['129','לא מתייאשים – ממשיכים','הפתרון – הנגשה קולית','יחד עם אורן יצרו התלמידים מפה של החורשה ושלטים קוליים עם הסברים מוקלטים, שמתחברים לאפליקציה לכבדי ראייה.']];
+const MORAL_LABEL='המסר של הכתבה';
+const MORAL='כשרוצים לעזור למישהו, כדאי לשאול אותו ולשתף אותו בתכנון. וגם כשטועים – לומדים מהטעות וממשיכים.';
+/* l = [first paragraph, last paragraph] */
+const Q=[
+ {t:'mc',q:'באיזה שיעור נולד המיזם?',l:[1,1],o:['בשיעור ספורט','בשיעור מדעים','בשיעור אומנות','בטיול השנתי'],a:1,why:'בתחילת הכתבה כתוב שהמיזם <b>נולד בשיעור מדעים</b>, כשהתלמידים יצאו לחקור את הסביבה שלהם.'},
+ {t:'mc',q:'מה מיוחד בחורשת טנא?',l:[1,1],o:['יש בה מגלשות ומתקנים','זו חורשת מאכל – גדלים בה עצי פרי וצמחי תבלין','יש בה רק עצי אורן גבוהים','היא נמצאת בתוך בית הספר'],a:1,why:'בפסקה 1 כתוב שזו <b>חורשת מאכל</b>: גדלים בה עצי פרי כמו רימון ושקד, וצמחי תבלין.'},
+ {t:'mc',q:'איזו שאלה עלתה בכיתה?',l:[2,2],o:['איך מגדלים עצי רימון?','האם גם אנשים עם מוגבלויות וצרכים מיוחדים יכולים לבקר בחורשה וליהנות ממנה?','מי שתל את החורשה?','כמה עצים יש בחורשה?'],a:1,why:'אחרי שלמדו על זכויות של אנשים עם צרכים מיוחדים, שאלו התלמידים <b>אם גם הם יכולים ליהנות מהחורשה</b>.'},
+ {t:'mc',q:'מה פירוש המילה "להנגיש"?',l:[2,2],o:['לנקות ולסדר מקום','לדאוג שכל אחד יוכל להגיע, להשתמש וליהנות – גם אנשים עם מוגבלות','לסגור מקום לביקורים','להוסיף עוד עצים'],a:1,why:'<b>להנגיש</b> = לדאוג שמקום או שירות יתאימו לכולם, גם לאנשים עם מוגבלות.'},
+ {t:'mc',q:'בפסקה 2 כתוב: "לכן, הם החליטו להוביל מיזם". למי הכוונה במילה "הם"?',l:[2,2],o:['לאנשים עם מוגבלויות','לתלמידי כיתה ד׳','למורים','לאורן'],a:1,why:'המשפט שלפניו מדבר על <b>התלמידים</b> שגילו שהתשובה שלילית – הם אלה שהחליטו להוביל את המיזם.'},
+ {t:'drag',q:'גררו כל מושג מהכתבה אל ההסבר שלו.',sub:'אפשר גם להקיש על כרטיס ואחר כך על המקום שלו.',l:[2,6],pairs:[['פרויקט שיוזמים כדי לשנות או לשפר משהו','מיזם'],['כתב של נקודות בולטות, שקוראים אותו במגע','כתב ברייל'],['קושי בגוף או בחושים שמקשה לעשות דברים','מוגבלות'],['הסברים מוקלטים שאפשר לשמוע','הנגשה קולית']],why:'<b>מיזם</b> = פרויקט ליוזמה. <b>כתב ברייל</b> = נקודות בולטות שקוראים במגע. <b>מוגבלות</b> = קושי בגוף או בחושים. <b>הנגשה קולית</b> = הסברים שאפשר לשמוע.'},
+ {t:'mc',q:'מה היה הרעיון הראשון של התלמידים?',l:[3,3],o:['לבנות שביל אופניים','להציב בחורשה שלטים בכתב ברייל','לשתול עוד עצי פרי','לצלם סרט על החורשה'],a:1,why:'בפסקה 3 התלמידים החליטו <b>להציב שלטים עם מידע בכתב ברייל</b>, ואפילו הכינו שלט.'},
+ {t:'mc',q:'מי הוא אורן בליצבלאו?',l:[4,4],o:['המורה למדעים','עיוור, נכה צה״ל ואלוף עולם בתחרויות איש־הברזל לנכים','הגנן של החורשה','ראש העירייה'],a:1,why:'בפסקה 4 אחת התלמידות מסבירה שאורן הוא <b>עיוור, נכה צה״ל ואלוף העולם באיש־הברזל לנכים</b>.'},
+ {t:'mc',q:'איזו טעות גילו התלמידים בשיחה עם אורן?',l:[4,4],o:['שהחורשה סגורה בשבת','שרוב האנשים עם מוגבלות ראייה לא משתמשים בכתב ברייל, אלא באפליקציות שמקריאות בקול','שהשלט היה כתוב בשגיאות','שאורן לא אוהב חורשות'],a:1,why:'אורן סיפר ש<b>רוב האנשים עם מוגבלות ראייה לא משתמשים בברייל</b> – הם משתמשים באפליקציות שמקריאות טקסטים בקול.'},
+ {t:'multi',q:'סמנו את כל המשפטים הנכונים לפי הכתבה.',sub:'יכולה להיות יותר מתשובה נכונה אחת.',l:[3,6],o:['התלמידים למדו כתב ברייל והכינו שלט','אורן התאמן בפארק ליד בית הספר','אחרי הטעות התלמידים ויתרו על המיזם','בסוף נוצרו בחורשה שלטים קוליים','החורשה נמצאת בירושלים'],a:[0,1,3],why:'התלמידים <b>למדו ברייל והכינו שלט</b> (פסקה 3), אורן <b>התאמן בפארק ליד בית הספר</b> (פסקה 4), ובסוף נוצרו <b>שלטים קוליים</b> (פסקה 6). הם לא ויתרו, והחורשה נמצאת בהרצליה.'},
+ {t:'mc',q:'התלמידים אמרו שהתאכזבו, אבל "לא התייאשו". מה זה מלמד עליהם?',l:[4,5],o:['שהם כועסים על אורן','שהם ממשיכים לנסות גם אחרי אכזבה','שהם רוצים לעזוב את המיזם','שהם לא הבינו את אורן'],a:1,why:'<b>לא להתייאש</b> = להמשיך לנסות. התלמידים לא ויתרו – הם חיפשו פתרון חדש.'},
+ {t:'drag',q:'סדרו את שלבי המיזם לפי הסדר.',sub:'גררו כל שלב למספר שלו (1 = ראשון).',numbered:true,l:[1,6],pairs:[['1','יוצאים לחקור את הסביבה ומגיעים לחורשה'],['2','לומדים על זכויות של אנשים עם צרכים מיוחדים'],['3','לומדים ברייל ומכינים שלט'],['4','נפגשים עם אורן ומגלים את הטעות'],['5','יוצרים מפה ושלטים קוליים']],why:'הסדר: מגיעים לחורשה ← לומדים על זכויות ← מכינים שלט ברייל ← הפגישה עם אורן ← השלטים הקוליים.'},
+ {t:'drag',q:'מבנה הכתבה: גררו כל תפקיד אל הפסקה המתאימה.',sub:'לכל פסקה יש תפקיד. לאיזה חלק שייכת כל פסקה?',l:[2,6],pairs:[['פסקה 2','הבעיה: החורשה לא נגישה לכולם'],['פסקה 4','התפנית: מגלים שטעו'],['פסקה 5','הלקח: מה למדו מהטעות'],['פסקה 6','הפתרון: הנגשה קולית']],why:'בפסקה 2 מוצגת <b>הבעיה</b>, בפסקה 4 יש <b>תפנית</b> – מגלים טעות, בפסקה 5 מגיע <b>הלקח</b>, ובפסקה 6 <b>הפתרון</b>.'},
+ {t:'mc',q:'מה הקשר בין פסקה 4 לפסקה 5?',l:[4,5],o:['פסקה 5 מתארת את החורשה','פסקה 5 מסבירה מה התלמידים למדו מהטעות שהתגלתה בפסקה 4','פסקה 5 מציגה דמות חדשה','אין קשר בין הפסקאות'],a:1,why:'בפסקה 4 התלמידים <b>מגלים שטעו</b>, ובפסקה 5 הם מסבירים <b>מה למדו</b> מהטעות.'},
+ {t:'mc',q:'מה המסר החשוב של הכתבה?',l:[5,6],o:['כתב ברייל הוא הכתב הכי חשוב','כשרוצים לעזור למישהו, כדאי לשאול אותו ולשתף אותו בתכנון','לא כדאי לצאת מבית הספר','כל חורשה צריכה עצי רימון'],a:1,why:'התלמידים אומרים שכשרוצים לסייע למישהו <b>כדאי להתייעץ איתו קודם</b>, לשתף אותו ולשמוע מה הוא צריך.'}];
+
+const LINES=[];
+
+const app=document.getElementById('app'),sheetHost=document.getElementById('sheetHost'),drawerHost=document.getElementById('drawerHost');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const T=(n,p)=>{try{window.track&&track(n,Object.assign({game:'tene'},p||{}))}catch(e){}};
+let qi=-1,R=[],xp=0,streak=0,best=0,muted=false,st={},mine=load(),markOn=false;
+/* reading comfort: text size steps and bold, kept in the browser */
+const SIZES=[.9,1,1.15,1.3,1.5,1.75];let view=(()=>{try{return Object.assign({z:1,b:false},JSON.parse(localStorage.getItem('tene-view')||'{}'))}catch(e){return {z:1,b:false}}})();
+if(view.z<0||view.z>=SIZES.length)view.z=1;
+const saveView=()=>{try{localStorage.setItem('tene-view',JSON.stringify(view))}catch(e){}};
+/* marker: every word is a span; marks are word ids (line*100 + word index), kept in the browser */
+const WORDS=LINES.map(t=>t.split(' '));
+const ORDER=[];WORDS.forEach((ws,k)=>ws.forEach((w,i)=>ORDER.push((k+1)*100+i)));
+const POS=new Map(ORDER.map((id,k)=>[id,k]));
+let marks=loadMarks();
+function loadMarks(){try{const v=localStorage.getItem('tene-marks2');if(v)return new Set(JSON.parse(v));
+  const old=JSON.parse(localStorage.getItem('tene-marks')||'[]'),m=new Set();old.forEach(n=>WORDS[n-1]&&WORDS[n-1].forEach((w,i)=>m.add(n*100+i)));return m}catch(e){return new Set()}}
+function saveMarks(){try{localStorage.setItem('tene-marks2',JSON.stringify([...marks]));localStorage.removeItem('tene-marks')}catch(e){}}
+const MK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z" fill="#ffe94a"/><path d="M12.5 6.5l5 5"/><path d="M3 22h8" stroke-linecap="round"/></svg>';
+const HINT_ON='<b>המרקר פעיל:</b> הקישו על מילה כדי לסמן אותה, או גררו על כמה מילים ברצף. הקשה על מילה מסומנת מוחקת. (כדי לגלול – גוללים מהשוליים)';
+const HINT_OFF='רוצים לסמן מילים חשובות? בחרו במרקר.';
+const mkBar=()=>`<div class="mkbar"><span class="tgrp" role="group" aria-label="גודל הכתב"><button type="button" class="t-minus" aria-label="הקטנת הכתב" ${view.z===0?'disabled':''}>−</button><span class="tsz" aria-live="polite">${Math.round(SIZES[view.z]*100)}%</span><button type="button" class="t-plus" aria-label="הגדלת הכתב" ${view.z===SIZES.length-1?'disabled':''}>+</button></span>
+ <button class="mkbtn bbtn" type="button" aria-pressed="${view.b}" aria-label="הדגשת כל הטקסט"><b>B</b></button>
+ <button class="mkbtn mk-toggle" type="button" aria-pressed="${markOn}">${MK_ICON}מרקר</button>
+ <button class="mkbtn mk-clear" type="button" ${marks.size?'':'disabled'}>🧽 מחיקת הסימונים</button>
+ <span class="mkhint">${markOn?HINT_ON:HINT_OFF}</span></div>`;
+function paintMarks(){
+ document.querySelectorAll('.w').forEach(w=>{const id=+w.dataset.w,on=marks.has(id);w.classList.toggle('mk',on);
+  w.classList.toggle('s0',on&&!marks.has(id-1));w.classList.toggle('s1',on&&!marks.has(id+1))});
+ document.querySelectorAll('.sp').forEach(sp=>{const id=+sp.dataset.s;sp.classList.toggle('mk',marks.has(id)&&marks.has(id+1))});
+}
+function syncMarks(){
+ document.querySelectorAll('.lines').forEach(l=>l.classList.toggle('marking',markOn));
+ paintMarks();
+ document.querySelectorAll('.mk-toggle').forEach(b=>b.setAttribute('aria-pressed',markOn));
+ document.querySelectorAll('.mk-clear').forEach(b=>b.disabled=!marks.size);
+ document.querySelectorAll('.mkhint').forEach(h=>h.innerHTML=markOn?HINT_ON:HINT_OFF);
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest('.t-minus')||e.target.closest('.t-plus')){view.z=Math.max(0,Math.min(SIZES.length-1,view.z+(e.target.closest('.t-plus')?1:-1)));saveView();sfx.tap();applyView();return}
+ if(e.target.closest('.bbtn')){view.b=!view.b;saveView();sfx.tap();applyView();return}
+ if(e.target.closest('.mk-toggle')){markOn=!markOn;sfx.tap();syncMarks();T('marker_toggle',{on:markOn});return}
+ if(e.target.closest('.mk-clear')){if(!marks.size)return;marks.clear();saveMarks();sfx.off();syncMarks();return}
+});
+/* press on a word, drag across words: everything between the first and the current word is marked (or erased, if the first word was already marked) */
+let mkDrag=null;
+document.addEventListener('pointerdown',e=>{
+ if(!markOn||e.button>0)return;const w=e.target.closest('.lines .w');if(!w)return;
+ e.preventDefault();const id=+w.dataset.w;
+ mkDrag={a:id,last:id,add:!marks.has(id),base:new Set(marks),root:w.closest('.pane')||document};
+ applyRange(id);sfx.tap();
+});
+function applyRange(id){const d=mkDrag;let i=POS.get(d.a),j=POS.get(id);if(i>j)[i,j]=[j,i];
+ marks=new Set(d.base);for(let k=i;k<=j;k++){if(d.add)marks.add(ORDER[k]);else marks.delete(ORDER[k])}paintMarks()}
+document.addEventListener('pointermove',e=>{if(!mkDrag)return;
+ const el=document.elementFromPoint(e.clientX,e.clientY),w=el&&el.closest('.lines .w');
+ if(w&&mkDrag.root.contains(w)){const id=+w.dataset.w;if(id!==mkDrag.last){mkDrag.last=id;applyRange(id)}}});
+const mkEnd=()=>{if(!mkDrag)return;mkDrag=null;saveMarks();syncMarks()};
+document.addEventListener('pointerup',mkEnd);document.addEventListener('pointercancel',mkEnd);
+function load(){try{return JSON.parse(localStorage.getItem('tene-sum')||'{}')}catch(e){return {}}}
+function save(){try{localStorage.setItem('tene-sum',JSON.stringify(mine))}catch(e){}}
+
+/* sound + confetti */
+let ac=null;
+function tone(f,d,type='triangle',w=0,v=.12){if(muted)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}catch(e){}}
+const sfx={off:()=>tone(330,.08,'triangle',0,.05),tap:()=>tone(700,.05,'square',0,.04),drop:()=>tone(520,.07,'triangle',0,.07),good:()=>[523,659,784].forEach((f,k)=>tone(f,.18,'triangle',k*.1)),bad:()=>{tone(240,.18,'sawtooth',0,.07);tone(180,.25,'sawtooth',.12,.07)},win:()=>[523,659,784,1047].forEach((f,k)=>tone(f,.3,'triangle',k*.12)),ai:()=>[880,1175,1568].forEach((f,k)=>tone(f,.12,'sine',k*.06,.06))};
+const mb=document.getElementById('mute');
+const drawMute=()=>{mb.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8a5 5 0 0 1 0 8M19.5 5.5a9 9 0 0 1 0 13"/>'}</svg>`;mb.setAttribute('aria-pressed',muted)};
+mb.onclick=()=>{muted=!muted;drawMute()};drawMute();
+function confetti(n=60){if(RM)return;const fx=document.getElementById('fx'),cols=['#ff9ec4','#ffcf3a','#e8609c','#ffffff','#c9a2ff'];
+ for(let k=0;k<n;k++){const p=document.createElement('i');p.style.background=cols[k%cols.length];p.style.left=(10+Math.random()*80)+'vw';p.style.top='-20px';fx.appendChild(p);
+  p.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*300}px,${innerHeight+60}px) rotate(${Math.random()*900}deg)`}],{duration:1400+Math.random()*1200,easing:'cubic-bezier(.2,.6,.4,1)',delay:Math.random()*300}).onfinish=()=>p.remove()}}
+
+/* header */
+function drawTrail(){
+ const book=`<span class="stop book ${qi===-1?'cur':'g'}" title="קריאה">📖</span>`;
+ document.getElementById('stops').innerHTML=book+Q.map((q,k)=>{const r=R[k];const c=r?(r.ok?'g':'r'):k===qi?'cur':'';return `<span class="stop ${c}">${k+1}</span>`}).join('');
+ document.getElementById('tfill').style.width=`calc((100% - 24px) * ${(R.filter(Boolean).length+(qi>=0?1:0))/(Q.length+1)})`;
+}
+function bumpXP(to){const el=document.getElementById('xp'),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const setStreak=()=>document.getElementById('streak').textContent=streak;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const wordsHTML=n=>WORDS[n-1].map((w,i,arr)=>{const id=n*100+i;return `<span class="w" data-w="${id}">${w}</span>`+(i<arr.length-1?`<span class="sp" data-s="${id}"> </span>`:'')}).join('');
+const linesHTML=(a,b,hl)=>`<ol class="lines${markOn?' marking':''}">${LINES.slice(a-1,b).map((t,k)=>{const n=a+k;return `<li class="ln${hl&&n>=hl[0]&&n<=hl[1]?' hl':''}" data-n="${n}"><span class="no${n%5===0?' five':''}" ${n%5===0?'':'aria-hidden="true"'}>${n%5===0?n:''}</span>${wordsHTML(n)}</li>`}).join('')}</ol>`;
+const AI_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
+
+/* ---------- start ---------- */
+function home(){
+ clearDrags();sheetHost.innerHTML='';drawerHost.innerHTML='';document.getElementById('trail').classList.remove('on');
+ qi=-1;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();
+ app.innerHTML=`<section class="hero">
+  <span class="kicker">שפה · הבנת הנקרא</span>
+  <h1>חורשת טנא – <em>עכשיו כבר לכולם!</em></h1>
+  <p class="rule">פותחים את הספר בעמודים 128–129, מסכמים ועונים על ${Q.length} שאלות</p>
+  <p>כתבה מהספר על תלמידי כיתה ד׳ שרצו להפוך חורשה לנגישה לאנשים עם מוגבלות ראייה – טעו, למדו מהטעות, ולא התייאשו. הטקסט נמצא בספר, בעמודים 128–129, ו־6 הפסקאות ממוספרות שם.</p>
+  <div class="steps">
+   <div class="stepc"><h3><b class="n">1</b>קוראים בספר</h3><p>פותחים את ספר השפה בעמודים 128–129 וקוראים פסקה אחרי פסקה. הפסקאות ממוספרות בספר.</p></div>
+   <div class="stepc"><h3><b class="n">2</b>מסכמים</h3><p>ליד כל פסקה כותבים במשפט אחד מה קרה בה. אחר כך לוחצים על <b>✨ סיכום AI</b> ובודקים אם הבנו נכון.</p></div>
+   <div class="stepc"><h3><b class="n">3</b>עונים</h3><p>${Q.length} שאלות: אמריקאיות, גרירה, סימון, פירוש מילים, "למי הכוונה?" ומסר. כל שאלה אומרת לאיזו פסקה לחזור בספר.</p></div>
+  </div>
+  <button class="btn wide sun" id="go" style="min-height:64px;font-size:23px">פתחתי את הספר – מתחילים</button></section>`;
+ document.getElementById('go').onclick=()=>{sfx.win();T('game_start');document.getElementById('trail').classList.add('on');read()};
+ scrollTo(0,0);
+}
+
+/* ---------- reading ---------- */
+function read(){
+ clearDrags();sheetHost.innerHTML='';qi=-1;drawTrail();app.classList.remove('wide');
+ let lastHead=null;
+ app.innerHTML=`<article class="card story enter">
+  <div class="bookcall"><span class="bk">📘</span><div><b>פתחו את ספר השפה ${PAGES.includes('–')?'בעמודים':'בעמוד'} ${PAGES}</b><span>"${TITLE}"${BYLINE?` · ${BYLINE}`:''}</span></div></div>
+  <p class="by">קראו בספר כל פסקה (המספר שלה כתוב בצד העמוד), וכתבו כאן במשפט אחד מה למדתם ממנה.</p>
+  ${PARAS.map((p,i)=>{const h=p[1]&&p[1]!==lastHead?`<h3 class="sechead">${p[1]}</h3>`:'';lastHead=p[1];return `${h}<section class="para book" aria-label="פסקה ${i+1}">
+   <div class="ptag"><span>פסקה ${i+1}</span>עמוד ${p[0]} בספר</div>
+   <div class="sumbox"><label for="s${i}">מה למדנו מפסקה ${i+1}? סכמו במשפט אחד</label>
+    <textarea id="s${i}" data-i="${i}" placeholder="בפסקה הזאת…">${esc(mine[i]||'')}</textarea>
+    <button class="aibtn" type="button" data-i="${i}" aria-expanded="false" aria-controls="ai${i}">${AI_ICON}סיכום AI</button>
+    <div class="ai" id="ai${i}" hidden aria-live="polite"></div></div>
+  </section>`}).join('')}
+ </article>
+ <div class="readend"><p>סיימתם לקרוא ולסכם? עכשיו ${Q.length} שאלות. בכל שאלה כתוב לאיזו פסקה לחזור בספר.</p>
+  <button class="btn wide sun" id="toq" style="min-height:60px;font-size:22px">לשאלות!</button></div>`;
+ app.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{mine[t.dataset.i]=t.value;save()});
+ app.querySelectorAll('.aibtn').forEach(b=>b.onclick=()=>aiSummary(b));
+ document.getElementById('toq').onclick=()=>{qi=0;show()};
+ scrollTo(0,0);
+}
+const refOf=q=>(q.l[0]===q.l[1]?`פסקה ${q.l[0]}`:`פסקאות ${q.l[0]}–${q.l[1]}`)+` · עמ' ${[...new Set(PARAS.slice(q.l[0]-1,q.l[1]).map(p=>p[0]))].join('–')}`;
+/* desktop: shrink the story font a little if any line would overflow, so every line stays one line */
+function applyView(){
+ const all=[...document.querySelectorAll('.lines')],z=SIZES[view.z];
+ app.classList.toggle('bigtext',z>1);
+ document.querySelectorAll('.tsz').forEach(t=>t.textContent=Math.round(z*100)+'%');
+ document.querySelectorAll('.t-minus').forEach(b=>b.disabled=view.z===0);document.querySelectorAll('.t-plus').forEach(b=>b.disabled=view.z===SIZES.length-1);
+ document.querySelectorAll('.bbtn').forEach(b=>b.setAttribute('aria-pressed',view.b));
+ all.forEach(l=>{l.classList.toggle('bold',view.b);l.classList.remove('nw')});
+ const story=all.filter(l=>l.closest('.story')),drawer=all.filter(l=>!l.closest('.story'));
+ const base=innerWidth<600?16:17;drawer.forEach(l=>l.style.fontSize=(base*z)+'px');
+ /* story on a wide screen: keep each line on one line when it fits (shrinking a little at 100% and below), otherwise let it wrap with a hanging indent */
+ let fs=base*z;story.forEach(l=>l.style.fontSize=fs+'px');
+ if(innerWidth>=1000&&story.length){story.forEach(l=>l.classList.add('nw'));
+  const over=()=>story.some(l=>[...l.children].some(li=>li.scrollWidth>li.clientWidth+1));
+  while(over()&&z<=1&&fs>14){fs-=.5;story.forEach(l=>l.style.fontSize=fs+'px')}
+  if(over())story.forEach(l=>l.classList.remove('nw'))}
+}
+const fitLines=applyView;
+addEventListener('resize',()=>fitLines());
+function aiSummary(b){
+ const i=+b.dataset.i,box=document.getElementById('ai'+i),open=b.getAttribute('aria-expanded')==='true';
+ if(open){box.hidden=true;b.setAttribute('aria-expanded','false');return}
+ b.setAttribute('aria-expanded','true');box.hidden=false;sfx.ai();T('ai_summary',{paragraph:i+1});
+ const [, ,role,text]=PARAS[i];
+ box.innerHTML=`<span class="role">${role}</span><div class="tx"></div>`;
+ const tx=box.querySelector('.tx');
+ if(RM){tx.textContent=text;return}
+ let k=0;tx.innerHTML='<span class="cur"></span>';
+ const step=()=>{if(box.hidden)return;k=Math.min(text.length,k+2);tx.innerHTML=esc(text.slice(0,k))+(k<text.length?'<span class="cur"></span>':'');if(k<text.length)setTimeout(step,22)};
+ setTimeout(step,350);
+}
+
+/* story drawer */
+function peek(l){
+ drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="איפה זה בספר"><div class="pane">
+  <div class="ph"><h3>איפה זה בספר?</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button></div>
+  <div class="bookcall" style="margin-top:10px"><span class="bk">📘</span><div><b>${l[0]===l[1]?`פסקה ${l[0]}`:`פסקאות ${l[0]}–${l[1]}`}</b><span>עמוד ${[...new Set(PARAS.slice(l[0]-1,l[1]).map(p=>p[0]))].join('–')} בספר · "${TITLE}"</span></div></div>
+  <p style="margin:14px 0 6px;font-weight:800">הסיכומים שלכם:</p>
+  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]}</small><p>${mine[i]&&mine[i].trim()?esc(mine[i]):'<i>עוד לא כתבתם סיכום לפסקה הזאת.</i>'}</p></div>`).join('')}
+ </div></div>`;
+ const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
+ const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
+ d.onclick=e=>{if(e.target===d)close()};document.getElementById('dclose').onclick=close;document.getElementById('dclose').focus();
+ const h=d.querySelector('.psum.on');if(h)h.scrollIntoView({block:'center'});
+}
+
+/* ---------- questions ---------- */
+const LET=['א','ב','ג','ד'];
+/* answer order is shuffled every time a question is shown, so the right answer is never in a fixed place */
+const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[a[k],a[j]]=[a[j],a[k]]}return a};
+function show(){
+ app.classList.remove('wide');clearDrags();sheetHost.innerHTML='';drawTrail();
+ const q=Q[qi];st={locked:false};
+ const ref=refOf(q);
+ let body='';
+ if(q.t==='multi'){
+  st.multi=new Set();
+  body=`${q.quote?`<p class="quote">${q.quote}</p>`:''}<div class="opts">${shuffle(q.o.map((o,k)=>k)).map(k=>`<button class="opt" role="checkbox" aria-checked="false" data-k="${k}"><span class="let box">☐</span><span>${q.o[k]}</span></button>`).join('')}</div>`;
+ }else if(q.t==='mc'){
+  st.sel=null;
+  body=`${q.quote?`<p class="quote">${q.quote}</p>`:''}<div class="opts" role="radiogroup">${shuffle(q.o.map((o,k)=>k)).map((k,pos)=>`<button class="opt" role="radio" aria-checked="false" data-k="${k}"><span class="let">${LET[pos]}</span><span>${q.o[k]}</span></button>`).join('')}</div>`;
+ }else{
+  st.place={};const ans=q.pairs.map((p,k)=>({k,txt:p[1]}));for(let k=ans.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[ans[k],ans[j]]=[ans[j],ans[k]]}
+  if(ans.every((a,k)=>a.k===k)&&ans.length>1)ans.push(ans.shift());
+  body=`<div class="dz">${q.pairs.map((p,k)=>`<div class="slot"><div class="lab">${q.numbered?`<span class="num">${p[0]}</span>`:''}<span>${q.numbered?(k===0?'קרה ראשון':k===q.pairs.length-1?'קרה אחרון':''):p[0]}</span></div><div class="drop" data-slot="${k}" aria-label="מקום ${k+1}"></div></div>`).join('')}</div>
+   <div class="bank" id="bank">${ans.map(a=>`<button class="chip" data-c="${a.k}">${a.txt}</button>`).join('')}</div>`;
+ }
+ app.innerHTML=`<article class="card enter">
+  <div class="qhead"><span class="tag st">שאלה ${qi+1} מתוך ${Q.length}</span><span class="tag ref">${ref}</span>
+   <button class="btn white peek" id="peek">📘 איפה בספר?</button></div>
+  <h2 class="q">${q.q}</h2>${q.sub?`<p class="qsub">${q.sub}</p>`:''}
+  ${body}
+  <div class="act"><button class="btn sun" id="chk" disabled>בדיקה</button></div></article>`;
+ document.getElementById('peek').onclick=()=>peek(q.l);
+ const chk=document.getElementById('chk');chk.onclick=check;
+ if(q.t==='multi'){
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.locked)return;const k=+b.dataset.k;if(st.multi.has(k))st.multi.delete(k);else st.multi.add(k);const on=st.multi.has(k);b.classList.toggle('sel',on);b.setAttribute('aria-checked',on);b.querySelector('.box').textContent=on?'☑':'☐';chk.disabled=!st.multi.size;sfx.tap()});
+ }else if(q.t==='mc'){
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(st.locked)return;app.querySelectorAll('.opt').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false')});b.classList.add('sel');b.setAttribute('aria-checked','true');st.sel=+b.dataset.k;chk.disabled=false;sfx.tap()});
+ }else initDrag(q);
+ scrollTo(0,0);
+}
+
+/* drag & drop with tap fallback; window-level listeners so nothing gets stuck */
+let drag=null,picked=null;
+function clearDrags(){if(drag&&drag.ghost)drag.ghost.remove();drag=null;picked=null;document.querySelectorAll('.chip.ghost').forEach(g=>g.remove())}
+function initDrag(q){
+ const bank=document.getElementById('bank'),chk=document.getElementById('chk');
+ const refresh=()=>{chk.disabled=Object.keys(st.place).length!==q.pairs.length;app.querySelectorAll('.drop').forEach(d=>d.classList.toggle('ready',!!picked&&!d.firstElementChild))};
+ const put=(chip,drop)=>{
+  if(drop){const old=drop.querySelector('.chip');if(old&&old!==chip){bank.appendChild(old)}
+   for(const s in st.place)if(st.place[s]===+chip.dataset.c)delete st.place[s];
+   drop.appendChild(chip);st.place[drop.dataset.slot]=+chip.dataset.c;sfx.drop()}
+  else{for(const s in st.place)if(st.place[s]===+chip.dataset.c)delete st.place[s];bank.appendChild(chip);sfx.tap()}
+  for(const s in st.place){const d=app.querySelector(`.drop[data-slot="${s}"]`);if(!d.querySelector('.chip'))delete st.place[s]}
+  refresh()};
+ app.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('pointerdown',e=>{if(st.locked||e.button>0)return;drag={chip:c,x:e.clientX,y:e.clientY,moved:false,ghost:null}});
+  c.addEventListener('click',()=>{if(st.locked||Date.now()-(+c.dataset.dragged||0)<400)return;if(c.parentElement.classList.contains('drop')){put(c,null);return}
+   if(picked===c){c.classList.remove('picked');picked=null}else{app.querySelectorAll('.chip.picked').forEach(x=>x.classList.remove('picked'));c.classList.add('picked');picked=c;sfx.tap()}refresh()});
+ });
+ app.querySelectorAll('.drop').forEach(d=>d.addEventListener('click',e=>{if(st.locked||!picked||e.target.closest('.chip'))return;picked.classList.remove('picked');put(picked,d);picked=null;refresh()}));
+ bank.addEventListener('click',e=>{if(st.locked||!picked||e.target.closest('.chip'))return});
+ st.put=put;
+}
+window.addEventListener('pointermove',e=>{if(!drag)return;
+ if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;drag.moved=true;
+  const r=drag.chip.getBoundingClientRect(),g=drag.chip.cloneNode(true);g.classList.add('ghost');g.classList.remove('picked');g.style.width=r.width+'px';document.body.appendChild(g);drag.ghost=g;drag.dx=e.clientX-r.left;drag.dy=e.clientY-r.top;drag.chip.classList.add('dragging')}
+ drag.ghost.style.left=(e.clientX-drag.dx)+'px';drag.ghost.style.top=(e.clientY-drag.dy)+'px';
+ document.querySelectorAll('.drop.over').forEach(d=>d.classList.remove('over'));
+ const el=document.elementFromPoint(e.clientX,e.clientY),d=el&&el.closest('.drop');if(d)d.classList.add('over');
+ e.preventDefault()},{passive:false});
+/* auto-scroll while dragging near the top/bottom edge (small screens) */
+let asRaf=0;window.addEventListener('pointermove',e=>{if(!drag||!drag.moved)return;drag.cy=e.clientY;if(!asRaf)asRaf=requestAnimationFrame(function tick(){asRaf=0;if(!drag||!drag.moved)return;const y=drag.cy,edge=90,v=y<edge+60?-(edge+60-y)/6:y>innerHeight-edge?(y-(innerHeight-edge))/6:0;if(v){scrollBy(0,v);asRaf=requestAnimationFrame(tick)}})});
+function endDrag(e){if(!drag)return;const dd=drag;drag=null;
+ if(!dd.moved)return;
+ dd.ghost&&dd.ghost.remove();dd.chip.classList.remove('dragging');document.querySelectorAll('.drop.over').forEach(d=>d.classList.remove('over'));
+ const el=e&&e.clientX!=null?document.elementFromPoint(e.clientX,e.clientY):null,d=el&&el.closest('.drop'),b=el&&el.closest('#bank');
+ if(st.put&&!st.locked){if(d)st.put(dd.chip,d);else if(b)st.put(dd.chip,null)}
+ if(picked){picked.classList.remove('picked');picked=null}
+ dd.chip.dataset.dragged=Date.now();
+}
+window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',()=>endDrag(null));window.addEventListener('blur',()=>endDrag(null));
+
+function check(){
+ const q=Q[qi];st.locked=true;let ok;
+ if(q.t==='multi'){
+  const A=new Set(q.a);ok=A.size===st.multi.size&&[...A].every(k=>st.multi.has(k));st.picked=[...st.multi];
+  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(A.has(k))b.classList.add('right');else if(st.multi.has(k))b.classList.add('wrong')});
+ }else if(q.t==='mc'){
+  ok=st.sel===q.a;
+  app.querySelectorAll('.opt').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(k===q.a)b.classList.add('right');else if(k===st.sel)b.classList.add('wrong')});
+ }else{
+  let good=0;app.querySelectorAll('.drop').forEach(d=>{const s=+d.dataset.slot,v=st.place[s],r=v===s;if(r)good++;d.classList.add(r?'right':'wrong')});
+  app.querySelectorAll('.chip').forEach(c=>c.disabled=true);
+  ok=good===q.pairs.length;st.good=good;
+ }
+ document.querySelector('.act').innerHTML='';
+ R[qi]={ok,sel:st.sel,good:st.good,picked:st.picked};
+ const pts=ok?10+(streak>=2?2:0):0;
+ if(ok){streak++;best=Math.max(best,streak);xp+=pts;sfx.good();confetti(streak>=3?90:50)}else{streak=0;sfx.bad()}
+ bumpXP(xp);setStreak();drawTrail();
+ const last=qi===Q.length-1,PR=['קריאה מצוינת!','בול!','עין של בלש!','מבינים את הסיפור!','מעולה!'];
+ const head=ok?PR[Math.random()*PR.length|0]+(streak>=3?` רצף של ${streak}!`:''):'כמעט! בואו נבדוק';
+ let wrongLine='';
+ if(!ok&&q.t==='multi')wrongLine=`<p>המשפטים הנכונים:</p><ul style="margin:4px 0 8px;padding-inline-start:20px">${q.a.map(k=>`<li><b>${q.o[k]}</b></li>`).join('')}</ul>`;
+ if(!ok&&q.t==='mc')wrongLine=`<p>התשובה הנכונה: <b>${q.o[q.a]}</b></p>`;
+ if(!ok&&q.t==='drag')wrongLine=`<p>${st.good} מתוך ${q.pairs.length} במקום. הסידור הנכון:</p><ul style="margin:4px 0 8px;padding-inline-start:20px">${q.pairs.map(p=>`<li><b>${p[0]}</b> ← ${p[1]}</li>`).join('')}</ul>`;
+ sheetHost.innerHTML=`<div class="sheet ${ok?'good':'low'}" role="dialog" aria-label="משוב"><div class="shh"><h3>${head}</h3><span class="plus">+${pts}</span></div>
+  ${wrongLine}<div class="why">${q.why}</div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap"><button class="btn white" id="look">📘 איפה בספר?</button><button class="btn" id="nx" style="flex:1">${last?'לסיכום':'לשאלה הבאה'}</button></div></div>`;
+ document.getElementById('look').onclick=()=>peek(q.l);
+ const nx=document.getElementById('nx');nx.focus({preventScroll:true});nx.onclick=()=>{if(last)summary();else{qi++;show()}};
+}
+
+/* ---------- summary ---------- */
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="${on?'#ffcf3a':'#5a2552'}" stroke="#1f0d1a" stroke-width="1.4"/></svg>`;
+function summary(){
+ clearDrags();sheetHost.innerHTML='';qi=Q.length;drawTrail();
+ const right=R.filter(r=>r&&r.ok).length,total=Math.round(right/Q.length*100),stars=total>=90?3:total>=70?2:total>=50?1:0;
+ T('game_complete',{score:total});
+ const msg=total>=90?'קוראים מעולים – הבנתם את הסיפור עד הסוף!':total>=70?'עבודה טובה מאוד! עוד מבט על הטעויות וזה בכיס.':total>=50?'התחלה טובה! קראו את התיקונים ונסו שוב.':'שווה לקרוא שוב את הסיפור ואת החזרה למטה – אתם תצליחו!';
+ app.innerHTML=`<section class="res enter"><span class="kicker">סוף הסיפור</span><h1>${total>=70?'החורשה לכולם!':'סיימתם!'}</h1>
+  <div class="ring" style="--p:0" id="ring"><div><span><span id="cnt">0</span><small>מתוך 100</small></span></div></div>
+  <div class="stars">${[0,1,2].map(k=>STAR(k<stars).replace('<svg',`<svg style="animation-delay:${.6+k*.35}s"`)).join('')}</div>
+  <p style="font-size:19px;margin:4px 0 10px">${msg}</p>
+  <p><span class="pill">${right} מתוך ${Q.length} נכונות</span> <span class="pill">נקודות: ${xp}</span> <span class="pill">רצף ארוך: ${best}</span></p></section>
+ <section class="sec"><h2>תיקון טעויות</h2>${Q.map((q,k)=>{const r=R[k]||{ok:false};const ref=refOf(q);
+  const ansTxt=q.t==='multi'?(r.ok?'סימנת את כל המשפטים הנכונים!':`המשפטים הנכונים: <b>${q.a.map(k=>q.o[k]).join(' · ')}</b>`):q.t==='mc'?(r.ok?`ענית: ${q.o[q.a]}`:`${r.sel!=null?`ענית: ${q.o[r.sel]}. `:''}התשובה הנכונה: <b>${q.o[q.a]}</b>`):(r.ok?'כל הכרטיסים במקום!':`${r.good||0} מתוך ${q.pairs.length} במקום. ${q.pairs.map(p=>`${p[0]} ← ${p[1]}`).join(' · ')}`);
+  return `<div class="rv"><span class="res-ic ${r.ok?'g':'r'}">${r.ok?'✓':'✗'}</span><div class="txt"><b class="qq">${k+1}. ${q.q} <span class="tag" style="font-size:12px">${ref}</span></b>${ansTxt}${r.ok?'':`<div class="why" style="margin-top:6px">${q.why}</div>`}</div></div>`}).join('')}</section>
+ <section class="sec"><h2>חזרה סופית: מבנה הטקסט</h2><div class="recap">
+  ${PARAS.map((p,i)=>`<div class="rc"><h3>${p[2]}</h3><p><b>פסקה ${i+1} · עמ' ${p[0]}.</b> ${p[3]}</p>${mine[i]&&mine[i].trim()?`<p class="mine">הסיכום שלכם: ${esc(mine[i])}</p>`:''}</div>`).join('')}</div>
+  <p class="moral" style="margin-top:16px">${MORAL_LABEL}: ${MORAL}</p></section>
+ <div class="endbtns"><button class="btn sun" id="again">עוד סיבוב שאלות</button><button class="btn white" id="reread">לחזור לסיכומי הפסקאות</button><a class="btn white" href="./#lang">לתיקיית שפה</a></div>`;
+ document.getElementById('again').onclick=()=>{qi=0;R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();show()};
+ document.getElementById('reread').onclick=()=>{R=[];xp=0;streak=0;best=0;document.getElementById('xp').textContent=0;setStreak();read()};
+ const ring=document.getElementById('ring'),cnt=document.getElementById('cnt');
+ if(RM){ring.style.setProperty('--p',total);cnt.textContent=total}else{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);ring.style.setProperty('--p',total*e);cnt.textContent=Math.round(total*e);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ if(stars>=2)setTimeout(()=>{confetti(140);sfx.win()},900);
+ scrollTo(0,0);
+}
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');setHH();if(window.ResizeObserver)new ResizeObserver(setHH).observe(document.querySelector('header'));else addEventListener('resize',setHH);
+document.getElementById('restart').onclick=home;
+home();
+}
+</script>
+</body>
+</html>
