@@ -198,6 +198,7 @@ main{max-width:980px;margin:0 auto;padding:22px max(3vw,12px) 140px}
 .bookcall span{font-size:14.5px;color:#4d3a47}
 .sechead{margin:18px 0 0;font-size:22px;color:#b2306d}
 .para.book{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.lines.marking:not(ol){touch-action:none;-webkit-user-select:none;user-select:none}
 .ptext{margin:0;font-size:clamp(16.5px,1.9vw,18.5px);line-height:1.8}
 @media(max-width:760px){.para.book{grid-template-columns:1fr}}
 .para.book .sumbox{max-width:none}
@@ -270,12 +271,12 @@ const SIZES=[.9,1,1.15,1.3,1.5,1.75];let view=(()=>{try{return Object.assign({z:
 if(view.z<0||view.z>=SIZES.length)view.z=1;
 const saveView=()=>{try{localStorage.setItem('alma-view',JSON.stringify(view))}catch(e){}};
 /* marker: every word is a span; marks are word ids (line*100 + word index), kept in the browser */
-const WORDS=LINES.map(t=>t.split(' '));
-const ORDER=[];WORDS.forEach((ws,k)=>ws.forEach((w,i)=>ORDER.push((k+1)*100+i)));
+const WORDS=PTEXT.map(t=>t.split(' ')); /* book-mode: each paragraph is one 'line' for the marker */
+const ORDER=[];WORDS.forEach((ws,k)=>ws.forEach((w,i)=>ORDER.push((k+1)*1000+i)));
 const POS=new Map(ORDER.map((id,k)=>[id,k]));
 let marks=loadMarks();
 function loadMarks(){try{const v=localStorage.getItem('alma-marks2');if(v)return new Set(JSON.parse(v));
-  const old=JSON.parse(localStorage.getItem('alma-marks')||'[]'),m=new Set();old.forEach(n=>WORDS[n-1]&&WORDS[n-1].forEach((w,i)=>m.add(n*100+i)));return m}catch(e){return new Set()}}
+  const old=JSON.parse(localStorage.getItem('alma-marks')||'[]'),m=new Set();old.forEach(n=>WORDS[n-1]&&WORDS[n-1].forEach((w,i)=>m.add(n*1000+i)));return m}catch(e){return new Set()}}
 function saveMarks(){try{localStorage.setItem('alma-marks2',JSON.stringify([...marks]));localStorage.removeItem('alma-marks')}catch(e){}}
 const MK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5l5 5L10 19H5v-5z" fill="#ffe94a"/><path d="M12.5 6.5l5 5"/><path d="M3 22h8" stroke-linecap="round"/></svg>';
 const HINT_ON='<b>המרקר פעיל:</b> הקישו על מילה כדי לסמן אותה, או גררו על כמה מילים ברצף. הקשה על מילה מסומנת מוחקת. (כדי לגלול – גוללים מהשוליים)';
@@ -343,7 +344,7 @@ function drawTrail(){
 function bumpXP(to){const el=document.getElementById('xp'),from=+el.textContent;if(RM){el.textContent=to;return}const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*k);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 const setStreak=()=>document.getElementById('streak').textContent=streak;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const wordsHTML=n=>WORDS[n-1].map((w,i,arr)=>{const id=n*100+i;return `<span class="w" data-w="${id}">${w}</span>`+(i<arr.length-1?`<span class="sp" data-s="${id}"> </span>`:'')}).join('');
+const wordsHTML=n=>WORDS[n-1].map((w,i,arr)=>{const id=n*1000+i;return `<span class="w" data-w="${id}">${w}</span>`+(i<arr.length-1?`<span class="sp" data-s="${id}"> </span>`:'')}).join('');
 const linesHTML=(a,b,hl)=>`<ol class="lines${markOn?' marking':''}">${LINES.slice(a-1,b).map((t,k)=>{const n=a+k;return `<li class="ln${hl&&n>=hl[0]&&n<=hl[1]?' hl':''}" data-n="${n}"><span class="no${n%5===0?' five':''}" ${n%5===0?'':'aria-hidden="true"'}>${n%5===0?n:''}</span>${wordsHTML(n)}</li>`}).join('')}</ol>`;
 const AI_ICON='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/><path d="M19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"/></svg>';
 
@@ -374,10 +375,10 @@ function read(){
   <h2>${TITLE}</h2>
   <p class="by">גרסה מעובדת של הטקסט מספר השפה (${PAGES.includes('–')?'עמודים':'עמוד'} ${PAGES}) · ${PARAS.length} פסקאות</p>
   <p class="by">קראו כל פסקה, וכתבו לידה במשפט אחד מה למדתם ממנה.</p>
-  ${viewBar()}
+  ${mkBar()}
   ${PARAS.map((p,i)=>{const h=p[1]&&p[1]!==lastHead?`<h3 class="sechead">${p[1]}</h3>`:'';lastHead=p[1];return `${h}<section class="para book" aria-label="פסקה ${i+1}">
    <div class="ptag"><span>פסקה ${i+1}</span>עמוד ${p[0]} בספר</div>
-   <p class="ptext">${PTEXT[i]}</p>
+   <p class="ptext lines${markOn?' marking':''}">${wordsHTML(i+1)}</p>
    <div class="sumbox"><label for="s${i}">מה למדנו מפסקה ${i+1}? סכמו במשפט אחד</label>
     <textarea id="s${i}" data-i="${i}" placeholder="בפסקה הזאת…">${esc(mine[i]||'')}</textarea>
     <button class="aibtn" type="button" data-i="${i}" aria-expanded="false" aria-controls="ai${i}">${AI_ICON}סיכום AI</button>
@@ -389,7 +390,7 @@ function read(){
  app.querySelectorAll('textarea').forEach(t=>t.oninput=()=>{mine[t.dataset.i]=t.value;save()});
  app.querySelectorAll('.aibtn').forEach(b=>b.onclick=()=>aiSummary(b));
  document.getElementById('toq').onclick=()=>{qi=0;show()};
- applyView();
+ applyView();paintMarks();
  scrollTo(0,0);
 }
 const refOf=q=>(q.l[0]===q.l[1]?`פסקה ${q.l[0]}`:`פסקאות ${q.l[0]}–${q.l[1]}`)+` · עמ' ${[...new Set(PARAS.slice(q.l[0]-1,q.l[1]).map(p=>p[0]))].join('–')}`;
@@ -430,13 +431,13 @@ function aiSummary(b){
 /* story drawer */
 function peek(l){
  drawerHost.innerHTML=`<div class="drawer" role="dialog" aria-modal="true" aria-label="הטקסט"><div class="pane">
-  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button>${viewBar()}</div>
-  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]} בספר</small><p>${PTEXT[i]}</p></div>`).join('')}
+  <div class="ph"><h3>${TITLE}</h3><button class="btn white hb" id="dclose">חזרה לשאלה</button>${mkBar()}</div>
+  ${PARAS.map((p,i)=>`<div class="psum${i+1>=l[0]&&i+1<=l[1]?' on':''}"><b>פסקה ${i+1}</b> <small>עמ' ${p[0]} בספר</small><p class="lines${markOn?' marking':''}">${wordsHTML(i+1)}</p></div>`).join('')}
  </div></div>`;
  const d=drawerHost.firstElementChild,close=()=>{drawerHost.innerHTML='';document.removeEventListener('keydown',kd)};
  const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
  d.onclick=e=>{if(e.target===d)close()};document.getElementById('dclose').onclick=close;document.getElementById('dclose').focus();
- applyView();
+ applyView();paintMarks();
  const h=d.querySelector('.psum.on');if(h)h.scrollIntoView({block:'center'});
 }
 
