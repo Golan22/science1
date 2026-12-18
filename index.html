@@ -18,6 +18,16 @@
 :root{--bg:#0f3d2c;--ink:#10261d;--lime:#c6f432;--sun:#ffcf3a;--coral:#ff6b57;--fold:#ffc533;--fold2:#f0a31a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(198,244,50,.09) 2px,transparent 2.6px) 0 0/30px 30px;color:#fff;font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip}
+.news{position:relative;overflow:hidden;height:34px;background:var(--nb,#ffcf3a);border-bottom:3px solid #000;color:#1a1208;transition:background .5s}
+.news[hidden]{display:none}
+.newsin{position:relative;max-width:1160px;margin:0 auto;height:100%}
+.news .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 12px;font-size:15px;font-weight:600;white-space:nowrap;opacity:0;transform:translateY(100%);transition:opacity .45s,transform .45s cubic-bezier(.2,1.2,.4,1)}
+.news .msg.on{opacity:1;transform:none}
+.news .msg.out{opacity:0;transform:translateY(-100%)}
+.news .msg b{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:16px}
+.news .nico{font-size:17px}
+@media(max-width:700px){.news .lng{display:none}.news .msg{font-size:13.5px}.news .msg b{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){.news .msg{transition:none}}
 .wx{background:#0a1610;border-bottom:3px solid #000;color:#e8f3ec;font-size:14px}
 .wx[hidden]{display:none}
 .wx{cursor:pointer;transition:background .2s}.wx:hover{background:#0f2018}
@@ -237,6 +247,12 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
     <div class="exhead" id="exHead"></div><div class="ttwrap exwrap"><div id="exBody"></div></div>
   </div>
 </dialog>
+<div class="news" id="news" aria-live="polite" hidden>
+  <div class="newsin">
+    <div class="msg on" style="--nb:#ffcf3a"><span class="nico" aria-hidden="true">📢</span><b>21.12</b> אסיפת הורים!</div>
+    <div class="msg" style="--nb:#ff9ec4"><span class="nico" aria-hidden="true">🧁</span><b>מכירה מתוקה!</b><span class="lng"> כיתות ו׳ מגייסות כסף למסיבת סוף השנה ·</span> <b>21.12</b> ברחבת הכניסה · כל המתוקים עד 5 ₪<span class="lng"> – הביאו כסף קטן!</span></div>
+  </div>
+</div>
 <div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון">
   <div class="wxin">
     <span class="wxcity">ראשון לציון</span>
@@ -629,6 +645,12 @@ else fetch(URL).then(r=>r.ok?r.json():Promise.reject()).then(j=>{render(j);try{l
 {const wx=document.getElementById('wx');wx.setAttribute('role','link');wx.tabIndex=0;
  const go=e=>{if(e.target.closest('a'))return;try{window.track&&track('easter_egg',{from:'weather'})}catch(_){}location.href='weather.html'};
  wx.addEventListener('click',go);wx.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(e)}});}
+/* temporary rotating notice bar – shows itself until the end of 21.12.2026 */
+{const nb=document.getElementById('news'),END=new Date(2026,11,22,0,0,0);
+ if(new Date()<END){nb.hidden=false;const ms=[...nb.querySelectorAll('.msg')];let i=0,hold=false;
+  const paint=()=>nb.style.setProperty('--nb',ms[i].style.getPropertyValue('--nb'));paint();
+  nb.addEventListener('mouseenter',()=>hold=true);nb.addEventListener('mouseleave',()=>hold=false);
+  setInterval(()=>{if(hold||document.hidden)return;const cur=ms[i];cur.classList.remove('on');cur.classList.add('out');i=(i+1)%ms.length;const nx=ms[i];nx.classList.remove('out');void nx.offsetWidth;nx.classList.add('on');paint();setTimeout(()=>cur.classList.remove('out'),500)},4500);}}
 </script>
 </body>
 </html>
