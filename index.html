@@ -26,6 +26,7 @@ body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(rgba(198,244
 .news .msg.out{opacity:0;transform:translateY(-100%)}
 .news .msg b{font-family:"Secular One",Rubik,sans-serif;font-weight:400;font-size:16px}
 .news .nico{font-size:17px}
+@media(max-width:480px){.news .lng2{display:none}}
 @media(max-width:700px){.news .lng{display:none}.news .msg{font-size:13.5px}.news .msg b{font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.news .msg{transition:none}}
 .wx{background:#0a1610;border-bottom:3px solid #000;color:#e8f3ec;font-size:14px}
@@ -250,7 +251,7 @@ dialog#tt .ttable td .tch{font-size:.76em;margin-top:1px}
 <div class="news" id="news" aria-live="polite" hidden>
   <div class="newsin">
     <div class="msg on" style="--nb:#ffcf3a"><span class="nico" aria-hidden="true">📢</span><b>21.12</b> אסיפת הורים!</div>
-    <div class="msg" style="--nb:#ff9ec4"><span class="nico" aria-hidden="true">🧁</span><b>מכירה מתוקה!</b><span class="lng"> כיתות ו׳ מגייסות כסף למסיבת סוף השנה ·</span> <b>21.12</b> ברחבת הכניסה · כל המתוקים עד 5 ₪<span class="lng"> – הביאו כסף קטן!</span></div>
+    <div class="msg" style="--nb:#ff9ec4"><span class="nico" aria-hidden="true">🧁</span><b>מכירה מתוקה!</b><span class="lng"> כיתות ו׳ מגייסות כסף למסיבת סוף השנה ·</span> <b>21.12</b><span class="lng2"> ברחבת הכניסה</span> · כל המתוקים עד 5 ₪<span class="lng"> – הביאו כסף קטן!</span></div>
   </div>
 </div>
 <div class="wx" id="wx" hidden aria-label="מזג האוויר בראשון לציון">
